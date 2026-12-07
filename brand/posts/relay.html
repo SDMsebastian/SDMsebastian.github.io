@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Preparando publicaciones…</title><meta name="robots" content="noindex"></head>
+<body style="font:16px sans-serif;background:#09090B;color:#fff;padding:20px">Preparando imágenes para Meta Business Suite…
+<script>
+(async()=>{const ids=(new URLSearchParams(location.search).get('set')||'01').split(',');const out={};
+for(const n of ids){const b=await (await fetch(n+'.jpg')).blob();out[n]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(b)})}
+location.href='https://business.facebook.com/robots.txt#sdm='+encodeURIComponent(JSON.stringify(out));})();
+</script></body></html>
