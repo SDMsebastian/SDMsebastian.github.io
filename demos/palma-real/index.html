@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Palma Real — Punta Cana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0F2A2E;--muted:#5D7376;--teal:#0F766E;--coral:#F97360;--sand:#FBF7F0;--line:#E7DFD1}
+body{font-family:Manrope,sans-serif;background:var(--sand);color:var(--ink)}
+.m{font-family:Marcellus,serif}
+header{position:absolute;width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px 6%;color:#fff;z-index:4}
+.logo{font-size:24px;letter-spacing:.12em}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:4px}
+.langs button{border:0;background:none;color:#fff;font:700 13px Manrope;padding:8px 12px;border-radius:999px;cursor:pointer}.langs button.on{background:#fff;color:var(--ink)}
+.hero{min-height:94vh;color:#fff;display:flex;align-items:flex-end;padding:0 6% 90px;position:relative;overflow:hidden;
+ background:linear-gradient(0deg,rgba(15,42,46,.75),rgba(15,42,46,.05) 60%),linear-gradient(180deg,#FDBA74 0%,#FB923C 18%,#F97360 30%,#0EA5E9 31%,#0369A1 55%,#F5E6C8 56%,#E9D3A8 100%)}
+.hero .sun{position:absolute;left:50%;top:22%;width:120px;height:120px;border-radius:50%;background:#FEF3C7;transform:translateX(-50%);box-shadow:0 0 120px #FDE68A}
+.hero .p1,.hero .p2{position:absolute;bottom:30%;font-size:170px}.p1{left:4%}.p2{right:4%;transform:scaleX(-1)}
+.hero .t{position:relative;z-index:2;max-width:760px}
+.hero small{letter-spacing:.35em;font-weight:700;font-size:12px}
+.hero h1{font-size:clamp(50px,7.5vw,104px);line-height:.95;margin:14px 0 18px;font-weight:400}
+.hero p{font-size:18px;opacity:.9;max-width:520px;line-height:1.6;margin-bottom:28px}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:15px 28px;font:700 15px Manrope;cursor:pointer;text-decoration:none}
+section{padding:90px 6%;max-width:1250px;margin:0 auto}
+.eb{color:var(--coral);font-weight:700;letter-spacing:.25em;font-size:12px}
+h2{font-size:52px;font-weight:400;margin:10px 0 36px;line-height:1.05}
+.inc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ic{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}.ic div{font-size:34px;margin-bottom:14px}.ic p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
+.quote{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;background:var(--ink);color:#fff;border-radius:36px;padding:56px}
+.quote h2{margin-bottom:16px}.quote p{opacity:.75;line-height:1.7}
+.q{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:14px}
+.q .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:500 15px Manrope;background:var(--sand)}
+.price{display:flex;justify-content:space-between;align-items:end;padding:16px;border-radius:14px;background:#ECFDF5}.price b{font-size:28px;color:var(--teal)}.price small{color:var(--muted)}
+.done{display:none;text-align:center;padding:20px}
+footer{text-align:center;padding:30px 6% 110px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.inc{grid-template-columns:1fr 1fr}.quote{grid-template-columns:1fr;padding:30px 22px}.hero .p1,.hero .p2{font-size:100px}}
+</style>
+</head>
+<body data-demo="Hotel Palma Real — Sitio multilenguaje">
+<header><div class="logo m">PALMA REAL</div><div class="langs" id="langs"><button data-l="es" class="on">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button></div></header>
+<div class="hero"><div class="sun"></div><div class="p2">🌴</div>
+ <div class="t"><small data-i="tag"></small><h1 class="m" data-i="h1"></h1><p data-i="hp"></p><a class="btn" href="#cotizar" data-i="cta"></a></div></div>
+<section><span class="eb" data-i="inc_e"></span><h2 class="m" data-i="inc_h"></h2>
+<div class="inc">
+ <div class="ic"><div>🍽️</div><b data-i="i1"></b><p data-i="i1p"></p></div>
+ <div class="ic"><div>🍹</div><b data-i="i2"></b><p data-i="i2p"></p></div>
+ <div class="ic"><div>🏝️</div><b data-i="i3"></b><p data-i="i3p"></p></div>
+ <div class="ic"><div>🚐</div><b data-i="i4"></b><p data-i="i4p"></p></div>
+</div></section>
+<section id="cotizar" style="padding-top:0"><div class="quote">
+ <div><span class="eb" data-i="q_e"></span><h2 class="m" data-i="q_h"></h2><p data-i="q_p"></p></div>
+ <div class="q" id="q">
+  <div id="qf" style="display:grid;gap:14px">
+   <div class="row"><div><label data-i="in"></label><input type="date" id="in"></div><div><label data-i="out"></label><input type="date" id="out"></div></div>
+   <div class="row"><div><label data-i="ad"></label><select id="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div><div><label data-i="ki"></label><select id="ki"><option>0</option><option>1</option><option>2</option></select></div></div>
+   <div><label data-i="em"></label><input type="email" placeholder="email@ejemplo.com"></div>
+   <div class="price"><div><small data-i="from"></small><br><b id="pr"></b></div><small id="nights"></small></div>
+   <button class="btn" id="send" data-i="send"></button>
+  </div>
+  <div class="done" id="done"><div style="font-size:48px">🌅</div><h3 class="m" style="font-size:30px;margin:10px 0" data-i="ok_h"></h3><p style="color:var(--muted)" data-i="ok_p"></p></div>
+ </div>
+</div></section>
+<footer>Hotel Palma Real · Playa Bávaro, Punta Cana, República Dominicana</footer>
+<script>
+const L={
+es:{tag:'TODO INCLUIDO · PUNTA CANA',h1:'Tu paraíso en el Caribe',hp:'Playa de arena blanca, 5 restaurantes y todo incluido. Atendemos a huéspedes de todo el mundo en su idioma.',cta:'Cotizar mi estadía',inc_e:'TODO INCLUIDO',inc_h:'Sin preocuparte por nada',i1:'5 restaurantes',i1p:'Dominicano, italiano, japonés, buffet y grill de playa',i2:'Bebidas ilimitadas',i2p:'Bares en la piscina, la playa y el lobby',i3:'Playa privada',i3p:'Camastros, toallas y deportes acuáticos',i4:'Traslado gratis',i4p:'Desde y hacia el aeropuerto de Punta Cana',q_e:'COTIZACIÓN',q_h:'Planifica tu viaje',q_p:'Recibe una cotización personalizada en tu correo en menos de 2 horas. Sin compromiso.',in:'Llegada',out:'Salida',ad:'Adultos',ki:'Niños',em:'Correo electrónico',from:'Precio estimado',send:'Recibir cotización',ok_h:'¡Gracias!',ok_p:'Te enviamos la cotización a tu correo.',n:'noches',cur:'US$'},
+en:{tag:'ALL INCLUSIVE · PUNTA CANA',h1:'Your Caribbean paradise',hp:'White sand beach, 5 restaurants and everything included. We welcome guests from all over the world in their own language.',cta:'Get a quote',inc_e:'ALL INCLUSIVE',inc_h:'Nothing to worry about',i1:'5 restaurants',i1p:'Dominican, Italian, Japanese, buffet and beach grill',i2:'Unlimited drinks',i2p:'Pool, beach and lobby bars',i3:'Private beach',i3p:'Loungers, towels and water sports',i4:'Free transfer',i4p:'To and from Punta Cana airport',q_e:'QUOTE',q_h:'Plan your trip',q_p:'Get a personalized quote in your inbox within 2 hours. No commitment.',in:'Check-in',out:'Check-out',ad:'Adults',ki:'Children',em:'Email',from:'Estimated price',send:'Get my quote',ok_h:'Thank you!',ok_p:'Your quote is on its way to your inbox.',n:'nights',cur:'US$'},
+fr:{tag:'TOUT COMPRIS · PUNTA CANA',h1:'Votre paradis des Caraïbes',hp:'Plage de sable blanc, 5 restaurants et tout compris. Nous accueillons nos clients du monde entier dans leur langue.',cta:'Demander un devis',inc_e:'TOUT COMPRIS',inc_h:'Aucun souci à se faire',i1:'5 restaurants',i1p:'Dominicain, italien, japonais, buffet et grill de plage',i2:'Boissons illimitées',i2p:'Bars à la piscine, à la plage et au lobby',i3:'Plage privée',i3p:'Transats, serviettes et sports nautiques',i4:'Transfert gratuit',i4p:"Depuis et vers l'aéroport de Punta Cana",q_e:'DEVIS',q_h:'Planifiez votre voyage',q_p:'Recevez un devis personnalisé par e-mail en moins de 2 heures. Sans engagement.',in:'Arrivée',out:'Départ',ad:'Adultes',ki:'Enfants',em:'E-mail',from:'Prix estimé',send:'Recevoir mon devis',ok_h:'Merci !',ok_p:'Votre devis arrive dans votre boîte mail.',n:'nuits',cur:'US$'}};
+let lang='es';const $=id=>document.getElementById(id);
+function tr(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[lang][e.dataset.i]);document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));calc()}
+function calc(){const n=Math.max(1,Math.round((new Date($('out').value)-new Date($('in').value))/864e5)||1);const p=n*(+$('ad').value*145+ +$('ki').value*60);$('pr').textContent=L[lang].cur+p.toLocaleString('en-US');$('nights').textContent=n+' '+L[lang].n}
+const a=new Date();a.setDate(a.getDate()+30);const b=new Date(a);b.setDate(b.getDate()+5);$('in').value=a.toISOString().slice(0,10);$('out').value=b.toISOString().slice(0,10);
+['in','out','ad','ki'].forEach(i=>$(i).onchange=calc);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-l]');if(t){lang=t.dataset.l;tr()}});
+$('send').onclick=()=>{$('qf').style.display='none';$('done').style.display='block'};
+tr();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

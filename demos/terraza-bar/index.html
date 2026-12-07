@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Terraza Bar — Cócteles y reservas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0A0510;--card:#160B1F;--line:#2C1838;--pink:#FF3D8B;--cyan:#22E1FF;--ink:#FBEFFF;--muted:#B49BC2}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,.logo{font-family:'Bebas Neue',sans-serif;letter-spacing:.03em}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;position:absolute;width:100%;z-index:3}
+.logo{font-size:30px}.logo span{color:var(--pink);text-shadow:0 0 18px var(--pink)}
+nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}nav a{color:inherit;text-decoration:none}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:700;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 0 30px rgba(255,61,139,.45);font-size:14px;text-decoration:none;display:inline-block}
+.hero{min-height:90vh;display:grid;place-items:center;text-align:center;padding:110px 6% 60px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 20% 30%,rgba(255,61,139,.35),transparent 40%),radial-gradient(circle at 80% 60%,rgba(34,225,255,.25),transparent 40%),linear-gradient(180deg,#140820,#0A0510)}
+.hero .city{position:absolute;bottom:0;left:0;right:0;height:120px;background:repeating-linear-gradient(90deg,#1B0E26 0 60px,#120A1A 60px 90px,#1F1030 90px 160px);clip-path:polygon(0 60%,5% 60%,5% 20%,12% 20%,12% 50%,20% 50%,20% 10%,26% 10%,26% 45%,35% 45%,35% 30%,44% 30%,44% 60%,52% 60%,52% 5%,58% 5%,58% 40%,68% 40%,68% 25%,76% 25%,76% 55%,85% 55%,85% 15%,92% 15%,92% 50%,100% 50%,100% 100%,0 100%)}
+.hero small{color:var(--cyan);letter-spacing:.35em;font-weight:700;font-size:12px;text-shadow:0 0 12px var(--cyan)}
+.hero h1{font-size:clamp(70px,12vw,150px);line-height:.85;margin:16px 0}
+.hero h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 30px var(--pink)}
+.hero p{color:var(--muted);max-width:480px;margin:0 auto 28px;font-size:17px;line-height:1.6}
+section{padding:90px 6%;max-width:1200px;margin:0 auto}
+.sh{text-align:center;margin-bottom:40px}.sh h2{font-size:58px}.sh p{color:var(--muted)}
+.drinks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;transition:.3s}
+.dr:hover{border-color:var(--pink);box-shadow:0 0 40px rgba(255,61,139,.2);transform:translateY(-4px)}
+.dr .e{font-size:56px;margin-bottom:10px}.dr h3{font-size:17px}.dr p{color:var(--muted);font-size:13px;margin:6px 0 12px;min-height:36px}.dr b{color:var(--cyan);font-size:18px}
+.res{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.floor{position:relative;aspect-ratio:16/11;border-radius:16px;background:#0F0717;border:1px dashed var(--line);margin-top:14px}
+.stage{position:absolute;top:6%;left:30%;width:40%;height:12%;border-radius:10px;background:linear-gradient(90deg,var(--pink),#9333EA);display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.2em}
+.bar{position:absolute;right:4%;top:25%;width:8%;height:60%;border-radius:10px;background:#2A1638;display:grid;place-items:center;writing-mode:vertical-rl;font-size:11px;color:var(--muted);letter-spacing:.2em}
+.t{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:2px solid var(--cyan);background:rgba(34,225,255,.08);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.t small{display:block;font-size:9px;color:var(--muted);font-weight:500}
+.t.vip{border-color:#FACC15;background:rgba(250,204,21,.08)}
+.t.busy{border-color:#3A2A44;background:#1A1022;color:#5D4A6A;cursor:not-allowed}
+.t.on{background:var(--pink);border-color:var(--pink);box-shadow:0 0 24px var(--pink)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0F0717;color:var(--ink);font:inherit}
+.sum{margin:18px 0;padding:14px;border-radius:12px;background:#0F0717;font-size:14px;line-height:1.7;color:var(--muted)}.sum b{color:var(--ink)}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ev{border-radius:20px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.ev small{font-weight:700;letter-spacing:.15em;font-size:11px}.ev h3{font-family:'Bebas Neue';font-size:34px;line-height:1}
+footer{text-align:center;padding:30px 6% 110px;color:var(--muted);font-size:13px}
+.ok{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:50;padding:20px}.ok.on{display:grid}
+.ok .box{max-width:420px;text-align:center}.ok h2{font-size:44px;color:var(--pink)}.ok p{color:var(--muted);margin:10px 0 18px;line-height:1.6}
+@media(max-width:900px){nav{display:none}.drinks{grid-template-columns:1fr 1fr}.res,.events{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-demo="La Terraza Bar — Cócteles y reservas">
+<header><div class="logo">La Terraza<span>.</span></div><nav><a href="#carta">Carta</a><a href="#reservar">Reservar mesa</a><a href="#eventos">Eventos</a></nav><a class="btn" href="#reservar">Reservar</a></header>
+<div class="hero"><div class="city"></div><div style="position:relative">
+  <small>ROOFTOP · PISO 12 · ZONA COLONIAL</small>
+  <h1>Las noches<br><em>se viven arriba</em></h1>
+  <p>Cócteles de autor, DJ en vivo y la mejor vista de Santo Domingo. Elige tu mesa en el plano y resérvala en segundos.</p>
+  <a class="btn" href="#reservar">Elegir mi mesa →</a>
+</div></div>
+
+<section id="carta"><div class="sh"><h2>Carta de cócteles</h2><p>Creaciones de nuestra mixóloga · 2x1 de jueves a sábado de 6 a 8 PM</p></div>
+<div class="drinks">
+ <div class="dr"><div class="e">🍹</div><h3>Mamajuana Sour</h3><p>Mamajuana, limón, clara y amargo de la casa</p><b>RD$450</b></div>
+ <div class="dr"><div class="e">🍸</div><h3>Neón Martini</h3><p>Vodka, lychee y un toque de flor de jamaica</p><b>RD$520</b></div>
+ <div class="dr"><div class="e">🥃</div><h3>Old Fashioned Criollo</h3><p>Ron añejo dominicano, cacao y naranja</p><b>RD$580</b></div>
+ <div class="dr"><div class="e">🧉</div><h3>Chinola Mule</h3><p>Ginebra, chinola, jengibre y menta fresca</p><b>RD$480</b></div>
+</div></section>
+
+<section id="reservar"><div class="sh"><h2>Reserva tu mesa</h2><p>Toca una mesa disponible en el plano</p></div>
+<div class="res">
+ <div class="box"><b>Plano del rooftop</b>
+  <div class="floor" id="floor"><div class="stage">DJ BOOTH</div><div class="bar">BARRA</div></div>
+  <div class="legend"><span><i style="background:var(--cyan)"></i>Disponible</span><span><i style="background:#FACC15"></i>VIP (consumo mínimo)</span><span><i style="background:#3A2A44"></i>Ocupada</span></div>
+ </div>
+ <div class="box">
+  <b style="font-size:18px">Tu reserva</b>
+  <label>Fecha</label><input type="date" id="date">
+  <label>Hora de llegada</label><select id="hour"><option>7:00 PM</option><option>8:00 PM</option><option selected>9:00 PM</option><option>10:00 PM</option><option>11:00 PM</option></select>
+  <label>Personas</label><select id="ppl"><option>2</option><option selected>4</option><option>6</option><option>8</option></select>
+  <div class="sum" id="sum">Elige una mesa en el plano.</div>
+  <button class="btn" style="width:100%" id="book">Confirmar reserva</button>
+ </div>
+</div></section>
+
+<section id="eventos"><div class="sh"><h2>Esta semana</h2></div>
+<div class="events">
+ <div class="ev" style="background:linear-gradient(135deg,#FF3D8B,#7C1D3F)"><small>JUEVES</small><h3>Ladies Night</h3><span>Cócteles 2x1 para ellas toda la noche</span></div>
+ <div class="ev" style="background:linear-gradient(135deg,#7C3AED,#1E1B4B)"><small>VIERNES</small><h3>Reggaetón Clásico</h3><span>DJ Kairo desde las 10 PM</span></div>
+ <div class="ev" style="background:linear-gradient(135deg,#0891B2,#0C1E3A)"><small>SÁBADO</small><h3>Sunset Session</h3><span>House y atardecer desde las 6 PM</span></div>
+</div></section>
+<footer>La Terraza Bar · Calle El Conde #210, Piso 12, Zona Colonial · Mié–Dom 6 PM – 2 AM</footer>
+<div class="ok" id="ok"><div class="box"><h2>¡Mesa reservada!</h2><p id="ok-t"></p><button class="btn" onclick="ok.classList.remove('on')">Nos vemos 🍸</button></div></div>
+<script>
+const T=[{n:1,x:8,y:30,c:4},{n:2,x:26,y:30,c:4,b:1},{n:3,x:44,y:30,c:6,v:1},{n:4,x:62,y:30,c:6,v:1},{n:5,x:8,y:62,c:2},{n:6,x:26,y:62,c:4},{n:7,x:44,y:62,c:8,b:1},{n:8,x:62,y:62,c:4},{n:9,x:80,y:6,c:2,b:1}];
+let sel=null;const $=id=>document.getElementById(id);
+const d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));$('date').value=d.toISOString().slice(0,10);
+function draw(){
+ document.querySelectorAll('.t').forEach(e=>e.remove());
+ T.forEach(t=>{const b=document.createElement('button');b.className='t'+(t.v?' vip':'')+(t.b?' busy':'')+(sel===t.n?' on':'');b.style.left=t.x+'%';b.style.top=t.y+'%';b.innerHTML=`<span>M${t.n}<small>${t.c} pers.</small></span>`;if(!t.b)b.onclick=()=>{sel=t.n;draw()};$('floor').appendChild(b)});
+ const t=T.find(x=>x.n===sel);
+ $('sum').innerHTML=t?`<b>Mesa ${t.n}</b>${t.v?' · VIP':''} · hasta ${t.c} personas<br>${t.v?'Consumo mínimo: <b>RD$8,000</b>':'Sin consumo mínimo'}<br>Te esperamos hasta 20 min después de tu hora.`:'Elige una mesa en el plano.';
+}
+$('book').onclick=()=>{if(!sel){$('sum').innerHTML='<b style="color:var(--pink)">👆 Primero elige una mesa en el plano</b>';return}
+ $('ok-t').textContent=`Mesa ${sel} para ${$('ppl').value} personas, ${new Date($('date').value).toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} a las ${$('hour').value}. Te enviamos la confirmación por WhatsApp.`;$('ok').classList.add('on')};
+draw();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

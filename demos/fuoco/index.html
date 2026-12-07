@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuoco Trattoria — Cocina italiana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#14301F;--g2:#0D2016;--cream:#F4EDE1;--gold:#C8A15A;--ink:#1B1B17;--muted:#7C7768}
+body{font-family:Jost,sans-serif;font-weight:300;background:var(--cream);color:var(--ink)}
+.serif{font-family:'Cormorant Garamond',serif}
+header{position:absolute;width:100%;display:flex;justify-content:space-between;align-items:center;padding:26px 7%;color:var(--cream);z-index:3}
+.logo{font-size:30px;font-weight:700;letter-spacing:.12em}.logo i{color:var(--gold);font-style:normal}
+nav{display:flex;gap:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}nav a{color:inherit;text-decoration:none;opacity:.85}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:none;padding:14px 30px;font:500 13px Jost;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:.3s}
+.btn:hover,.btn.f{background:var(--gold);color:var(--g2)}
+.hero{min-height:94vh;background:radial-gradient(circle at 70% 55%,rgba(232,120,40,.35),transparent 35%),linear-gradient(160deg,var(--g),var(--g2));color:var(--cream);display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:120px 7% 60px;gap:40px}
+.hero small{letter-spacing:.4em;font-size:12px;color:var(--gold)}
+.hero h1{font-size:clamp(56px,7vw,104px);line-height:.95;font-weight:500;margin:18px 0 22px}.hero h1 em{color:var(--gold)}
+.hero p{font-size:18px;opacity:.8;max-width:440px;line-height:1.7;margin-bottom:34px}
+.fire{aspect-ratio:1;max-width:440px;margin-left:auto;border-radius:50%;border:1px solid rgba(200,161,90,.4);display:grid;place-items:center;font-size:150px;position:relative}
+.fire::before{content:'';position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(200,161,90,.3)}
+.fire span{animation:fl 2.4s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(255,120,30,.6))}@keyframes fl{50%{transform:scale(1.06) translateY(-6px)}}
+section{padding:100px 7%}
+.chef{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center;max-width:1150px;margin:0 auto}
+.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#D9CBB2,#B9A27C);display:grid;place-items:center;font-size:140px;position:relative}
+.portrait::after{content:'';position:absolute;inset:16px;border:1px solid rgba(255,255,255,.6)}
+.eyebrow{letter-spacing:.35em;font-size:12px;color:var(--gold);font-weight:500;text-transform:uppercase}
+h2{font-size:56px;font-weight:500;line-height:1.05;margin:14px 0 20px}
+.chef p{color:var(--muted);line-height:1.8;font-size:17px;margin-bottom:14px}
+.sign{font-family:'Cormorant Garamond';font-style:italic;font-size:30px;color:var(--g)}
+.menu{background:var(--g);color:var(--cream)}
+.mwrap{max-width:900px;margin:0 auto;text-align:center}
+.tabs{display:flex;justify-content:center;gap:8px;margin:30px 0 40px;flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:1px solid transparent;color:var(--cream);opacity:.6;padding:8px 14px;font:400 14px Jost;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.tab.on{opacity:1;border-color:var(--gold);color:var(--gold)}
+.dish{display:flex;align-items:baseline;gap:14px;padding:18px 0;text-align:left;border-bottom:1px solid rgba(244,237,225,.1)}
+.dish h3{font-family:'Cormorant Garamond';font-size:26px;font-weight:500}.dish p{opacity:.6;font-size:14px;margin-top:2px}
+.dish .dots{flex:1;border-bottom:1px dotted rgba(244,237,225,.3);transform:translateY(-6px)}.dish b{color:var(--gold);font-weight:500;font-size:18px;white-space:nowrap}
+.res{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:50px}
+.form{background:#fff;padding:34px;box-shadow:0 30px 60px rgba(20,48,31,.08)}
+label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;font-weight:500}
+input,select,textarea{width:100%;padding:13px;border:1px solid #DED6C6;background:var(--cream);font:400 15px Jost;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1px solid #DED6C6;background:#fff;padding:10px 0;font:500 14px Jost;cursor:pointer}.slot.on{background:var(--g);color:var(--cream);border-color:var(--g)}.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.form .btn{width:100%;margin-top:22px;background:var(--g);color:var(--cream);border-color:var(--g)}
+.conf{display:none;text-align:center;padding:30px 0}.conf h3{font-family:'Cormorant Garamond';font-size:40px;font-weight:500;color:var(--g)}.conf code{display:inline-block;margin:16px 0;padding:10px 18px;background:var(--cream);font-size:20px;letter-spacing:.2em}
+footer{background:var(--g2);color:rgba(244,237,225,.6);text-align:center;padding:40px 7% 110px;font-size:14px;letter-spacing:.05em}
+@media(max-width:900px){nav{display:none}.hero,.chef,.res{grid-template-columns:1fr}.fire{max-width:260px;margin:0 auto;font-size:100px}.slots{grid-template-columns:repeat(3,1fr)}h2{font-size:42px}}
+</style>
+</head>
+<body data-demo="Fuoco Trattoria — Reservas y menú">
+<header><div class="logo serif">FUOCO<i>.</i></div><nav><a href="#chef">El chef</a><a href="#menu">Menú</a><a href="#reservar">Reservas</a></nav></header>
+<div class="hero">
+ <div><small>TRATTORIA · DESDE 2011</small><h1 class="serif">Cocina italiana<br><em>al fuego de leña</em></h1><p>Pasta hecha a mano cada mañana, pizzas en horno napolitano y una cava de 120 etiquetas.</p><a class="btn f" href="#reservar">Reservar mesa</a></div>
+ <div class="fire"><span>🔥</span></div>
+</div>
+<section id="chef"><div class="chef">
+ <div class="portrait">👨‍🍳</div>
+ <div><span class="eyebrow">El chef</span><h2 class="serif">“La cocina es memoria y fuego”</h2>
+  <p>Formado en Bologna y Nápoles, nuestro chef ejecutivo trae a Santo Domingo las recetas que aprendió de las nonnas italianas, con producto local de temporada.</p>
+  <p>Cada plato sale del horno de leña o de la mesa de pasta que ves desde tu mesa.</p>
+  <div class="sign">Chef Marco R.</div></div>
+</div></section>
+<section class="menu" id="menu"><div class="mwrap"><span class="eyebrow">La carta</span><h2 class="serif">Menú</h2><div class="tabs" id="tabs"></div><div id="dishes"></div></div></section>
+<section id="reservar"><div class="res">
+ <div><span class="eyebrow">Reservas</span><h2 class="serif">Tu mesa te espera</h2><p style="color:var(--muted);line-height:1.8;font-size:17px">Confirmación inmediata. Para grupos de más de 10 personas o eventos privados, escríbenos y te preparamos un menú especial.</p>
+  <p style="margin-top:24px;line-height:2"><b style="font-weight:500">Martes a Domingo</b><br>Almuerzo 12:00 – 3:30 PM<br>Cena 7:00 – 11:30 PM</p></div>
+ <div class="form" id="form">
+  <div id="fields">
+   <div class="row"><div><label>Fecha</label><input type="date" id="date"></div><div><label>Personas</label><select id="ppl"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+   <label>Hora</label><div class="slots" id="slots"></div>
+   <div class="row"><div><label>Nombre</label><input id="name" placeholder="Tu nombre"></div><div><label>Ocasión</label><select><option>Ninguna</option><option>Cumpleaños</option><option>Aniversario</option><option>Negocios</option></select></div></div>
+   <label>Petición especial</label><textarea rows="2" placeholder="Alergias, silla para bebé, mesa en terraza..."></textarea>
+   <button class="btn" id="book">Confirmar reserva</button>
+  </div>
+  <div class="conf" id="conf"><h3>Grazie mille!</h3><p id="ct" style="color:var(--muted);line-height:1.7"></p><code id="code"></code><p style="font-size:13px;color:var(--muted)">Presenta este código al llegar.</p></div>
+ </div>
+</div></section>
+<footer>FUOCO TRATTORIA · Av. Sarasota #77, Bella Vista, Santo Domingo · 809-555-0133</footer>
+<script>
+const M={'Antipasti':[['Burrata pugliese','Tomates confitados, albahaca y aceite de oliva',690],['Carpaccio di manzo','Rúcula, parmesano y alcaparras',750],['Arancini','Risotto frito relleno de mozzarella',520]],
+'Pasta':[['Tagliatelle al ragù','Ragú boloñés cocinado 8 horas',980],['Cacio e pepe','Pecorino romano y pimienta negra',850],['Ravioli di zucca','Calabaza, mantequilla y salvia',920]],
+'Pizza':[['Margherita DOP','San Marzano, fior di latte y albahaca',780],['Diavola','Salame picante y miel de chile',890],['Tartufo','Crema de trufa, hongos y stracciatella',1250]],
+'Dolci':[['Tiramisù della casa','Receta de la familia del chef',420],['Panna cotta','Con coulis de frutos rojos',380]]};
+let tab='Pasta',slot=null;const $=id=>document.getElementById(id);
+function draw(){$('tabs').innerHTML=Object.keys(M).map(k=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${k}</button>`).join('');
+ $('dishes').innerHTML=M[tab].map(d=>`<div class="dish"><div><h3>${d[0]}</h3><p>${d[1]}</p></div><span class="dots"></span><b>RD$${d[2].toLocaleString('es-DO')}</b></div>`).join('')}
+const S=['12:30','1:00','1:30','2:00','7:00','7:30','8:00','8:30','9:00','9:30','10:00','10:30'];
+function slots(){const d=$('date').value.slice(-1);$('slots').innerHTML=S.map((s,i)=>`<button class="slot ${slot===i?'on':''}" data-s="${i}" ${(i*3+ +d)%5===0?'disabled':''}>${s}</button>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-s]');if(!t)return;if(t.dataset.t){tab=t.dataset.t;draw()}if(t.dataset.s){slot=+t.dataset.s;slots()}});
+const d=new Date();d.setDate(d.getDate()+3);$('date').value=d.toISOString().slice(0,10);$('date').onchange=()=>{slot=null;slots()};
+$('book').onclick=()=>{if(slot===null){$('slots').style.outline='2px solid #C0392B';return}
+ $('ct').textContent=`${$('name').value?$('name').value+', tu':'Tu'} mesa para ${$('ppl').value} está confirmada el ${new Date($('date').value).toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} a las ${S[slot]} PM.`;
+ $('code').textContent='FU-'+Math.random().toString(36).slice(2,7).toUpperCase();$('fields').style.display='none';$('conf').style.display='block'};
+draw();slots();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

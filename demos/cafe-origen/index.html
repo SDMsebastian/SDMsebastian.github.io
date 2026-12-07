@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Origen — Café de altura dominicano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7EFE5;--brown:#4A2C1A;--brown2:#6B4226;--terra:#C8693A;--ink:#2A1A10;--muted:#8B7060;--line:#E6D6C3}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+.f{font-family:Fraunces,serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 6%}
+.logo{font-size:26px;font-weight:800;color:var(--brown)}
+.status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}.status i{width:9px;height:9px;border-radius:50%;background:#16A34A}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:30px 6% 80px;max-width:1250px;margin:0 auto}
+.hero h1{font-size:clamp(46px,6vw,80px);line-height:1;color:var(--brown)}
+.hero h1 span{color:var(--terra);font-style:italic}
+.hero p{font-size:18px;color:var(--muted);line-height:1.65;margin:22px 0 30px;max-width:460px}
+.btn{display:inline-block;background:var(--brown);color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.cup{aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:linear-gradient(140deg,#E8C9A6,#C8693A);display:grid;place-items:center;font-size:160px;box-shadow:inset -20px -30px 60px rgba(74,44,26,.25)}
+section{padding:90px 6%;max-width:1250px;margin:0 auto}
+.eb{color:var(--terra);font-weight:700;letter-spacing:.2em;font-size:12px}
+h2{font-size:48px;color:var(--brown);margin:10px 0 36px;line-height:1.05}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.story::before{content:'';position:absolute;top:28px;left:5%;right:5%;height:2px;background:repeating-linear-gradient(90deg,var(--terra) 0 8px,transparent 8px 16px)}
+.st{position:relative}.st b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--brown);color:#fff;font-size:24px;margin-bottom:16px;border:5px solid var(--bg)}
+.st h3{font-family:Fraunces;font-size:22px;color:var(--brown)}.st small{color:var(--terra);font-weight:700}.st p{color:var(--muted);font-size:15px;line-height:1.6;margin-top:6px}
+.menu{background:var(--brown);color:#F7EFE5;border-radius:36px;padding:60px}
+.menu h2{color:#fff}
+.season{display:inline-block;background:var(--terra);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:24px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 50px}
+.mi{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(247,239,229,.15)}
+.mi h3{font-size:18px;font-weight:700}.mi p{font-size:14px;opacity:.65;margin-top:3px}.mi b{font-family:Fraunces;font-size:20px;color:#F3C9A1}
+.new{font-size:10px;background:#F3C9A1;color:var(--brown);padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px}
+.hours li{list-style:none;display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}.hours li.t{font-weight:700;color:var(--terra)}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+.sp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:26px;background:var(--bg);cursor:pointer;transition:.2s}
+.sp.on{border:2px solid var(--brown);background:#F3E3D0}.sp.gift{border-color:var(--terra)}
+.msg{font-weight:700;color:var(--terra);min-height:24px}
+footer{text-align:center;color:var(--muted);padding:30px 6% 110px;font-size:14px}
+@media(max-width:900px){.hero,.two,.mgrid{grid-template-columns:1fr}.story{grid-template-columns:1fr 1fr}.story::before{display:none}.menu{padding:36px 24px}.cup{max-width:300px;font-size:110px;margin:0 auto}}
+</style>
+</head>
+<body data-demo="Café Origen — Cafetería con tarjeta de lealtad">
+<header><div class="logo f">café origen</div><span class="status" id="status"><i></i>Abierto ahora</span></header>
+<div class="hero">
+ <div><h1 class="f">Del cafetal de Jarabacoa <span>a tu taza</span></h1><p>Tostamos cada semana café de pequeños productores de la cordillera. Ven por un espresso o quédate toda la tarde.</p><a class="btn" href="#menu">Ver el menú de temporada</a></div>
+ <div class="cup">☕</div>
+</div>
+<section><span class="eb">NUESTRA HISTORIA</span><h2 class="f">Del grano a la taza</h2>
+<div class="story">
+ <div class="st"><b>🌱</b><small>2014</small><h3>La finca</h3><p>Conocimos a la familia Peralta y su café a 1,200 metros de altura.</p></div>
+ <div class="st"><b>🔥</b><small>2017</small><h3>El tostador</h3><p>Compramos nuestro primer tostador y empezamos a vender por libras.</p></div>
+ <div class="st"><b>☕</b><small>2020</small><h3>La cafetería</h3><p>Abrimos las puertas en Gazcue para servirlo como se merece.</p></div>
+ <div class="st"><b>🤝</b><small>Hoy</small><h3>Comercio justo</h3><p>Trabajamos con 12 familias productoras y les pagamos un precio justo.</p></div>
+</div></section>
+<section id="menu" style="padding-top:0"><div class="menu"><span class="eb" style="color:#F3C9A1">MENÚ</span><h2 class="f">Para hoy</h2><span class="season">🍂 Temporada de diciembre</span>
+<div class="mgrid">
+ <div class="mi"><div><h3>Espresso de origen</h3><p>Jarabacoa · notas a chocolate y panela</p></div><b>RD$140</b></div>
+ <div class="mi"><div><h3>Latte de jengibre <span class="new">TEMPORADA</span></h3><p>Espresso, leche y jengibre dominicano</p></div><b>RD$245</b></div>
+ <div class="mi"><div><h3>Cold brew 18 horas</h3><p>Suave, dulce y sin acidez</p></div><b>RD$210</b></div>
+ <div class="mi"><div><h3>Ponche de café <span class="new">TEMPORADA</span></h3><p>Cold brew, leche condensada y canela</p></div><b>RD$260</b></div>
+ <div class="mi"><div><h3>Pan de batata</h3><p>Horneado aquí cada mañana</p></div><b>RD$120</b></div>
+ <div class="mi"><div><h3>Croissant de guayaba y queso</h3><p>Hojaldre de mantequilla</p></div><b>RD$165</b></div>
+</div></div></section>
+<section style="padding-top:0"><div class="two">
+ <div class="card"><span class="eb">HORARIO</span><h2 class="f" style="font-size:34px;margin-bottom:16px">Te esperamos</h2><ul class="hours" id="hours"></ul><p style="margin-top:16px;color:var(--muted)">📍 Calle Santiago #12, Gazcue, Santo Domingo</p></div>
+ <div class="card"><span class="eb">TARJETA DE LEALTAD</span><h2 class="f" style="font-size:34px;margin-bottom:6px">El 10.º café va por nosotros</h2><p style="color:var(--muted)">Toca para sumar un sello con cada compra.</p>
+  <div class="stamps" id="stamps"></div><p class="msg" id="msg"></p></div>
+</div></section>
+<footer>Café Origen · Tostado en Santo Domingo con café de Jarabacoa</footer>
+<script>
+const H=[['Domingo','8:00 AM – 2:00 PM',8,14],['Lunes','7:00 AM – 7:00 PM',7,19],['Martes','7:00 AM – 7:00 PM',7,19],['Miércoles','7:00 AM – 7:00 PM',7,19],['Jueves','7:00 AM – 7:00 PM',7,19],['Viernes','7:00 AM – 9:00 PM',7,21],['Sábado','8:00 AM – 9:00 PM',8,21]];
+const n=new Date(),d=n.getDay(),h=n.getHours();
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===d?'t':''}"><span>${H[i][0]}${i===d?' (hoy)':''}</span><span>${H[i][1]}</span></li>`).join('');
+if(h<H[d][2]||h>=H[d][3])document.getElementById('status').innerHTML='<i style="background:#DC2626"></i>Cerrado · Abre '+(h<H[d][2]?'hoy':'mañana')+' a las '+H[h<H[d][2]?d:(d+1)%7][1].split(' – ')[0];
+let s=3;function stamps(){document.getElementById('stamps').innerHTML=[...Array(10)].map((_,i)=>`<div class="sp ${i<s?'on':''} ${i===9?'gift':''}" data-i>${i<s?'☕':i===9?'🎁':''}</div>`).join('');
+ document.getElementById('msg').textContent=s>=10?'🎉 ¡Tu próximo café es gratis!':`Te faltan ${10-s} sellos para tu café gratis`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-i]')){s=s>=10?0:s+1;stamps()}});stamps();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

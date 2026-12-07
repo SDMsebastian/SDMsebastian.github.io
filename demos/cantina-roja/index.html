@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cantina Roja — Promos de la semana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#D7263D;--red2:#A3162A;--cream:#FFF4E0;--ink:#1D0F0A;--yel:#FFC93C;--green:#1B998B}
+body{font-family:Archivo,sans-serif;background:var(--cream);color:var(--ink)}
+.rye{font-family:Rye,serif}
+.strip{height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 30px,var(--yel) 30px 60px,var(--green) 60px 90px,#fff 90px 120px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:var(--red);color:#fff}
+.logo{font-size:30px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;padding:14px 24px;border-radius:12px;border:0;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.btn.y{background:var(--yel);color:var(--ink)}
+.hero{background:var(--red);color:#fff;padding:50px 6% 80px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.95}
+.hero p{font-size:18px;margin:20px 0 26px;opacity:.9;max-width:480px;line-height:1.5}
+.hh{background:var(--ink);border-radius:24px;padding:30px;text-align:center;border:4px solid var(--yel);transform:rotate(2deg)}
+.hh small{color:var(--yel);font-weight:900;letter-spacing:.2em}
+.hh .cd{display:flex;justify-content:center;gap:12px;margin:16px 0}
+.hh .cd div{background:#2C1A12;border-radius:12px;padding:12px 10px;min-width:72px}.hh .cd b{display:block;font-size:38px;font-weight:900;color:var(--yel)}.hh .cd span{font-size:11px;opacity:.7}
+section{padding:80px 6%;max-width:1200px;margin:0 auto}
+h2{font-size:46px;margin-bottom:8px}.sub{color:#7A5A4A;margin-bottom:34px;font-size:17px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.day{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 14px;position:relative;min-height:200px;display:flex;flex-direction:column;box-shadow:5px 5px 0 var(--ink);transition:.2s}
+.day:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.day small{font-weight:900;letter-spacing:.1em;color:#7A5A4A}.day .e{font-size:40px;margin:10px 0}
+.day h3{font-size:17px;line-height:1.15}.day p{font-size:13px;color:#7A5A4A;margin-top:6px}
+.day.today{background:var(--yel)}.day.today::before{content:'HOY';position:absolute;top:-12px;right:12px;background:var(--red);color:#fff;font-weight:900;font-size:11px;padding:4px 10px;border-radius:999px}
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:stretch}
+.info{background:var(--ink);color:#fff;border-radius:24px;padding:34px}
+.info li{list-style:none;padding:14px 0;border-bottom:1px solid #3A2A22;display:flex;gap:14px}.info li:last-child{border:0}
+.map{border-radius:24px;overflow:hidden;border:3px solid var(--ink);min-height:340px}
+.map iframe{width:100%;height:100%;border:0;min-height:340px}
+.open{display:inline-flex;gap:8px;align-items:center;font-weight:700;margin-bottom:10px}.open i{width:10px;height:10px;border-radius:50%;background:#22C55E}
+footer{text-align:center;padding:30px 6% 110px;font-size:14px;color:#7A5A4A}
+@media(max-width:1000px){.week{grid-template-columns:repeat(2,1fr)}.hero,.loc{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-demo="Cantina Roja — Promos y ubicación">
+<div class="strip"></div>
+<header><div class="logo rye">Cantina Roja</div><a class="btn y" href="#ubicacion">📍 Cómo llegar</a></header>
+<div class="hero">
+ <div><h1 class="rye">Tacos, tequila y buena música</h1><p>Cada día de la semana tiene su promo. Mira la de hoy, cuenta los minutos para el Happy Hour y llega sin perderte.</p><a class="btn y" href="#promos">Ver promos de la semana</a></div>
+ <div class="hh"><small>HAPPY HOUR EMPIEZA EN</small><div class="cd" id="cd"></div><p>Margaritas y cervezas a <b style="color:var(--yel)">mitad de precio</b> de 5 a 7 PM</p></div>
+</div>
+<section id="promos"><h2 class="rye">Promos de la semana</h2><p class="sub">Todas las semanas, sin cupones y sin letra pequeña.</p><div class="week" id="week"></div></section>
+<section id="ubicacion" style="padding-top:0"><div class="loc">
+ <div class="info"><span class="open" id="open"><i></i>Abierto ahora</span><h2 class="rye" style="font-size:36px">Ven a vernos</h2>
+  <ul><li>📍<span>Av. Gustavo Mejía Ricart #54, Piantini, Santo Domingo</span></li><li>🕐<span>Lun–Jue 4 PM – 12 AM<br>Vie–Dom 12 PM – 2 AM</span></li><li>🅿️<span>Parqueo gratis para clientes</span></li><li>📞<span>809-555-0166</span></li></ul></div>
+ <div class="map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Piantini%2C%20Santo%20Domingo&z=15&output=embed"></iframe></div>
+</div></section>
+<footer>Cantina Roja · Tacos de verdad desde 2019</footer>
+<script>
+const P=[['DOMINGO','🌮','Taco Domingo','3 tacos + soda a RD$399'],['LUNES','🍺','Lunes de cubetas','5 cervezas por RD$650'],['MARTES','🌮','Martes de tacos','Tacos al pastor 2x1'],['MIÉRCOLES','🎤','Karaoke Night','Shots gratis al que cante'],['JUEVES','🍹','Margarita Thursday','Margaritas a RD$199'],['VIERNES','🎸','Mariachi en vivo','Desde las 9 PM'],['SÁBADO','⚽','Partido + nachos','Nachos gigantes a RD$350']];
+const td=new Date().getDay();
+document.getElementById('week').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="day ${i===td?'today':''}"><small>${P[i][0]}</small><div class="e">${P[i][1]}</div><h3>${P[i][2]}</h3><p>${P[i][3]}</p></div>`).join('');
+function tick(){const n=new Date(),s=new Date(n);s.setHours(17,0,0,0);const e=new Date(n);e.setHours(19,0,0,0);
+ let html;if(n>=s&&n<e){html='<div style="min-width:auto;padding:16px 20px"><b>¡ES AHORA!</b><span>Hasta las 7 PM</span></div>'}else{if(n>=e)s.setDate(s.getDate()+1);let d=Math.floor((s-n)/1000);const h=Math.floor(d/3600),m=Math.floor(d%3600/60),x=d%60;html=[[h,'horas'],[m,'min'],[x,'seg']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+ document.getElementById('cd').innerHTML=html}
+tick();setInterval(tick,1000);
+const h=new Date().getHours();const week=[1,2,3,4].includes(td);const opensAt=week?16:12;
+const isOpen=h>=opensAt||h<(td===0||td===6||td===1?2:0);
+if(!isOpen){document.getElementById('open').innerHTML='<i style="background:#EF4444"></i>Cerrado ahora · Abre hoy a las '+(week?'4 PM':'12 PM')}
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

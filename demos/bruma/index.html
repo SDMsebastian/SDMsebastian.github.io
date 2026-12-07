@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruma Coffee House — Café para trabajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#EEF0F2;--ink:#14171A;--muted:#6B7480;--line:#D7DCE1;--card:#fff;--acc:#4F6D7A}
+body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--ink)}
+.mono{font-family:'JetBrains Mono',monospace}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 6%;max-width:1300px;margin:0 auto}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em}.logo span{color:var(--muted);font-weight:400}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:13px 20px;font:600 14px 'Inter Tight';cursor:pointer;text-decoration:none}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{max-width:1300px;margin:0 auto;padding:40px 6% 60px}
+.hero h1{font-size:clamp(46px,7vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:600;max-width:900px}
+.hero h1 span{color:var(--muted)}
+.hero p{color:var(--muted);font-size:19px;max-width:520px;margin:24px 0 30px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1300px;margin:0 auto;padding:0 6%}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stat small{color:var(--muted);font-size:13px}.stat b{display:block;font-size:34px;letter-spacing:-.03em;margin-top:8px;font-weight:600}
+.bar{height:6px;background:#E5E8EB;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:1s}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#15803D;font-weight:600}.live i{width:7px;height:7px;border-radius:50%;background:#22C55E;animation:p 1.5s infinite}@keyframes p{50%{opacity:.3}}
+section{max-width:1300px;margin:0 auto;padding:90px 6%}
+h2{font-size:44px;letter-spacing:-.035em;font-weight:600;margin-bottom:8px}.sub{color:var(--muted);margin-bottom:34px;font-size:17px}
+.book{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.z{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+.z.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.z b{display:block;margin:8px 0 2px}.z small{color:var(--muted)}
+.seats{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.seat{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#F6F7F8;cursor:pointer;font:500 11px 'JetBrains Mono';color:var(--muted)}
+.seat.busy{background:#DDE1E5;cursor:not-allowed;color:#AEB5BD}.seat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hrs{display:flex;gap:8px;margin:18px 0}.hrs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;font:600 14px 'Inter Tight';cursor:pointer}.hrs button.on{background:var(--ink);color:#fff}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.line span{color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font-size:26px;font-weight:600;margin:18px 0;letter-spacing:-.02em}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.pk div{font-size:28px;margin-bottom:12px}.pk p{color:var(--muted);font-size:15px;margin-top:4px;line-height:1.5}
+.ticket{display:none;text-align:center}.ticket .mono{font-size:28px;letter-spacing:.1em;margin:14px 0;padding:14px;border:1px dashed var(--line);border-radius:12px}
+footer{max-width:1300px;margin:0 auto;padding:30px 6% 110px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
+@media(max-width:900px){.stats,.perks{grid-template-columns:1fr 1fr}.book{grid-template-columns:1fr}.zones{grid-template-columns:1fr}.seats{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body data-demo="Bruma Coffee House — Café para trabajar">
+<header><div class="logo">bruma <span>coffee house</span></div><a href="#reservar" class="btn">Reservar puesto</a></header>
+<div class="hero"><h1>Buen café. Wi-Fi rápido. <span>Cero ruido.</span></h1><p>El lugar para trabajar, estudiar o cerrar ese proyecto. Mira cuántos puestos hay libres ahora y reserva el tuyo antes de llegar.</p><a href="#reservar" class="btn">Ver puestos disponibles</a></div>
+<div class="stats">
+ <div class="stat"><span class="live"><i></i>EN VIVO</span><small style="display:block;margin-top:6px">Puestos libres ahora</small><b id="free">—</b><div class="bar"><i id="occ" style="width:0"></i></div></div>
+ <div class="stat"><small>Velocidad del Wi-Fi</small><b class="mono" style="font-size:30px">300 Mbps</b></div>
+ <div class="stat"><small>Enchufes</small><b>En cada mesa</b></div>
+ <div class="stat"><small>Horario</small><b>7 AM – 10 PM</b></div>
+</div>
+<section id="reservar"><h2>Reserva tu puesto</h2><p class="sub">Elige la zona, tu mesa y cuántas horas te quedas. Incluye un café de la casa.</p>
+<div class="book">
+ <div class="box">
+  <div class="zones" id="zones"></div>
+  <div class="seats" id="seats"></div>
+  <p style="color:var(--muted);font-size:13px;margin-top:12px">⬜ Libre · ▪️ Ocupado · ⬛ Tu selección</p>
+ </div>
+ <div class="box">
+  <div id="form"><b style="font-size:18px">Resumen</b>
+   <div class="hrs" id="hrs"></div>
+   <div class="line"><span>Zona</span><b id="r-z"></b></div><div class="line"><span>Puesto</span><b id="r-s">—</b></div><div class="line"><span>Incluye</span><b>1 café + Wi-Fi</b></div>
+   <div class="tot"><span>Total</span><span id="r-t"></span></div>
+   <button class="btn" style="width:100%" id="go">Reservar ahora</button></div>
+  <div class="ticket" id="ticket"><b style="font-size:20px">✓ Puesto reservado</b><div class="mono" id="code"></div><p style="color:var(--muted)" id="tk"></p></div>
+ </div>
+</div></section>
+<section style="padding-top:0"><div class="perks">
+ <div class="pk"><div>🔇</div><b>Zona silenciosa</b><p>Sin llamadas ni música alta. Solo concentración.</p></div>
+ <div class="pk"><div>🎧</div><b>Cabinas para llamadas</b><p>Dos cabinas insonorizadas para tus reuniones.</p></div>
+ <div class="pk"><div>🧾</div><b>Facturamos con RNC</b><p>Para que tu empresa te lo reembolse.</p></div>
+</div></section>
+<footer><span>Bruma Coffee House · Av. Lope de Vega #29, Naco, Santo Domingo</span><span>Pase de día RD$650 · Mes RD$7,500</span></footer>
+<script>
+const Z=[{n:'Zona silenciosa',e:'🔇',p:150,c:16},{n:'Mesas compartidas',e:'💬',p:120,c:16},{n:'Sala de reuniones',e:'🗂️',p:600,c:4}];
+const busy=[2,5,6,9,11,14];let z=0,s=null,h=2;const $=id=>document.getElementById(id);
+function draw(){
+ $('zones').innerHTML=Z.map((x,i)=>`<button class="z ${i===z?'on':''}" data-z="${i}">${x.e}<b>${x.n}</b><small>RD$${x.p} / hora</small></button>`).join('');
+ $('seats').innerHTML=[...Array(Z[z].c)].map((_,i)=>{const b=busy.includes((i+z*3)%17);return `<button class="seat ${b?'busy':''} ${s===i?'on':''}" ${b?'disabled':''} data-s="${i}">${String.fromCharCode(65+z)}${i+1}</button>`}).join('');
+ $('hrs').innerHTML=[1,2,4,8].map(x=>`<button class="${x===h?'on':''}" data-h="${x}">${x===8?'Día':x+'h'}</button>`).join('');
+ $('r-z').textContent=Z[z].n;$('r-s').textContent=s===null?'Elige uno':String.fromCharCode(65+z)+(s+1);
+ const t=h===8&&z<2?650:Z[z].p*h;$('r-t').textContent='RD$'+t.toLocaleString('es-DO');
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-z],[data-s],[data-h]');if(!t||t.disabled)return;if(t.dataset.z){z=+t.dataset.z;s=null}if(t.dataset.s)s=+t.dataset.s;if(t.dataset.h)h=+t.dataset.h;draw()});
+$('go').onclick=()=>{if(s===null){$('r-s').style.color='#DC2626';return}$('code').textContent='BRM-'+String.fromCharCode(65+z)+(s+1)+'-'+Math.floor(1000+Math.random()*9000);
+ $('tk').textContent=`${Z[z].n}, puesto ${$('r-s').textContent}, ${h===8?'todo el día':h+' horas'}. Muestra este código en la barra y tu café va por la casa.`;$('form').style.display='none';$('ticket').style.display='block'};
+const total=36,used=13+new Date().getHours()%9;$('free').textContent=(total-used)+' de '+total;setTimeout(()=>$('occ').style.width=(used/total*100)+'%',300);
+draw();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

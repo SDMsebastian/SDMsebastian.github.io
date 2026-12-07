@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda Central — Pide y recoge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#15803D;--g2:#166534;--y:#FACC15;--ink:#14231A;--muted:#64748B;--line:#E2E8E4;--bg:#F6F8F6}
+body{font-family:Nunito,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:var(--g);color:#fff;font-size:13px;font-weight:700;display:flex;justify-content:center;gap:24px;padding:8px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;gap:18px;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px;color:var(--g);white-space:nowrap}.logo span{background:var(--y);color:var(--ink);padding:0 6px;border-radius:6px;margin-left:4px}
+.search{flex:1;position:relative}.search input{width:100%;padding:13px 16px 13px 42px;border-radius:12px;border:2px solid var(--line);font:700 15px Nunito;background:var(--bg)}.search input:focus{outline:0;border-color:var(--g)}
+.search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.cartb{background:var(--y);border:0;border-radius:12px;padding:12px 16px;font:900 15px Nunito;cursor:pointer;white-space:nowrap}
+.hero{margin:22px 5%;display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.banner{background:linear-gradient(120deg,var(--g),#22C55E);border-radius:24px;color:#fff;padding:40px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.banner h1{font-size:clamp(30px,4vw,50px);line-height:1.05;font-weight:900}.banner p{opacity:.9;margin:10px 0 18px;font-size:17px}
+.banner .e{font-size:120px}
+.pill{display:inline-block;background:var(--y);color:var(--ink);font-weight:900;padding:8px 16px;border-radius:999px}
+.store{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.store h3{font-size:18px;margin-bottom:10px}.store li{list-style:none;display:flex;gap:10px;padding:8px 0;font-size:14px;font-weight:700;color:#334155}
+.open{display:inline-flex;align-items:center;gap:6px;background:#DCFCE7;color:var(--g2);font-weight:900;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+main{padding:10px 5% 120px}
+.cats{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;padding-bottom:4px}
+.cat{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font:800 14px Nunito;cursor:pointer;white-space:nowrap}.cat.on{border-color:var(--g);background:#F0FDF4;color:var(--g2)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.p{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;position:relative}
+.p .img{height:100px;display:grid;place-items:center;font-size:56px;background:var(--bg);border-radius:12px;margin-bottom:10px}
+.p h4{font-size:14px;font-weight:800;line-height:1.3;flex:1}.p small{color:var(--muted);font-weight:700}
+.p .r{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.p .r b{font-size:17px;font-weight:900}
+.add{width:36px;height:36px;border-radius:10px;border:0;background:var(--g);color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.off{position:absolute;top:10px;left:10px;background:#DC2626;color:#fff;font-size:11px;font-weight:900;padding:3px 8px;border-radius:6px}
+.q{display:flex;align-items:center;gap:6px}.q button{width:30px;height:30px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:900;cursor:pointer}
+.none{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;font-weight:700}
+.panel{position:fixed;right:20px;bottom:90px;width:min(340px,calc(100% - 40px));background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:20px;z-index:20;display:none}
+.panel.on{display:block}.panel li{list-style:none;display:flex;justify-content:space-between;padding:6px 0;font-size:14px;font-weight:700}
+.panel .t{display:flex;justify-content:space-between;font-size:20px;font-weight:900;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.panel select{width:100%;margin:12px 0;padding:10px;border-radius:10px;border:2px solid var(--line);font:700 14px Nunito}
+.panel .go{width:100%;border:0;background:var(--g);color:#fff;padding:13px;border-radius:12px;font:900 15px Nunito;cursor:pointer}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.banner .e{display:none}.logo{display:none}}
+</style>
+</head>
+<body data-demo="Tienda Central — Catálogo con búsqueda">
+<div class="top"><span>🕐 Abierto todos los días 7 AM – 10 PM</span><span>🛵 Delivery gratis desde RD$1,000</span></div>
+<header><div class="logo">Tienda<span>Central</span></div><label class="search"><input id="q" placeholder="Busca arroz, leche, detergente..."></label><button class="cartb" id="cartb">🧺 <span id="cnt">0</span></button></header>
+<div class="hero">
+ <div class="banner"><div><span class="pill">OFERTAS DE LA SEMANA</span><h1>Haz tu compra en 2 minutos</h1><p>Busca, agrega y pasa a recogerla lista o te la llevamos.</p></div><div class="e">🛒</div></div>
+ <div class="store"><span class="open">● Abierto ahora</span><h3>Tienda Central Los Prados</h3><ul><li>📍 Calle Max Henríquez Ureña #40</li><li>📞 809-555-0150</li><li>🅿️ Parqueo frente a la tienda</li><li>💳 Tarjeta, efectivo y transferencia</li></ul></div>
+</div>
+<main><div class="cats" id="cats"></div><div class="grid" id="grid"></div></main>
+<div class="panel" id="panel"><b style="font-size:18px">Tu compra</b><ul id="list" style="margin-top:10px"></ul><div class="t"><span>Total</span><span id="tot">RD$0</span></div>
+ <select id="mode"><option>Recoger en tienda (listo en 20 min)</option><option>Delivery a domicilio</option></select><button class="go" id="go">Enviar pedido</button></div>
+<script>
+const P=[['Despensa','Arroz selecto 10 lb','🍚',395,0],['Despensa','Habichuelas rojas 1 lb','🫘',95,0],['Despensa','Aceite de soya 1 gal','🫗',690,10],['Despensa','Pasta spaghetti','🍝',55,0],['Lácteos','Leche entera 1 L','🥛',85,0],['Lácteos','Queso de freír 1 lb','🧀',260,0],['Lácteos','Huevos (30)','🥚',330,5],['Bebidas','Agua 5 gal','💧',90,0],['Bebidas','Refresco 2 L','🥤',110,0],['Bebidas','Café molido 1 lb','☕',310,15],['Limpieza','Detergente 5 lb','🧼',450,0],['Limpieza','Cloro 1 gal','🧴',120,0],['Frutas','Plátanos (3)','🍌',75,0],['Frutas','Aguacate','🥑',60,0],['Frutas','Tomates 1 lb','🍅',70,0]];
+const cats=['Todo','Despensa','Lácteos','Bebidas','Limpieza','Frutas'];let cat='Todo';const cart={};const $=id=>document.getElementById(id);
+const price=p=>Math.round(p[3]*(1-p[4]/100));const fmt=n=>'RD$'+n.toLocaleString('es-DO');
+function draw(){const q=$('q').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ $('cats').innerHTML=cats.map(c=>`<button class="cat ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+ const L=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='Todo'||p[0]===cat)&&p[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q));
+ $('grid').innerHTML=L.length?L.map(([p,i])=>`<div class="p">${p[4]?`<span class="off">-${p[4]}%</span>`:''}<div class="img">${p[2]}</div><h4>${p[1]}</h4><small>${p[0]}</small><div class="r"><div><b>${fmt(price(p))}</b>${p[4]?`<br><small style="text-decoration:line-through">${fmt(p[3])}</small>`:''}</div>${cart[i]?`<div class="q"><button data-m="${i}">−</button><b>${cart[i]}</b><button data-a="${i}">+</button></div>`:`<button class="add" data-a="${i}">+</button>`}</div></div>`).join(''):`<div class="none">No encontramos "${$('q').value}". Escríbenos y te lo conseguimos 😉</div>`;
+ const ids=Object.keys(cart);let t=0,n=0;$('list').innerHTML=ids.map(i=>{t+=price(P[i])*cart[i];n+=cart[i];return `<li><span>${cart[i]}× ${P[i][1]}</span><span>${fmt(price(P[i])*cart[i])}</span></li>`}).join('')||'<li style="color:var(--muted)">Aún no agregas productos</li>';
+ $('tot').textContent=fmt(t);$('cnt').textContent=n}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-c],[data-a],[data-m]');if(!x)return;if(x.dataset.c)cat=x.dataset.c;if(x.dataset.a){cart[x.dataset.a]=(cart[x.dataset.a]||0)+1;$('panel').classList.add('on')}if(x.dataset.m){if(--cart[x.dataset.m]<=0)delete cart[x.dataset.m]}draw()});
+$('q').oninput=draw;$('cartb').onclick=()=>$('panel').classList.toggle('on');
+$('go').onclick=()=>{if(!Object.keys(cart).length)return;$('list').innerHTML=`<li style="color:var(--g2);display:block">✓ ¡Pedido recibido! ${$('mode').selectedIndex?'Te lo llevamos en 30–45 min.':'Estará listo en 20 min. Muestra tu nombre en caja.'}</li>`;for(const k in cart)delete cart[k];$('cnt').textContent=0;$('tot').textContent='RD$0';draw2()};
+function draw2(){const keep=$('list').innerHTML;draw();$('list').innerHTML=keep}
+draw();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>
