@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FacturaPlus — Sistema de facturación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F4F6FB;--card:#fff;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--pri:#2563EB;--pri2:#1D4ED8;--ok:#16A34A;--warn:#D97706;--bad:#DC2626;--side:#0B1222}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select{font:inherit}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--side);color:#CBD5E1;padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;padding:4px 10px 22px}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);display:grid;place-items:center;font-style:normal}
+.nav{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;color:#CBD5E1;border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:rgba(255,255,255,.06)}.nav.on{background:#1E293B;color:#fff}
+.side-foot{margin-top:auto;padding:14px;border-radius:12px;background:#111A2E;font-size:12px}
+.side-foot b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+main{padding:26px 32px 110px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:14px;flex-wrap:wrap}
+.top h1{font-size:24px;font-weight:800}.top p{color:var(--muted);margin-top:2px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
+.btn:hover{background:var(--pri2)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi small{color:var(--muted);font-weight:500}.kpi b{display:block;font-size:24px;margin:6px 0 4px}
+.kpi span{font-size:12px;font-weight:600;color:var(--ok)}.kpi span.w{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:20px}
+.card h3{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between}
+.chart{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart i{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#60A5FA,#2563EB)}
+.chart div:last-child i{background:linear-gradient(180deg,#A78BFA,#7C3AED)}
+.chart small{color:var(--muted);font-size:11px}
+.top-list li{list-style:none;display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.top-list li:last-child{border:0}.top-list em{color:var(--muted);font-style:normal;font-size:12px;display:block}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.03em}
+td{padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border:0}
+.pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.p-ok{background:#DCFCE7;color:#166534}.p-w{background:#FEF3C7;color:#92400E}.p-b{background:#FEE2E2;color:#991B1B}
+.link{color:var(--pri);font-weight:600;cursor:pointer;background:none;border:0}
+.view{display:none}.view.on{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--pri)}
+.lines td{padding:8px 6px}.lines input,.lines select{padding:8px 10px}
+.rm{border:0;background:#FEE2E2;color:var(--bad);width:30px;height:30px;border-radius:8px;cursor:pointer}
+.totals{margin-left:auto;width:300px;margin-top:16px}
+.totals div{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted)}
+.totals div.t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;color:var(--ink);font-size:18px;font-weight:800}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.toast{position:fixed;top:20px;right:20px;background:var(--ink);color:#fff;padding:13px 18px;border-radius:12px;opacity:0;transform:translateY(-10px);transition:.3s;z-index:50}
+.toast.on{opacity:1;transform:none}
+/* Factura imprimible */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;place-items:center;z-index:40;padding:20px}
+.modal.on{display:grid}
+.invoice{background:#fff;width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:36px}
+.inv-head{display:flex;justify-content:space-between;margin-bottom:26px;gap:20px}
+.inv-head h2{font-size:22px}.inv-head p{color:var(--muted);font-size:13px;line-height:1.6}
+.inv-meta{text-align:right}.inv-meta b{font-size:20px;color:var(--pri)}
+.inv-to{background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.6}
+@media print{body *{visibility:hidden}.invoice,.invoice *{visibility:visible}.invoice{position:absolute;inset:0;max-height:none}.no-print{display:none}}
+@media(max-width:980px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px}.brand{padding:4px 10px}.side-foot{display:none}.nav{width:auto;white-space:nowrap}.kpis{grid-template-columns:1fr 1fr}.grid2,.form-grid{grid-template-columns:1fr}main{padding:20px 16px 110px}.table-wrap{overflow-x:auto}}
+</style>
+</head>
+<body data-demo="FacturaPlus — Sistema de facturación">
+<div class="app">
+  <aside>
+    <div class="brand"><i>F+</i>FacturaPlus</div>
+    <button class="nav on" data-v="panel">📊 Panel</button>
+    <button class="nav" data-v="facturas">🧾 Facturas</button>
+    <button class="nav" data-v="nueva">➕ Nueva factura</button>
+    <button class="nav" data-v="clientes">👥 Clientes</button>
+    <button class="nav" data-v="productos">📦 Productos</button>
+    <div class="side-foot"><b>Ferretería El Progreso</b>RNC 1-31-45678-9<br>Plan Negocio · activo</div>
+  </aside>
+
+  <main>
+    <!-- PANEL -->
+    <section class="view on" id="v-panel">
+      <div class="top"><div><h1>Buen día, Carlos 👋</h1><p>Resumen de tu negocio este mes</p></div><button class="btn" data-go="nueva">+ Nueva factura</button></div>
+      <div class="kpis">
+        <div class="card kpi"><small>Ventas del mes</small><b id="k-ventas">RD$0</b><span>▲ 18% vs. mes anterior</span></div>
+        <div class="card kpi"><small>Facturas emitidas</small><b id="k-num">0</b><span>▲ 12 esta semana</span></div>
+        <div class="card kpi"><small>Por cobrar</small><b id="k-pend">RD$0</b><span class="w">● 3 vencen pronto</span></div>
+        <div class="card kpi"><small>ITBIS generado</small><b id="k-itbis">RD$0</b><span>Listo para el 606/607</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Ventas de los últimos 6 meses <small style="color:var(--muted);font-weight:500">RD$ miles</small></h3>
+          <div class="chart" id="chart"></div></div>
+        <div class="card"><h3>Productos más vendidos</h3>
+          <ul class="top-list">
+            <li><div>Cemento gris 42.5kg<em>184 unidades</em></div><b>RD$80,960</b></li>
+            <li><div>Pintura acrílica galón<em>96 unidades</em></div><b>RD$62,400</b></li>
+            <li><div>Varilla 3/8" × 20 pies<em>210 unidades</em></div><b>RD$58,800</b></li>
+            <li><div>Tubo PVC 4" × 19 pies<em>75 unidades</em></div><b>RD$41,250</b></li>
+          </ul></div>
+      </div>
+      <div class="card"><h3>Facturas recientes <button class="link" data-go="facturas">Ver todas →</button></h3>
+        <div class="table-wrap"><table><thead><tr><th>NCF</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody id="recent"></tbody></table></div></div>
+    </section>
+
+    <!-- FACTURAS -->
+    <section class="view" id="v-facturas">
+      <div class="top"><div><h1>Facturas</h1><p>Todas tus facturas con comprobante fiscal</p></div><button class="btn" data-go="nueva">+ Nueva factura</button></div>
+      <div class="card table-wrap"><table><thead><tr><th>NCF</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody id="all"></tbody></table></div>
+    </section>
+
+    <!-- NUEVA -->
+    <section class="view" id="v-nueva">
+      <div class="top"><div><h1>Nueva factura</h1><p>El NCF y el ITBIS se calculan solos</p></div></div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Cliente</label><select id="f-cli"></select></div>
+          <div><label>Tipo de comprobante</label><select id="f-tipo"><option value="B01">B01 — Crédito fiscal</option><option value="B02" selected>B02 — Consumidor final</option></select></div>
+          <div><label>Condición</label><select id="f-cond"><option>Contado</option><option>Crédito 30 días</option></select></div>
+        </div>
+        <div class="table-wrap"><table class="lines"><thead><tr><th style="width:45%">Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
+        <button class="btn ghost" id="add-line" style="margin-top:12px">+ Agregar producto</button>
+        <div class="totals">
+          <div><span>Subtotal</span><b id="t-sub">RD$0.00</b></div>
+          <div><span>ITBIS (18%)</span><b id="t-itbis">RD$0.00</b></div>
+          <div class="t"><span>Total</span><span id="t-total">RD$0.00</span></div>
+        </div>
+        <div class="actions"><button class="btn ghost" data-go="panel">Cancelar</button><button class="btn" id="save">Emitir factura</button></div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="view" id="v-clientes">
+      <div class="top"><div><h1>Clientes</h1><p>Tu cartera con su historial de compras</p></div></div>
+      <div class="card table-wrap"><table><thead><tr><th>Cliente</th><th>RNC / Cédula</th><th>Teléfono</th><th>Compras</th></tr></thead><tbody id="cli"></tbody></table></div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="view" id="v-productos">
+      <div class="top"><div><h1>Productos</h1><p>Inventario con alertas de stock bajo</p></div></div>
+      <div class="card table-wrap"><table><thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Estado</th></tr></thead><tbody id="prod"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="invoice" id="invoice"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const fmt=n=>'RD$'+n.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2});
+const clientes=[
+ {n:'Constructora Vega SRL',id:'1-30-11223-4',t:'809-555-0142'},
+ {n:'María Fernández',id:'001-1234567-8',t:'829-555-0190'},
+ {n:'Hotel Brisa del Mar',id:'1-01-88776-5',t:'809-555-0177'},
+ {n:'Juan Pérez',id:'402-7654321-0',t:'849-555-0123'},
+ {n:'Colmado La Esquina',id:'1-31-55443-2',t:'809-555-0108'}];
+const productos=[
+ {n:'Cemento gris 42.5kg',p:440,s:320},{n:'Pintura acrílica galón',p:650,s:48},{n:'Varilla 3/8" × 20 pies',p:280,s:12},
+ {n:'Tubo PVC 4" × 19 pies',p:550,s:64},{n:'Bloque de 6"',p:38,s:2400},{n:'Arena lavada (m³)',p:1850,s:9}];
+let facturas=[
+ {ncf:'B0100000148',c:0,f:'05/12/2026',total:84960,e:'Pagada'},
+ {ncf:'B0200000391',c:1,f:'05/12/2026',total:3068,e:'Pagada'},
+ {ncf:'B0100000147',c:2,f:'04/12/2026',total:46020,e:'Pendiente'},
+ {ncf:'B0200000390',c:3,f:'03/12/2026',total:1534,e:'Pagada'},
+ {ncf:'B0100000146',c:4,f:'28/11/2026',total:21830,e:'Vencida'},
+ {ncf:'B0100000145',c:0,f:'25/11/2026',total:129800,e:'Pagada'}];
+const seq={B01:149,B02:392};
+const pill=e=>`<span class="pill ${e==='Pagada'?'p-ok':e==='Pendiente'?'p-w':'p-b'}">${e}</span>`;
+const row=(x,i)=>`<tr><td><b>${x.ncf}</b></td><td>${clientes[x.c].n}</td><td>${x.f}</td><td><b>${fmt(x.total)}</b></td><td>${pill(x.e)}</td><td><button class="link" onclick="ver(${i})">Ver</button></td></tr>`;
+function render(){
+  document.getElementById('recent').innerHTML=facturas.slice(0,5).map(row).join('');
+  document.getElementById('all').innerHTML=facturas.map(row).join('');
+  const ventas=486250+facturas.reduce((a,b)=>a+b.total,0)-287212;
+  document.getElementById('k-ventas').textContent=fmt(ventas).replace('.00','');
+  document.getElementById('k-num').textContent=200+facturas.length;
+  document.getElementById('k-pend').textContent=fmt(facturas.filter(f=>f.e!=='Pagada').reduce((a,b)=>a+b.total,0)).replace('.00','');
+  document.getElementById('k-itbis').textContent=fmt(Math.round(ventas/1.18*0.18)).replace('.00','');
+}
+const chartData=[['Jul',312],['Ago',338],['Sep',301],['Oct',366],['Nov',412],['Dic',486]];
+document.getElementById('chart').innerHTML=chartData.map(([m,v])=>`<div><small>${v}</small><i style="height:${v/500*100}%"></i><small>${m}</small></div>`).join('');
+document.getElementById('cli').innerHTML=clientes.map((c,i)=>`<tr><td><b>${c.n}</b></td><td>${c.id}</td><td>${c.t}</td><td>${fmt([214760,3068,46020,1534,21830][i])}</td></tr>`).join('');
+document.getElementById('prod').innerHTML=productos.map(p=>`<tr><td><b>${p.n}</b></td><td>${fmt(p.p)}</td><td>${p.s.toLocaleString('es-DO')}</td><td>${p.s<15?'<span class="pill p-b">Stock bajo</span>':'<span class="pill p-ok">Disponible</span>'}</td></tr>`).join('');
+document.getElementById('f-cli').innerHTML=clientes.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.v===v));window.scrollTo(0,0)}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+const lines=document.getElementById('lines');
+function addLine(pi=0,q=1){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><select>${productos.map((p,i)=>`<option value="${i}" ${i==pi?'selected':''}>${p.n}</option>`).join('')}</select></td><td><input type="number" min="1" value="${q}" style="width:80px"></td><td class="pr"></td><td class="st"></td><td><button class="rm" title="Quitar">✕</button></td>`;
+  tr.querySelector('select').onchange=calc;tr.querySelector('input').oninput=calc;
+  tr.querySelector('.rm').onclick=()=>{tr.remove();calc()};
+  lines.appendChild(tr);calc();
+}
+function calc(){
+  let sub=0;
+  lines.querySelectorAll('tr').forEach(tr=>{const p=productos[tr.querySelector('select').value];const q=Math.max(0,+tr.querySelector('input').value||0);tr.querySelector('.pr').textContent=fmt(p.p);tr.querySelector('.st').innerHTML='<b>'+fmt(p.p*q)+'</b>';sub+=p.p*q});
+  const it=sub*0.18;
+  document.getElementById('t-sub').textContent=fmt(sub);document.getElementById('t-itbis').textContent=fmt(it);document.getElementById('t-total').textContent=fmt(sub+it);
+  return {sub,it};
+}
+document.getElementById('add-line').onclick=()=>addLine();
+addLine(0,10);addLine(1,2);
+
+document.getElementById('save').onclick=()=>{
+  const {sub,it}=calc(); if(!sub){toast('Agrega al menos un producto');return}
+  const t=document.getElementById('f-tipo').value; const ncf=t+String(seq[t]++).padStart(8,'0');
+  const items=[...lines.querySelectorAll('tr')].map(tr=>({p:productos[tr.querySelector('select').value],q:+tr.querySelector('input').value}));
+  const d=new Date();
+  facturas.unshift({ncf,c:+document.getElementById('f-cli').value,f:d.toLocaleDateString('es-DO',{day:'2-digit',month:'2-digit',year:'numeric'}),total:sub+it,e:document.getElementById('f-cond').value==='Contado'?'Pagada':'Pendiente',items});
+  render();toast('✓ Factura '+ncf+' emitida');ver(0);
+  lines.innerHTML='';addLine();
+};
+function ver(i){
+  const f=facturas[i],c=clientes[f.c];
+  const items=f.items||[{p:{n:'Venta de materiales (detalle)',p:f.total/1.18},q:1}];
+  const sub=items.reduce((a,x)=>a+x.p.p*x.q,0);
+  document.getElementById('invoice').innerHTML=`
+   <div class="inv-head"><div><h2>Ferretería El Progreso</h2><p>RNC 1-31-45678-9<br>Av. Duarte #145, Santo Domingo<br>809-555-0100</p></div>
+   <div class="inv-meta"><p style="color:var(--muted);font-size:12px">FACTURA ${f.ncf.startsWith('B01')?'DE CRÉDITO FISCAL':'CONSUMIDOR FINAL'}</p><b>${f.ncf}</b><p style="color:var(--muted);font-size:13px;margin-top:4px">Fecha: ${f.f}</p></div></div>
+   <div class="inv-to"><b>Cliente:</b> ${c.n}<br><b>RNC/Cédula:</b> ${c.id} · <b>Tel:</b> ${c.t}</div>
+   <table><thead><tr><th>Descripción</th><th>Cant.</th><th>Precio</th><th>Importe</th></tr></thead><tbody>
+   ${items.map(x=>`<tr><td>${x.p.n}</td><td>${x.q}</td><td>${fmt(x.p.p)}</td><td>${fmt(x.p.p*x.q)}</td></tr>`).join('')}</tbody></table>
+   <div class="totals"><div><span>Subtotal</span><b>${fmt(sub)}</b></div><div><span>ITBIS 18%</span><b>${fmt(sub*.18)}</b></div><div class="t"><span>Total</span><span>${fmt(sub*1.18)}</span></div></div>
+   <div class="actions no-print"><button class="btn ghost" onclick="cerrar()">Cerrar</button><button class="btn ghost" onclick="toast('📧 Factura enviada por correo')">Enviar por correo</button><button class="btn" onclick="window.print()">Imprimir / PDF</button></div>`;
+  document.getElementById('modal').classList.add('on');
+}
+function cerrar(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')cerrar()};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2400)}
+render();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

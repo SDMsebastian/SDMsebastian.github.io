@@ -84,17 +84,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- DATA: PORTAFOLIO ---------- */
   const projects = [
+    { name: 'A&C Aura Cleaning', cat: 'servicios', catLabel: 'Servicios de limpieza', tag: 'SERV', featured: 'En línea', demo: 'https://acauracleaning.com', img: 'demos/previews/aura.jpg', desc: 'Plataforma de reservas de limpieza: el cliente reserva online, recibe confirmación por correo y la empresa gestiona todo desde su panel de administración.', tech: ['Reservas online', 'Panel admin', 'Correos automáticos', 'Dominio propio'], grad: 'linear-gradient(135deg,#b45309,#111)' },
+    { name: 'FacturaPlus', cat: 'sistemas', catLabel: 'Sistema de facturación', tag: 'SIST', demo: 'demos/facturacion/', img: 'demos/previews/facturacion.jpg', desc: 'Sistema de facturación con NCF, cálculo automático de ITBIS, clientes, inventario y facturas listas para imprimir o enviar.', tech: ['Facturación', 'NCF / ITBIS', 'Inventario', 'Panel'], grad: 'linear-gradient(135deg,#1d4ed8,#0b1222)' },
+    { name: 'Sonrisa Plena', cat: 'landing', catLabel: 'Landing page · Clínica', tag: 'LANDING', demo: 'demos/landing/', img: 'demos/previews/landing.jpg', desc: 'Landing page clásica para captar clientes: servicios, pasos, opiniones y formulario para agendar.', tech: ['Landing page', 'Formulario', 'SEO'], grad: 'linear-gradient(135deg,#0ea5a4,#0b2540)' },
+    { name: 'Rústica Barbershop', cat: 'barberias', catLabel: 'Barberías', tag: 'BARBER', demo: 'demos/barberia/', img: 'demos/previews/barberia.jpg', desc: 'Reserva de citas online: el cliente elige servicio, barbero, día y hora disponible en segundos.', tech: ['Reservas', 'Horarios', 'WhatsApp'], grad: 'linear-gradient(135deg,#1f2937,#020409)' },
+    { name: 'Sabor Criollo', cat: 'restaurantes', catLabel: 'Restaurantes', tag: 'REST', demo: 'demos/restaurante/', img: 'demos/previews/restaurante.jpg', desc: 'Menú digital con carrito: el cliente arma su pedido y lo envía directo al WhatsApp del restaurante.', tech: ['Menú digital', 'Pedidos', 'WhatsApp'], grad: 'linear-gradient(135deg,#b45309,#1c1006)' },
+    { name: 'Hotel Marea Azul', cat: 'hoteles', catLabel: 'Hoteles', tag: 'HOTEL', demo: 'demos/hotel/', img: 'demos/previews/hotel.jpg', desc: 'Reserva directa sin comisiones: fechas, habitaciones y total calculado al instante.', tech: ['Reservas', 'Calculadora', 'SEO'], grad: 'linear-gradient(135deg,#0e7490,#04141a)' },
+    { name: 'Nueva Era', cat: 'tiendas', catLabel: 'Tiendas', tag: 'TIENDA', demo: 'demos/tienda/', img: 'demos/previews/tienda.jpg', desc: 'Tienda online con catálogo, filtros, carrito y pedido por WhatsApp con pago contra entrega.', tech: ['Tienda online', 'Carrito', 'WhatsApp'], grad: 'linear-gradient(135deg,#9333ea,#160a28)' },
     { name: 'La Terraza Bar', cat: 'bares', catLabel: 'Bares', tag: 'BAR', desc: 'Página con carta de cócteles, ambiente nocturno y reserva de mesas para eventos.', tech: ['Menú digital', 'Reservas', 'WhatsApp'], grad: 'linear-gradient(135deg,#7c1d3f,#1a0a12)' },
     { name: 'Cantina Roja', cat: 'bares', catLabel: 'Bares', tag: 'BAR', desc: 'Landing con promociones semanales y ubicación destacada para atraer más visitas.', tech: ['SEO Local', 'Google Maps'], grad: 'linear-gradient(135deg,#5b1a8b,#160a26)' },
-    { name: 'Sabor Criollo', cat: 'restaurantes', catLabel: 'Restaurantes', tag: 'REST', desc: 'Menú digital interactivo con pedidos directos por WhatsApp y galería de platos.', tech: ['Menú digital', 'Pedidos', 'WhatsApp'], grad: 'linear-gradient(135deg,#b45309,#1c1006)' },
     { name: 'Fuoco Trattoria', cat: 'restaurantes', catLabel: 'Restaurantes', tag: 'REST', desc: 'Experiencia elegante con reservas online y presentación premium del chef.', tech: ['Reservas', 'SEO'], grad: 'linear-gradient(135deg,#166534,#06170d)' },
     { name: 'Café Origen', cat: 'cafeterias', catLabel: 'Cafeterías', tag: 'CAFE', desc: 'Sitio cálido con historia de la marca, menú de temporada y horarios claros.', tech: ['Menú digital', 'Responsive'], grad: 'linear-gradient(135deg,#92400e,#1a0f04)' },
     { name: 'Bruma Coffee House', cat: 'cafeterias', catLabel: 'Cafeterías', tag: 'CAFE', desc: 'Landing minimalista enfocada en atraer clientes de trabajo remoto y estudio.', tech: ['SEO', 'Google Maps'], grad: 'linear-gradient(135deg,#334155,#0a0f18)' },
-    { name: 'Rústica Barbershop', cat: 'barberias', catLabel: 'Barberías', tag: 'BARBER', desc: 'Reserva de citas online y catálogo de servicios con precios claros.', tech: ['Reservas', 'WhatsApp'], grad: 'linear-gradient(135deg,#1f2937,#020409)' },
     { name: 'Clásico Barber Club', cat: 'barberias', catLabel: 'Barberías', tag: 'BARBER', desc: 'Diseño con identidad fuerte y galería de trabajos para generar confianza.', tech: ['Galería', 'SEO Local'], grad: 'linear-gradient(135deg,#374151,#050608)' },
-    { name: 'Hotel Marea Azul', cat: 'hoteles', catLabel: 'Hoteles', tag: 'HOTEL', desc: 'Presentación de habitaciones, tarifas y solicitud de reserva directa.', tech: ['Reservas', 'Galería', 'SEO'], grad: 'linear-gradient(135deg,#0e7490,#04141a)' },
     { name: 'Hotel Palma Real', cat: 'hoteles', catLabel: 'Hoteles', tag: 'HOTEL', desc: 'Landing premium enfocada en aumentar reservas directas sin comisiones.', tech: ['Reservas', 'Multilenguaje'], grad: 'linear-gradient(135deg,#0369a1,#031420)' },
-    { name: 'Boutique Nueva Era', cat: 'tiendas', catLabel: 'Tiendas', tag: 'TIENDA', desc: 'Catálogo visual de productos con contacto directo por WhatsApp para pedidos.', tech: ['Catálogo', 'WhatsApp'], grad: 'linear-gradient(135deg,#9333ea,#160a28)' },
     { name: 'Tienda Central', cat: 'tiendas', catLabel: 'Tiendas', tag: 'TIENDA', desc: 'Página rápida con ubicación, horarios y catálogo de productos destacados.', tech: ['SEO Local', 'Catálogo'], grad: 'linear-gradient(135deg,#4338ca,#0c0a1e)' },
   ];
 
@@ -111,11 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
       card.innerHTML = `
         <div class="p-preview" style="background:${p.grad}">
           <div class="p-browser-bar"><span></span><span></span><span></span></div>
-          <div class="p-mock">
+          ${p.featured ? `<span class="p-live"><i></i>${p.featured}</span>` : ''}
+          ${p.img
+            ? `<a class="p-shot" href="${p.demo}" target="_blank" rel="noopener"><img src="${p.img}" alt="Vista previa de ${p.name}" loading="lazy"></a>`
+            : `<div class="p-mock">
             <div class="p-mock-title">${p.name}</div>
             <div class="p-mock-sub">${p.catLabel} · sitio web</div>
             <span class="p-mock-btn">Reservar / Contactar</span>
-          </div>
+          </div>`}
         </div>
         <div class="p-body">
           <div class="p-cat">${p.catLabel}</div>
@@ -123,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="p-desc">${p.desc}</p>
           <div class="p-tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
           <div class="p-actions">
-            <a href="#" class="btn btn-ghost btn-sm">Ver Demo</a>
+            ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">${p.featured ? 'Ver sitio' : 'Ver Demo'}</a>` : ''}
             <a href="${waLink(p.name)}" target="_blank" class="btn btn-whatsapp btn-sm">Quiero una así</a>
           </div>
         </div>`;

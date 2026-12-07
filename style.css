@@ -260,6 +260,11 @@ section{ position:relative; padding:120px 0; }
 .p-mock-title{ font-family:var(--font-display); font-weight:800; font-size:15px; position:relative; z-index:1; }
 .p-mock-sub{ font-size:10.5px; opacity:.85; position:relative; z-index:1; margin-top:4px; }
 .p-mock-btn{ align-self:flex-start; font-size:9.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.92); color:#111; position:relative; z-index:1; margin-top:auto; }
+.p-shot{ flex:1; border-radius:10px; overflow:hidden; display:block; background:#111; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.p-shot img{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:transform 1.2s var(--ease); }
+.p-card:hover .p-shot img{ transform:scale(1.04); }
+.p-live{ position:absolute; top:10px; right:14px; z-index:2; display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(9,9,11,.75); border:1px solid rgba(255,255,255,.16); color:#fff; backdrop-filter:blur(6px); }
+.p-live i{ width:7px; height:7px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.25); }
 .p-body{ padding:24px; }
 .p-cat{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--primary); margin-bottom:8px; }
 .p-title{ font-family:var(--font-display); font-size:19px; font-weight:800; margin-bottom:8px; }

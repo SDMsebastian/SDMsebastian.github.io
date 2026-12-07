@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor Criollo — Menú digital y pedidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFF8F0;--ink:#2B1A10;--muted:#8A7462;--pri:#C2410C;--pri2:#9A3412;--card:#fff;--line:#F0E2D2;--green:#15803D}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,.logo{font-family:'Playfair Display',serif}
+header{position:sticky;top:0;z-index:10;background:rgba(255,248,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 5%}
+.logo{font-size:24px;font-weight:800;color:var(--pri)}
+.cart-btn{position:relative;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:600;cursor:pointer}
+.cart-btn i{position:absolute;top:-6px;right:-6px;background:var(--pri);border-radius:999px;font-style:normal;font-size:11px;min-width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--bg)}
+.hero{padding:60px 5% 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1200px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#FFEDD5;color:var(--pri2);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h1{font-size:clamp(40px,5.5vw,68px);line-height:1.05;margin:18px 0}
+.hero h1 em{color:var(--pri);font-style:italic}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6;margin-bottom:26px}
+.info{display:flex;gap:26px;flex-wrap:wrap;font-size:14px}.info b{display:block;font-size:20px}
+.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDBA74,#C2410C 55%,#7C2D12);display:grid;place-items:center;font-size:150px;box-shadow:0 40px 80px rgba(194,65,12,.3),inset 0 0 0 18px rgba(255,255,255,.25)}
+.menu{max-width:1200px;margin:0 auto;padding:20px 5% 120px}
+.tabs{display:flex;gap:10px;overflow-x:auto;margin-bottom:26px;position:sticky;top:66px;background:var(--bg);padding:10px 0;z-index:5}
+.tab{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.dish:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(124,45,18,.1)}
+.dish .img{height:150px;display:grid;place-items:center;font-size:72px}
+.dish .body{padding:18px;display:flex;flex-direction:column;flex:1}
+.dish h3{font-size:17px;margin-bottom:6px}.dish p{color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price{font-weight:800;font-size:18px}
+.add{border:0;background:var(--pri);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.add:hover{background:var(--pri2)}
+.tag{font-size:11px;font-weight:700;background:#DCFCE7;color:var(--green);padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+/* carrito */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:30;transform:translateX(100%);transition:.35s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.15)}
+.drawer.on{transform:none}
+.dh{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dh h2{font-size:24px}.x{border:0;background:#F5EDE4;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.items{flex:1;overflow:auto;padding:10px 20px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .e{font-size:34px;width:52px;height:52px;border-radius:12px;background:#FFF1E6;display:grid;place-items:center}
+.it div{flex:1}.it small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.df{padding:20px;border-top:1px solid var(--line)}
+.df .l{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:8px}
+.df .t{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:12px 0 16px}
+.order{width:100%;border:0;background:#22C55E;color:#fff;border-radius:14px;padding:15px;font-weight:700;font-size:15px;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+.shade{position:fixed;inset:0;background:rgba(43,26,16,.4);z-index:25;display:none}.shade.on{display:block}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.plate{max-width:280px;margin:0 auto;font-size:110px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-demo="Sabor Criollo — Menú digital y pedidos">
+<header><div class="logo">Sabor Criollo</div><button class="cart-btn" id="open">🛒 Mi pedido <i id="count">0</i></button></header>
+
+<div class="hero">
+  <div>
+    <span class="badge"><b></b> Abierto ahora · Delivery 30–40 min</span>
+    <h1>La comida de la casa, <em>a tu puerta</em></h1>
+    <p>Elige tus platos, arma tu pedido y envíalo directo por WhatsApp. Sin aplicaciones y sin comisiones.</p>
+    <div class="info"><div><b>4.9 ★</b>Calificación</div><div><b>RD$100</b>Delivery</div><div><b>11AM–10PM</b>Todos los días</div></div>
+  </div>
+  <div class="plate">🍛</div>
+</div>
+
+<div class="menu">
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><h2>Tu pedido</h2><button class="x" id="close">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="l"><span>Subtotal</span><span id="sub">RD$0</span></div>
+    <div class="l"><span>Delivery</span><span>RD$100</span></div>
+    <div class="t"><span>Total</span><span id="tot">RD$0</span></div>
+    <button class="order" id="order">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+const menu=[
+ {c:'Platos del día',n:'La Bandera Dominicana',d:'Arroz blanco, habichuelas rojas, carne guisada y ensalada verde.',p:395,e:'🍛',bg:'#FED7AA',pop:1},
+ {c:'Platos del día',n:'Pollo guisado',d:'Pollo criollo guisado con arroz, habichuelas y tostones.',p:350,e:'🍗',bg:'#FDE68A'},
+ {c:'Platos del día',n:'Pescado frito',d:'Pescado entero frito con tostones y ensalada de la casa.',p:550,e:'🐟',bg:'#BAE6FD'},
+ {c:'Especialidades',n:'Mangú con los tres golpes',d:'Mangú de plátano, salami, queso frito y huevo.',p:325,e:'🍳',bg:'#FEF08A',pop:1},
+ {c:'Especialidades',n:'Sancocho de siete carnes',d:'Nuestro sancocho de los domingos, con arroz y aguacate.',p:450,e:'🍲',bg:'#FECACA'},
+ {c:'Especialidades',n:'Chivo guisado',d:'Chivo al estilo de Montecristi con moro de guandules.',p:575,e:'🥘',bg:'#E9D5FF'},
+ {c:'Bebidas',n:'Morir soñando',d:'Jugo de naranja con leche bien frío.',p:150,e:'🥤',bg:'#FFEDD5'},
+ {c:'Bebidas',n:'Jugo de chinola',d:'Natural, recién hecho.',p:120,e:'🧃',bg:'#FEF9C3'},
+ {c:'Postres',n:'Habichuelas con dulce',d:'Receta de la abuela, con galletitas.',p:175,e:'🍮',bg:'#FDE2E4'},
+];
+const cats=[...new Set(menu.map(m=>m.c))];let cat=cats[0];const cart={};
+const $=id=>document.getElementById(id);const fmt=n=>'RD$'+n.toLocaleString('es-DO');
+function draw(){
+ $('tabs').innerHTML=cats.map(c=>`<button class="tab ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+ $('grid').innerHTML=menu.map((m,i)=>m.c!==cat?'':`<div class="dish"><div class="img" style="background:${m.bg}">${m.e}</div><div class="body"><h3>${m.n}${m.pop?'<span class="tag">POPULAR</span>':''}</h3><p>${m.d}</p><div class="row"><span class="price">${fmt(m.p)}</span><button class="add" data-a="${i}">+ Agregar</button></div></div></div>`).join('');
+}
+function drawCart(){
+ const ids=Object.keys(cart);let sub=0,n=0;
+ $('items').innerHTML=ids.length?ids.map(i=>{const m=menu[i];sub+=m.p*cart[i];n+=cart[i];return `<div class="it"><span class="e">${m.e}</span><div><b>${m.n}</b><br><small>${fmt(m.p)}</small></div><div class="qty"><button data-m="${i}">−</button><b>${cart[i]}</b><button data-a="${i}">+</button></div></div>`}).join(''):'<div class="empty">🍽️<br><br>Tu pedido está vacío</div>';
+ $('count').textContent=n;$('sub').textContent=fmt(sub);$('tot').textContent=fmt(sub?sub+100:0);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-a],[data-m]');if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;draw()}
+ if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;drawCart();t.textContent==='+ Agregar'&&(t.textContent='✓ Agregado',setTimeout(()=>t.textContent='+ Agregar',900))}
+ if(t.dataset.m){cart[t.dataset.m]--;if(cart[t.dataset.m]<=0)delete cart[t.dataset.m];drawCart()}});
+const toggle=o=>{$('drawer').classList.toggle('on',o);$('shade').classList.toggle('on',o)};
+$('open').onclick=()=>toggle(true);$('close').onclick=$('shade').onclick=()=>toggle(false);
+$('order').onclick=()=>{const ids=Object.keys(cart);if(!ids.length)return;
+ const txt='Hola Sabor Criollo, quiero pedir:\n'+ids.map(i=>`• ${cart[i]}x ${menu[i].n}`).join('\n')+'\nTotal: '+$('tot').textContent;
+ $('items').innerHTML='<div class="empty" style="padding:30px 0;text-align:left;white-space:pre-line;color:var(--ink)"><b>✓ Así llega el pedido al WhatsApp del restaurante:</b>\n\n'+txt+'</div>';}
+draw();drawCart();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

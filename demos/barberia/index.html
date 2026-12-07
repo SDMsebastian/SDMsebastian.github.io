@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rústica Barbershop — Reserva tu cita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0E0C0A;--card:#1A1714;--line:#2E2924;--gold:#C9A15B;--gold2:#E5C285;--ink:#F5EFE6;--muted:#A39686}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.logo{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;position:absolute;width:100%;z-index:5}
+.logo{font-size:22px;font-weight:700}.logo span{color:var(--gold)}
+header nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}header nav a:hover{color:var(--ink)}
+.cta{background:var(--gold);color:#111;padding:12px 20px;border-radius:4px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.cta:hover{background:var(--gold2)}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:120px 6% 60px;
+ background:radial-gradient(ellipse at 50% 30%,rgba(201,161,91,.18),transparent 60%),repeating-linear-gradient(45deg,#14110E 0 22px,#110F0C 22px 44px)}
+.hero small{color:var(--gold);letter-spacing:.3em;font-weight:600;font-size:12px}
+.hero h1{font-size:clamp(46px,8vw,96px);line-height:.95;margin:16px 0}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:17px;line-height:1.6}
+.pole{width:14px;height:90px;margin:0 auto 22px;border-radius:8px;background:repeating-linear-gradient(-45deg,#C0392B 0 10px,#F5EFE6 10px 20px,#1F4E9C 20px 30px,#F5EFE6 30px 40px);background-size:100% 56px;animation:pole 1.6s linear infinite;box-shadow:0 0 0 4px #2E2924}
+@keyframes pole{to{background-position:0 56px}}
+section{padding:90px 6%}
+.head{text-align:center;margin-bottom:44px}.head small{color:var(--gold);letter-spacing:.25em;font-size:12px;font-weight:600}.head h2{font-size:44px;margin-top:8px}
+.booking{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.step{font-family:Oswald;color:var(--gold);font-size:14px;letter-spacing:.15em;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;background:#141210;color:var(--ink);text-align:left;transition:.2s}
+.opt:hover{border-color:#5A4D3C}.opt.on{border-color:var(--gold);background:rgba(201,161,91,.1)}
+.opt b{display:block;font-size:14px}.opt span{font-size:12.5px;color:var(--muted)}
+.barbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.barbers .opt{text-align:center}.av{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-family:Oswald;font-size:18px;color:#111}
+.days{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.day{min-width:62px;text-align:center;padding:10px 6px}.day b{font-size:20px;font-family:Oswald}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hour{padding:10px 0;text-align:center;font-weight:600;font-size:13px}
+.hour[disabled]{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.summary{position:sticky;top:20px;align-self:start}
+.summary li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.summary li span{color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-family:Oswald;font-size:26px;margin:18px 0}
+.total b{color:var(--gold)}
+.summary .cta{width:100%;padding:15px;font-size:15px}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1100px;margin:0 auto}
+.gallery div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:54px;border:1px solid var(--line)}
+footer{text-align:center;padding:40px 6% 110px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.ok{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:50;padding:20px}
+.ok.on{display:grid}.ok .box{max-width:400px;text-align:center}.ok h3{font-size:30px;margin:10px 0}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;margin:0 auto;font-size:30px}
+@media(max-width:860px){header nav{display:none}.booking{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.hours{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body data-demo="Rústica Barbershop — Reservas online">
+<header><div class="logo">Rústica<span>.</span></div><nav><a href="#reservar">Reservar</a><a href="#galeria">Trabajos</a><a href="#ubicacion">Ubicación</a></nav><a href="#reservar" class="cta">Reservar cita</a></header>
+
+<div class="hero"><div>
+  <div class="pole"></div>
+  <small>BARBERÍA · DESDE 2015</small>
+  <h1>El corte que<br><em>te define</em></h1>
+  <p>Reserva tu cita en 30 segundos. Sin llamadas, sin esperas y con tu barbero favorito.</p>
+  <a href="#reservar" class="cta">Reservar ahora →</a>
+</div></div>
+
+<section id="reservar">
+  <div class="head"><small>RESERVA ONLINE</small><h2>Agenda tu cita</h2></div>
+  <div class="booking">
+    <div class="box">
+      <div class="step">01 — SERVICIO</div>
+      <div class="opts" id="services"></div>
+      <div class="step">02 — BARBERO</div>
+      <div class="barbers" id="barbers"></div>
+      <div class="step">03 — DÍA Y HORA</div>
+      <div class="days" id="days"></div>
+      <div class="hours" id="hours"></div>
+    </div>
+    <div class="box summary">
+      <h3 style="font-size:22px;margin-bottom:8px">Tu reserva</h3>
+      <ul>
+        <li><span>Servicio</span><b id="s-serv">—</b></li>
+        <li><span>Barbero</span><b id="s-barb">—</b></li>
+        <li><span>Fecha</span><b id="s-date">—</b></li>
+        <li><span>Hora</span><b id="s-hour">—</b></li>
+        <li><span>Duración</span><b id="s-dur">—</b></li>
+      </ul>
+      <div class="total"><span>Total</span><b id="s-total">RD$0</b></div>
+      <button class="cta" id="confirm">Confirmar reserva</button>
+      <p class="note">Recibirás confirmación y recordatorio por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" style="background:#0B0A08">
+  <div class="head"><small>NUESTRO TRABAJO</small><h2>Galería</h2></div>
+  <div class="gallery">
+    <div style="background:linear-gradient(135deg,#3A2E22,#15110D)">💈</div>
+    <div style="background:linear-gradient(135deg,#2B2B2B,#111)">✂️</div>
+    <div style="background:linear-gradient(135deg,#4A3A26,#1A140D)">🧔</div>
+    <div style="background:linear-gradient(135deg,#232A33,#0D1013)">🪒</div>
+  </div>
+</section>
+
+<footer id="ubicacion"><div class="logo" style="font-size:20px;color:var(--ink);margin-bottom:8px">Rústica<span>.</span></div>
+Av. Winston Churchill #82, Santo Domingo · Lun–Sáb 9:00 AM – 8:00 PM</footer>
+
+<div class="ok" id="ok"><div class="box"><div class="ic">✓</div><h3>¡Cita reservada!</h3><p style="color:var(--muted);line-height:1.6" id="ok-txt"></p><button class="cta" style="margin-top:20px" onclick="document.getElementById('ok').classList.remove('on')">Listo</button></div></div>
+
+<script>
+const services=[{n:'Corte clásico',p:500,d:30},{n:'Corte + barba',p:800,d:50},{n:'Fade / degradado',p:600,d:40},{n:'Afeitado con toalla',p:450,d:30}];
+const barbers=[{n:'Luis',c:'#C9A15B'},{n:'Miguel',c:'#A8B5C4'},{n:'Andrés',c:'#D69A7A'}];
+const st={s:1,b:0,d:0,h:null};
+const $=id=>document.getElementById(id);
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d}).filter(d=>d.getDay()!==0);
+const hrs=['9:00','10:00','11:00','12:00','2:00','3:00','4:00','5:00','6:00','7:00','7:30','8:00'];
+function taken(di,hi){return ((di*7+hi*3+st.b*5)%5)===0}
+function draw(){
+  $('services').innerHTML=services.map((s,i)=>`<button class="opt ${st.s===i?'on':''}" data-s="${i}"><b>${s.n}</b><span>RD$${s.p} · ${s.d} min</span></button>`).join('');
+  $('barbers').innerHTML=barbers.map((b,i)=>`<button class="opt ${st.b===i?'on':''}" data-b="${i}"><div class="av" style="background:${b.c}">${b.n[0]}</div><b>${b.n}</b></button>`).join('');
+  $('days').innerHTML=days.map((d,i)=>`<button class="opt day ${st.d===i?'on':''}" data-d="${i}"><span>${d.toLocaleDateString('es-DO',{weekday:'short'})}</span><b>${d.getDate()}</b></button>`).join('');
+  $('hours').innerHTML=hrs.map((h,i)=>`<button class="opt hour ${st.h===i?'on':''}" data-h="${i}" ${taken(st.d,i)?'disabled':''}>${h} ${i<4?'AM':'PM'}</button>`).join('');
+  const s=services[st.s];
+  $('s-serv').textContent=s.n;$('s-barb').textContent=barbers[st.b].n;
+  $('s-date').textContent=days[st.d].toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'short'});
+  $('s-hour').textContent=st.h===null?'Elige una hora':hrs[st.h]+(st.h<4?' AM':' PM');
+  $('s-dur').textContent=s.d+' min';$('s-total').textContent='RD$'+s.p;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-b],[data-d],[data-h]');if(!t||t.disabled)return;
+  if(t.dataset.s)st.s=+t.dataset.s;if(t.dataset.b){st.b=+t.dataset.b;st.h=null}if(t.dataset.d){st.d=+t.dataset.d;st.h=null}if(t.dataset.h)st.h=+t.dataset.h;draw()});
+$('confirm').onclick=()=>{if(st.h===null){$('s-hour').style.color='#E5735C';return}
+  $('ok-txt').textContent=`${services[st.s].n} con ${barbers[st.b].n}, ${$('s-date').textContent} a las ${$('s-hour').textContent}. Te enviamos la confirmación por WhatsApp.`;
+  $('ok').classList.add('on')};
+draw();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

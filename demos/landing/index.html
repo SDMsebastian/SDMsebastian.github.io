@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonrisa Plena — Clínica Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0B2540;--muted:#5B7083;--pri:#0EA5A4;--pri2:#0F766E;--soft:#E6F7F6;--line:#E3EEF0}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 5%}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;font-size:21px;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;width:36px;height:36px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center}
+nav{display:flex;gap:30px;font-weight:500;color:var(--muted);font-size:15px}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--pri);color:#fff;padding:14px 24px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--pri2)}.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;padding:50px 0 80px}
+.chip{display:inline-block;background:var(--soft);color:var(--pri2);padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px}
+h1{font-size:clamp(40px,5vw,62px);line-height:1.08;letter-spacing:-.02em;margin:18px 0}
+h1 span{color:var(--pri)}
+.hero p{font-size:18px;color:var(--muted);line-height:1.65;margin-bottom:30px;max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}.trust b{font-size:26px;display:block}.trust span{color:var(--muted);font-size:14px}
+.visual{position:relative;aspect-ratio:1;border-radius:36px;background:linear-gradient(160deg,#CCF1EF,#E8F6FF);display:grid;place-items:center;font-size:170px}
+.float{position:absolute;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px rgba(11,37,64,.12);font-size:14px;display:flex;gap:10px;align-items:center}
+.float b{display:block}.float small{color:var(--muted)}
+.f1{left:-24px;bottom:60px}.f2{right:-14px;top:50px}
+.f1 i,.f2 i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--soft)}
+section{padding:90px 0}
+.sh{text-align:center;max-width:620px;margin:0 auto 50px}.sh h2{font-size:40px;letter-spacing:-.02em;margin:12px 0}.sh p{color:var(--muted);font-size:17px;line-height:1.6}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{border:1px solid var(--line);border-radius:22px;padding:28px;transition:.25s}.svc:hover{border-color:var(--pri);transform:translateY(-4px);box-shadow:0 24px 50px rgba(14,165,164,.1)}
+.svc .ic{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+.svc h3{font-size:19px;margin-bottom:8px}.svc p{color:var(--muted);line-height:1.6;font-size:15px}
+.steps{background:var(--ink);color:#fff;border-radius:36px;padding:70px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.steps h2{grid-column:1/-1;font-size:36px;margin-bottom:10px}
+.steps b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pri);margin-bottom:14px}
+.steps p{color:#A9BCCE;line-height:1.6}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv{background:#F7FAFB;border-radius:22px;padding:28px}.rv .st{color:#F59E0B;letter-spacing:2px}.rv p{margin:14px 0 18px;line-height:1.65}.rv b{display:block}.rv small{color:var(--muted)}
+.cta-box{background:linear-gradient(135deg,var(--pri),#0284C7);color:#fff;border-radius:36px;padding:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.cta-box h2{font-size:38px;line-height:1.15}.cta-box p{opacity:.85;margin-top:12px;font-size:17px}
+form{background:#fff;border-radius:22px;padding:24px;display:grid;gap:12px}
+input,select{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink)}
+form .btn{width:100%}
+.sent{display:none;color:var(--pri2);font-weight:700;text-align:center}
+footer{padding:40px 0 110px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:90px}
+@media(max-width:900px){nav{display:none}.hero,.cta-box{grid-template-columns:1fr}.services,.reviews,.steps{grid-template-columns:1fr}.visual{max-width:380px;font-size:120px}.f1{left:0}.f2{right:0}.cta-box{padding:36px 24px}}
+</style>
+</head>
+<body data-demo="Sonrisa Plena — Landing page">
+<div class="wrap">
+<header><div class="logo"><i>🦷</i>Sonrisa Plena</div><nav><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#opiniones">Opiniones</a></nav><a class="btn" href="#cita">Agendar cita</a></header>
+
+<div class="hero">
+  <div>
+    <span class="chip">✨ Primera evaluación gratis</span>
+    <h1>Tu mejor sonrisa empieza <span>hoy</span></h1>
+    <p>Odontología moderna, sin dolor y con planes de pago a tu medida. Atendemos a toda la familia en el corazón de Santo Domingo.</p>
+    <div class="ctas"><a class="btn" href="#cita">Agendar evaluación</a><a class="btn alt" href="#servicios">Ver servicios</a></div>
+    <div class="trust"><div><b>12+</b><span>años de experiencia</span></div><div><b>8,000+</b><span>pacientes atendidos</span></div><div><b>4.9★</b><span>en Google</span></div></div>
+  </div>
+  <div class="visual">😁
+    <div class="float f1"><i>📅</i><div><b>Cita confirmada</b><small>Mañana, 10:30 AM</small></div></div>
+    <div class="float f2"><i>🛡️</i><div><b>Aceptamos seguros</b><small>ARS principales</small></div></div>
+  </div>
+</div>
+</div>
+
+<section id="servicios"><div class="wrap">
+  <div class="sh"><span class="chip">Servicios</span><h2>Todo para tu salud dental</h2><p>Tratamientos con tecnología actual y un equipo que te explica cada paso.</p></div>
+  <div class="services">
+    <div class="svc"><div class="ic">🪥</div><h3>Limpieza y prevención</h3><p>Profilaxis, revisión completa y consejos para mantener tus dientes sanos.</p></div>
+    <div class="svc"><div class="ic">✨</div><h3>Blanqueamiento</h3><p>Hasta 8 tonos más blancos en una sola sesión, sin sensibilidad.</p></div>
+    <div class="svc"><div class="ic">😬</div><h3>Ortodoncia</h3><p>Brackets tradicionales y alineadores invisibles con planes de pago.</p></div>
+    <div class="svc"><div class="ic">🦷</div><h3>Implantes</h3><p>Recupera tu sonrisa con implantes duraderos y de aspecto natural.</p></div>
+    <div class="svc"><div class="ic">👶</div><h3>Odontopediatría</h3><p>Un ambiente amigable para que los niños pierdan el miedo al dentista.</p></div>
+    <div class="svc"><div class="ic">🚑</div><h3>Urgencias</h3><p>¿Dolor o accidente? Te atendemos el mismo día.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="como">
+  <div class="steps"><h2>Así de fácil es empezar</h2>
+    <div><b>1</b><h3>Agenda online</h3><p>Elige el día y la hora que te convienen en menos de un minuto.</p></div>
+    <div><b>2</b><h3>Evaluación gratis</h3><p>Revisamos tu caso y te damos un plan claro, con precios.</p></div>
+    <div><b>3</b><h3>Sonríe</h3><p>Empieza tu tratamiento con pagos cómodos y seguimiento.</p></div>
+  </div>
+</div>
+
+<section id="opiniones"><div class="wrap">
+  <div class="sh"><span class="chip">Opiniones</span><h2>Lo que dicen nuestros pacientes</h2></div>
+  <div class="reviews">
+    <div class="rv"><div class="st">★★★★★</div><p>“Me hice el blanqueamiento y quedé encantada. Muy profesionales y puntuales.”</p><b>Paciente de blanqueamiento</b><small>Reseña de ejemplo</small></div>
+    <div class="rv"><div class="st">★★★★★</div><p>“Mi hijo le tenía miedo al dentista y ahora quiere volver. Gracias al equipo.”</p><b>Madre de paciente</b><small>Reseña de ejemplo</small></div>
+    <div class="rv"><div class="st">★★★★★</div><p>“Los alineadores me cambiaron la vida y el plan de pago fue muy cómodo.”</p><b>Paciente de ortodoncia</b><small>Reseña de ejemplo</small></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="cita">
+  <div class="cta-box">
+    <div><h2>Agenda tu evaluación gratuita</h2><p>Déjanos tus datos y te contactamos en menos de 1 hora para confirmar tu cita.</p></div>
+    <form id="form">
+      <input required placeholder="Nombre completo">
+      <input required type="tel" placeholder="WhatsApp">
+      <select><option>Limpieza</option><option>Blanqueamiento</option><option>Ortodoncia</option><option>Implantes</option><option>Otro</option></select>
+      <button class="btn">Quiero mi cita</button>
+      <p class="sent" id="sent">✓ ¡Recibido! Te escribimos en breve.</p>
+    </form>
+  </div>
+  <footer><span>© Sonrisa Plena · Av. Abraham Lincoln #305, Santo Domingo</span><span>Lun–Sáb 8:00 AM – 6:00 PM</span></footer>
+</div>
+<script>document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('sent').style.display='block';e.target.reset()}</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>

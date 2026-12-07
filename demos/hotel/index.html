@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Marea Azul — Reserva directa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0B2A3A;--muted:#5E7784;--sea:#0E7490;--sea2:#155E75;--sand:#F6F1E9;--line:#E5DED2;--gold:#B8893E}
+body{font-family:Inter,sans-serif;color:var(--ink);background:var(--sand)}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',serif}
+.hero{min-height:92vh;position:relative;color:#fff;display:flex;flex-direction:column;
+ background:linear-gradient(180deg,rgba(6,30,44,.35),rgba(6,30,44,.75)),linear-gradient(180deg,#7DD3FC 0%,#38BDF8 38%,#0E7490 39%,#155E75 62%,#E9D9B8 63%,#D6C29A 100%)}
+.hero::before{content:'☀';position:absolute;right:14%;top:12%;font-size:90px;color:#FDE68A;text-shadow:0 0 80px #FDE68A}
+.hero::after{content:'🌴';position:absolute;left:6%;bottom:22%;font-size:150px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 6%;position:relative;z-index:2}
+.logo{font-size:28px;font-weight:700;letter-spacing:.04em}
+header nav{display:flex;gap:30px;font-size:14px;opacity:.9}header a{color:#fff;text-decoration:none}
+.hero-txt{margin:auto;text-align:center;padding:0 6%;position:relative;z-index:2}
+.hero-txt small{letter-spacing:.35em;font-size:12px;font-weight:600}
+.hero-txt h1{font-size:clamp(52px,8vw,104px);line-height:.95;margin:14px 0}
+.hero-txt p{font-size:18px;opacity:.9}
+.search{position:relative;z-index:3;margin:-56px auto 0;width:min(1000px,92%);background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(11,42,58,.2);display:grid;grid-template-columns:repeat(3,1fr) auto;gap:4px;padding:10px}
+.search div{padding:10px 16px;border-right:1px solid var(--line)}.search div:nth-child(3){border:0}
+.search label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.search input,.search select{border:0;font:600 15px Inter;color:var(--ink);width:100%;background:none;outline:0}
+.btn{background:var(--sea);color:#fff;border:0;border-radius:14px;padding:16px 26px;font-weight:700;cursor:pointer;font-size:15px}.btn:hover{background:var(--sea2)}
+section{padding:90px 6%;max-width:1240px;margin:0 auto}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:20px;flex-wrap:wrap}.sh h2{font-size:48px}.sh p{color:var(--muted)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room{background:#fff;border-radius:22px;overflow:hidden;border:2px solid transparent;transition:.25s;cursor:pointer}
+.room:hover{transform:translateY(-4px)}.room.on{border-color:var(--sea);box-shadow:0 24px 50px rgba(14,116,144,.18)}
+.room .img{height:190px;display:grid;place-items:center;font-size:70px}
+.room .b{padding:22px}.room h3{font-size:26px}
+.amen{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.amen span{font-size:12px;background:var(--sand);padding:5px 10px;border-radius:999px;color:var(--muted)}
+.room .pr{display:flex;justify-content:space-between;align-items:center}.room .pr b{font-size:22px}.room .pr small{color:var(--muted)}
+.sel{font-size:13px;font-weight:700;color:var(--sea)}
+.summary{background:var(--ink);color:#fff;border-radius:22px;padding:30px;margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:20px;align-items:center}
+.summary small{display:block;color:#9DB7C4;font-size:12px;margin-bottom:4px}.summary b{font-size:18px}
+.summary .tot b{font-size:28px;color:#FCD34D}
+.save{background:#E8F5F8;color:var(--sea2);border-radius:14px;padding:14px 18px;margin-top:14px;font-weight:600;font-size:14px}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.perk{background:#fff;border-radius:18px;padding:24px;text-align:center}.perk div{font-size:36px;margin-bottom:10px}.perk p{color:var(--muted);font-size:14px;margin-top:4px}
+.ok{position:fixed;inset:0;background:rgba(6,30,44,.6);display:none;place-items:center;z-index:50;padding:20px}.ok.on{display:grid}
+.ok>div{background:#fff;border-radius:22px;padding:34px;max-width:420px;text-align:center}.ok h3{font-size:32px;margin:10px 0}.ok p{color:var(--muted);line-height:1.6;margin-bottom:20px}
+footer{text-align:center;padding:30px 6% 110px;color:var(--muted);font-size:14px}
+@media(max-width:900px){header nav{display:none}.search{grid-template-columns:1fr 1fr}.search div{border:0}.search .btn{grid-column:1/-1}.rooms,.perks{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.hero::after{font-size:90px}}
+</style>
+</head>
+<body data-demo="Hotel Marea Azul — Reservas directas">
+<div class="hero">
+  <header><div class="logo">MAREA AZUL</div><nav><a href="#habitaciones">Habitaciones</a><a href="#ventajas">Experiencia</a><a href="#habitaciones">Reservar</a></nav></header>
+  <div class="hero-txt"><small>HOTEL BOUTIQUE · BAYAHÍBE</small><h1>Despierta frente<br>al Caribe</h1><p>Reserva directo con nosotros y obtén el mejor precio garantizado.</p></div>
+</div>
+
+<div class="search">
+  <div><label>Llegada</label><input type="date" id="in"></div>
+  <div><label>Salida</label><input type="date" id="out"></div>
+  <div><label>Huéspedes</label><select id="guests"><option>1 adulto</option><option selected>2 adultos</option><option>2 adultos, 1 niño</option><option>2 adultos, 2 niños</option></select></div>
+  <button class="btn" onclick="document.getElementById('habitaciones').scrollIntoView({behavior:'smooth'})">Ver disponibilidad</button>
+</div>
+
+<section id="habitaciones">
+  <div class="sh"><div><h2>Elige tu habitación</h2><p>Todas incluyen desayuno buffet y Wi-Fi.</p></div></div>
+  <div class="rooms" id="rooms"></div>
+  <div class="summary">
+    <div><small>Habitación</small><b id="r-room">—</b></div>
+    <div><small>Fechas</small><b id="r-dates">—</b></div>
+    <div><small>Noches</small><b id="r-n">—</b></div>
+    <div class="tot"><small>Total (impuestos incl.)</small><b id="r-tot">—</b></div>
+    <button class="btn" id="book" style="background:#FCD34D;color:#0B2A3A">Reservar ahora</button>
+  </div>
+  <div class="save" id="save"></div>
+</section>
+
+<section id="ventajas" style="padding-top:0">
+  <div class="perks">
+    <div class="perk"><div>🏖️</div><b>Playa privada</b><p>A 20 pasos de tu habitación</p></div>
+    <div class="perk"><div>🍳</div><b>Desayuno incluido</b><p>Buffet criollo e internacional</p></div>
+    <div class="perk"><div>🤿</div><b>Excursiones</b><p>Isla Saona y Catalina</p></div>
+    <div class="perk"><div>💳</div><b>Sin comisiones</b><p>Pagas directo al hotel</p></div>
+  </div>
+</section>
+<footer>Hotel Marea Azul · Bayahíbe, La Altagracia, República Dominicana</footer>
+
+<div class="ok" id="ok"><div><div style="font-size:48px">🌊</div><h3>¡Reserva solicitada!</h3><p id="ok-t"></p><button class="btn" onclick="document.getElementById('ok').classList.remove('on')">Perfecto</button></div></div>
+
+<script>
+const rooms=[
+ {n:'Estándar Jardín',p:5900,e:'🌿',bg:'linear-gradient(135deg,#BBF7D0,#86EFAC)',a:['Cama queen','Vista jardín','24 m²']},
+ {n:'Superior Vista al Mar',p:8400,e:'🌊',bg:'linear-gradient(135deg,#BAE6FD,#38BDF8)',a:['Cama king','Balcón','32 m²']},
+ {n:'Suite Marea',p:13500,e:'🛁',bg:'linear-gradient(135deg,#FDE68A,#F59E0B)',a:['Jacuzzi','Terraza','55 m²']}];
+let sel=1;const $=id=>document.getElementById(id);
+const iso=d=>d.toISOString().slice(0,10);
+const t=new Date();t.setDate(t.getDate()+14);const o=new Date(t);o.setDate(o.getDate()+3);
+$('in').value=iso(t);$('out').value=iso(o);
+const fmt=n=>'RD$'+Math.round(n).toLocaleString('es-DO');
+function draw(){
+ $('rooms').innerHTML=rooms.map((r,i)=>`<div class="room ${i===sel?'on':''}" data-r="${i}"><div class="img" style="background:${r.bg}">${r.e}</div><div class="b"><h3>${r.n}</h3><div class="amen">${r.a.map(x=>`<span>${x}</span>`).join('')}</div><div class="pr"><div><b>${fmt(r.p)}</b> <small>/ noche</small></div><span class="sel">${i===sel?'✓ Seleccionada':'Elegir'}</span></div></div></div>`).join('');
+ const a=new Date($('in').value),b=new Date($('out').value);const n=Math.max(1,Math.round((b-a)/864e5)||1);
+ const total=rooms[sel].p*n*1.28;
+ $('r-room').textContent=rooms[sel].n;
+ $('r-dates').textContent=a.toLocaleDateString('es-DO',{day:'numeric',month:'short',timeZone:'UTC'})+' – '+b.toLocaleDateString('es-DO',{day:'numeric',month:'short',timeZone:'UTC'});
+ $('r-n').textContent=n;$('r-tot').textContent=fmt(total);
+ $('save').textContent='💡 Reservando directo ahorras aprox. '+fmt(total*0.18)+' frente a las plataformas de reservas.';
+}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){sel=+r.dataset.r;draw()}});
+$('in').onchange=$('out').onchange=draw;
+$('book').onclick=()=>{$('ok-t').textContent=`${rooms[sel].n} · ${$('r-n').textContent} noches · ${$('guests').value}. Total ${$('r-tot').textContent}. Te enviamos la confirmación por correo y WhatsApp.`;$('ok').classList.add('on')};
+draw();
+</script>
+<script src="../demo-bar.js"></script>
+</body>
+</html>
