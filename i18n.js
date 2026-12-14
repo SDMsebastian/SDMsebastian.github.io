@@ -110,6 +110,7 @@
     'Cambios de precios y promociones, fotos nuevas, copias de seguridad, tu página siempre en línea y soporte por WhatsApp. Dominio, hosting y certificado SSL incluidos.': 'Price and promo updates, new photos, backups, your site always online and WhatsApp support. Domain, hosting and SSL certificate included.',
     'Precios en pesos dominicanos. Si estás fuera de República Dominicana, te cotizamos en dólares.': 'Prices in Dominican pesos. Outside the Dominican Republic? We quote in US dollars.',
     'Planes y precios': 'Plans and pricing',
+    'Incluido en los dos planes': 'Included in both plans', 'Dominio gratis': 'Free domain', 'Hosting gratis': 'Free hosting', 'Certificado SSL': 'SSL certificate', 'Adaptada a celular': 'Mobile-ready', 'Una ronda de cambios': 'One round of revisions',
     // Proyectos de ejemplo (demos, no clientes reales)
     'Proyectos de ejemplo': 'Example projects', 'Pensados para': 'Built for', 'metas reales de negocio': 'real business goals',
     'Así resolvemos los problemas más comunes de cada tipo de negocio. Puedes probar cada demo en el portafolio.':
