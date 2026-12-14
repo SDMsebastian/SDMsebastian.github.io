@@ -292,8 +292,7 @@
     if (q === 'en' || q === 'es') { store(KEY, q); return q; }
     const saved = read(KEY);
     if (saved === 'en' || saved === 'es') return saved;
-    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
-    return /^es\b/i.test(nav) ? 'es' : 'en';
+    return 'es'; // Español siempre de entrada; el visitante cambia a inglés con el botón EN
   }
 
   function start() {
