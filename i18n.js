@@ -172,7 +172,7 @@
     'WhatsApp de SDM Web Studio': 'SDM Web Studio on WhatsApp', 'Escribir por WhatsApp': 'Message us on WhatsApp'
   };
   const META_EN = {
-    title: 'SDM Web Studio — Websites that bring in customers',
+    title: 'Bilingual Web Design for Small Businesses | SDM Web Studio',
     description: 'We build modern websites for restaurants, barbershops, hotels, stores and local businesses: online booking, digital menus, ordering and invoicing. Design, domain, hosting and support, all in one place.'
   };
 
