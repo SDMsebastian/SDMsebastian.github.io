@@ -135,6 +135,15 @@
     'Reservas directas, sin comisiones adicionales.': 'Direct bookings with no extra commissions.',
     // Proceso
     'Así de simple': 'This is how simple', 'es trabajar con nosotros': 'it is to work with us',
+    'Diseñamos, programamos y publicamos la página web de tu negocio. Tú nos cuentas tu idea y te la entregamos funcionando en Internet, con tu propio dominio y lista para recibir clientes, reservas y pedidos.':
+      'We design, build and launch your business website. Tell us your idea and we deliver it live on the internet, on your own domain and ready for customers, bookings and orders.',
+    'De tu idea': 'From your idea', 'a tu página en línea': 'to a live website',
+    'Nos encargamos de todo: diseño, programación, publicación y soporte. Tú no tienes que saber nada de tecnología.': 'We handle everything: design, development, launch and support. No tech skills needed on your side.',
+    'Diseñamos tu página': 'We design your site', 'La programamos y la probamos': 'We build and test it',
+    'La publicamos con tu dominio': 'We launch it on your domain', 'La mantenemos al día': 'We keep it up to date',
+    'Diseñamos, programamos y publicamos tu página. Los dos planes incluyen dominio y hosting gratis.': 'We design, build and launch your site. Both plans include a free domain and hosting.',
+    'Diseño, programación y publicación de tu página': 'Design, development and launch of your site',
+    'Diseñamos, programamos y publicamos páginas web para negocios locales que quieren destacar, vender más y transmitir profesionalismo online.': 'We design, build and launch websites for local businesses that want to stand out, sell more and look professional online.',
     'Cuéntanos tu idea': 'Tell us your idea', 'Diseñamos una propuesta personalizada': 'We design a custom proposal',
     'Realizamos ajustes': 'We fine-tune it with you', 'Publicamos la página': 'We launch your site', 'Brindamos soporte': 'We keep supporting you',
     // Por qué
