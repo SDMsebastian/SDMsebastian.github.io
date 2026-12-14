@@ -443,3 +443,9 @@ footer{ padding:64px 0 32px; border-top:1px solid var(--border); }
 /* utility */
 .text-center{ text-align:center; }
 .mt-40{ margin-top:40px; }
+
+/* Selector de idioma ES / EN */
+.lang-switch{ display:inline-flex; padding:3px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--border); }
+.lang-switch button{ font:600 12.5px/1 inherit; font-family:inherit; letter-spacing:.04em; color:var(--text-secondary); padding:8px 11px; border-radius:999px; transition:background .25s, color .25s; }
+.lang-switch button:hover{ color:var(--text); }
+.lang-switch button.on{ background:linear-gradient(135deg,#3B82F6,#8B5CF6); color:#fff; }

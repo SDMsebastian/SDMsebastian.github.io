@@ -195,7 +195,9 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const [nombre, negocio, tipo] = contactForm.querySelectorAll('input, select');
     const mensaje = contactForm.querySelector('textarea').value;
-    const texto = `Hola, soy ${nombre.value} de "${negocio.value}" (${tipo.value}). ${mensaje}`;
+    const texto = window.SDM_LANG === 'en'
+      ? `Hi, I'm ${nombre.value} from "${negocio.value}" (${tipo.selectedOptions[0] ? tipo.selectedOptions[0].textContent : tipo.value}). ${mensaje}`
+      : `Hola, soy ${nombre.value} de "${negocio.value}" (${tipo.value}). ${mensaje}`;
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`, '_blank');
   });
 
