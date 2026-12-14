@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const caseGrid = document.getElementById('caseGrid');
-  cases.forEach((c, i) => {
+  if (caseGrid) cases.forEach((c, i) => {
     const card = document.createElement('article');
     card.className = 'glass-card case-card reveal';
     card.style.setProperty('--i', i);

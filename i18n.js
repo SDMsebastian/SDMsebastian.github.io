@@ -87,6 +87,29 @@
     'Supermercado con buscador de productos, ofertas, carrito y pedido para recoger o delivery.':
       'Grocery store with product search, deals, cart and pickup or delivery ordering.',
     'Buscador': 'Search', 'Delivery': 'Delivery',
+    // Planes
+    'Planes': 'Pricing', 'Precios claros,': 'Clear pricing,', 'sin sorpresas': 'no surprises',
+    'Elige el plan que va con tu negocio. Los dos incluyen dominio y hosting gratis.': 'Choose the plan that fits your business. Both include a free domain and hosting.',
+    'Plan Esencial': 'Essential Plan', 'Plan Profesional': 'Professional Plan', 'Recomendado': 'Recommended',
+    'Para tener presencia profesional en Internet, rápido.': 'A professional online presence, fast.',
+    'Para que tu página te traiga clientes, pedidos y reservas.': 'A website that brings you customers, orders and bookings.',
+    'Desde': 'From', 'pago único': 'one-time payment', 'al mes': 'per month',
+    'Página con tu marca, logo y colores': 'A site with your brand, logo and colors',
+    'Inicio, servicios, nosotros, ubicación y contacto': 'Home, services, about, location and contact',
+    'Botón de WhatsApp directo a tu número': 'WhatsApp button straight to your number',
+    'Adaptada a celulares y tabletas': 'Works on phones and tablets',
+    'Configuración para aparecer en Google': 'Set up to show up on Google',
+    'Entrega en 5 a 7 días': 'Delivered in 5 to 7 days', 'Entrega en 7 a 10 días': 'Delivered in 7 to 10 days',
+    'Todo lo del Plan Esencial, más:': 'Everything in Essential, plus:',
+    'Reservas, cotizador, menú digital o catálogo a la medida': 'Custom bookings, quote tool, digital menu or catalog',
+    'Pedidos y reservas que llegan armados a tu WhatsApp': 'Orders and bookings sent to your WhatsApp, ready to go',
+    'Diseño personalizado con animaciones': 'Custom design with animations',
+    'Galería y sección de promociones': 'Gallery and promotions section',
+    'Correo profesional y registro en Google Maps': 'Business email and Google Maps listing',
+    'Quiero este plan': 'I want this plan', 'Manejo y mantenimiento': 'Management and maintenance',
+    'Cambios de precios y promociones, fotos nuevas, copias de seguridad, tu página siempre en línea y soporte por WhatsApp. Dominio, hosting y certificado SSL incluidos.': 'Price and promo updates, new photos, backups, your site always online and WhatsApp support. Domain, hosting and SSL certificate included.',
+    'Precios en pesos dominicanos. Si estás fuera de República Dominicana, te cotizamos en dólares.': 'Prices in Dominican pesos. Outside the Dominican Republic? We quote in US dollars.',
+    'Planes y precios': 'Plans and pricing',
     // Proyectos de ejemplo (demos, no clientes reales)
     'Proyectos de ejemplo': 'Example projects', 'Pensados para': 'Built for', 'metas reales de negocio': 'real business goals',
     'Así resolvemos los problemas más comunes de cada tipo de negocio. Puedes probar cada demo en el portafolio.':
@@ -219,7 +242,9 @@
           const t = u.searchParams.get('text');
           if (t) {
             const m = t.match(/^Hola, vi la demo de "(.*)" y me gustaría una página similar para mi negocio\.$/);
-            u.searchParams.set('text', m ? `Hi! I saw the "${m[1]}" demo and I’d like a similar website for my business.` : 'Hi! I’d like a quote for a website for my business.');
+            const pm = t.match(/^Hola, me interesa el Plan (Esencial|Profesional) para mi negocio\.$/);
+            if (pm) { u.searchParams.set('text', `Hi! I’m interested in the ${pm[1] === 'Esencial' ? 'Essential' : 'Professional'} Plan for my business.`); v = u.toString(); }
+            else u.searchParams.set('text', m ? `Hi! I saw the "${m[1]}" demo and I’d like a similar website for my business.` : 'Hi! I’d like a quote for a website for my business.');
             v = u.toString();
           } else {
             u.searchParams.set('text', 'Hi! I’d like a quote for a website for my business.');
