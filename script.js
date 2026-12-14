@@ -147,28 +147,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- DATA: CASOS DE EXITO ---------- */
+  /* ---------- DATA: PROYECTOS DE EJEMPLO (demos, no clientes) ---------- */
   const cases = [
     { biz: 'La Terraza Bar', cat: 'Bar', letter: 'LT',
       goal: 'Atraer más clientes los fines de semana y facilitar reservas de mesas.',
-      problem: 'Solo tenían Instagram, sin forma de reservar ni de aparecer en Google.',
+      problem: 'Muchos bares solo tienen Instagram: sin forma de reservar ni de aparecer en Google.',
       solution: 'Página web con reservas online, menú de cócteles y ubicación destacada.',
-      result: '+40% en reservas de mesas para eventos en el primer mes.' },
+      result: 'Más reservas de mesas para eventos, sin ir y venir de mensajes.' },
     { biz: 'Sabor Criollo', cat: 'Restaurante', letter: 'SC',
       goal: 'Aumentar pedidos para llevar y reducir llamadas telefónicas.',
-      problem: 'Los clientes no encontraban el menú actualizado ni una forma rápida de pedir.',
+      problem: 'Los clientes no encuentran el menú actualizado ni una forma rápida de pedir.',
       solution: 'Menú digital interactivo con pedidos directos por WhatsApp.',
-      result: 'Pedidos por WhatsApp aumentaron de forma constante desde el lanzamiento.' },
+      result: 'Los pedidos llegan organizados al WhatsApp, listos para preparar.' },
     { biz: 'Rústica Barbershop', cat: 'Barbería', letter: 'RB',
       goal: 'Reducir citas perdidas y proyectar una imagen más profesional.',
-      problem: 'Las citas se agendaban solo por mensajes, generando confusión de horarios.',
+      problem: 'Las citas se agendan solo por mensajes y los horarios se cruzan.',
       solution: 'Sistema de reservas online con catálogo de servicios y precios claros.',
       result: 'Agenda organizada y menos cancelaciones de última hora.' },
     { biz: 'Hotel Marea Azul', cat: 'Hotel', letter: 'HM',
       goal: 'Aumentar reservas directas y reducir dependencia de plataformas externas.',
-      problem: 'Pagaban altas comisiones por reservas hechas desde plataformas de terceros.',
+      problem: 'Las plataformas de reservas cobran comisiones altas por cada huésped.',
       solution: 'Landing premium con galería de habitaciones y formulario de reserva directa.',
-      result: 'Más reservas gestionadas directamente, sin comisiones adicionales.' },
+      result: 'Reservas directas, sin comisiones adicionales.' },
   ];
 
   const caseGrid = document.getElementById('caseGrid');
@@ -182,9 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <div><div class="case-biz">${c.biz}</div><div class="case-cat">${c.cat}</div></div>
       </div>
       <div class="case-row"><span class="case-label">Objetivo</span><span class="case-text">${c.goal}</span></div>
-      <div class="case-row"><span class="case-label">Problema</span><span class="case-text">${c.problem}</span></div>
+      <div class="case-row"><span class="case-label">El reto</span><span class="case-text">${c.problem}</span></div>
       <div class="case-row"><span class="case-label">Solución</span><span class="case-text">${c.solution}</span></div>
-      <div class="case-result"><b>Resultado:</b> ${c.result}</div>`;
+      <div class="case-result"><b>Para qué sirve:</b> ${c.result}</div>`;
     caseGrid.appendChild(card);
     revealObserver.observe(card);
   });
