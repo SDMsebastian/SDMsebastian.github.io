@@ -63,6 +63,9 @@
     'Tienda online con catálogo, filtros, carrito y pedido por WhatsApp con pago contra entrega.':
       'Online store with catalog, filters, cart and WhatsApp ordering with cash on delivery.',
     'Tienda online': 'Online store', 'Carrito': 'Cart',
+    'Gimnasio con animación 3D: pesas y una barra que giran mientras bajas, clases, programa de 12 semanas y membresías.':
+      'Gym site with 3D animation: weights and a barbell that spin as you scroll, classes, a 12-week program and memberships.',
+    'Animación 3D': '3D animation', 'Scroll animado': 'Scroll animation', 'Membresías': 'Memberships',
     'Rooftop con carta de cócteles, eventos de la semana y plano interactivo para elegir y reservar tu mesa.':
       'Rooftop bar with a cocktail menu, weekly events and an interactive floor plan to pick and book your table.',
     'Plano de mesas': 'Table map', 'Eventos': 'Events',
