@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
     list.forEach((p, i) => {
       const card = document.createElement('article');
-      card.className = 'glass-card p-card reveal';
+      card.className = 'glass-card p-card';
       card.style.setProperty('--i', i);
       card.innerHTML = `
         <div class="p-preview" style="background:${p.grad}">
@@ -129,8 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>`;
       portfolioGrid.appendChild(card);
-      revealObserver.observe(card);
     });
+    portfolioGrid.scrollLeft = 0;
+    portfolioGrid.dispatchEvent(new Event('scroll'));
   };
   renderProjects();
 
