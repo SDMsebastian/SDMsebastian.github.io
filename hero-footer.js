@@ -7,7 +7,7 @@
       var col = document.createElement('div'); col.className = 'hf-col';
       var html = '';
       for (var k = 0; k < 2; k++) for (var j = 0; j < 6; j++) {
-        html += '<img src="demos/previews/' + imgs[(c * 3 + j) % imgs.length] + '.jpg" alt="" decoding="async">';
+        html += '<img src="demos/previews/sm/' + imgs[(c * 3 + j) % imgs.length] + '.webp" alt="" width="560" height="376" decoding="async"' + (k ? ' loading="lazy"' : '') + '>';
       }
       col.innerHTML = html; wall.appendChild(col);
     }

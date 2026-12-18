@@ -119,3 +119,10 @@ html:not([data-theme="dark"]) .navbar:not(.scrolled) .btn-ghost,html:not([data-t
 }
 body,.glass-card,.navbar{transition:background-color .35s,color .35s,border-color .35s}
 .navbar{color:var(--text)}
+
+/* SEO: frase clave visible sobre el titular */
+.hf-kicker{font-family:var(--font-accent);font-weight:600;font-size:13.5px;letter-spacing:.04em;color:#93c5fd;margin-bottom:12px;line-height:1.4}
+/* contraste accesible en el tema claro */
+html:not([data-theme="dark"]) .p-cat{color:#1D4ED8}
+.btn-whatsapp{background:#15803D}
+html:not([data-theme="dark"]) .p-tech span{color:#52525B}

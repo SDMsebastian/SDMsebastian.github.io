@@ -203,6 +203,7 @@
     'Diseñado y desarrollado por SDM Web Studio': 'Designed and built by SDM Web Studio',
     // Portada y pie (nuevo diseño)
     'Hacemos que tu negocio destaque en Internet.': 'We make your business stand out online.',
+    'Diseño de páginas web en Santo Domingo': 'Website design in Santo Domingo',
     'Hablemos de tu negocio': 'Let’s talk about your business',
     'Cambiar a tema oscuro': 'Switch to dark theme', 'Cambiar a tema claro': 'Switch to light theme',
     'Proyectos anteriores': 'Previous projects', 'Más proyectos': 'More projects',
