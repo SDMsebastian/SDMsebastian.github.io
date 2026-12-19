@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Batey · Hotel boutique frente al mar en Las Terrenas (demo)</title>
+<meta name="description" content="Casa Batey: hotel boutique de 14 habitaciones frente al mar en Las Terrenas, Samaná. Reserva directa al mejor precio. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#efe6d6;--shell:#faf6ee;--sea:#0f4c5c;--sea2:#16697a;--sun:#e07a3f;--ink:#14262b;--mute:#6b7b7d}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--shell);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{display:block;max-width:100%}
+.g{font-family:Gloock,serif;font-weight:400}
+.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.nav{position:absolute;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:26px 40px;color:#fff}
+.logo{font-family:Gloock;font-size:28px}.logo small{display:block;font-family:"DM Sans";font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;margin-top:-2px}
+.nav nav{display:flex;gap:30px;font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#fff;font-weight:700;font-size:15px;padding:15px 24px;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#cf6a30}
+.btn.lt{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35)}
+.hero{position:relative;height:100vh;min-height:720px;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,76,92,.35),transparent 35%,rgba(10,30,36,.6))}
+.hin{position:absolute;z-index:2;left:40px;right:40px;top:50%;transform:translateY(-62%);text-align:center}
+.hin p.k{font-size:14px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:Gloock;font-weight:400;font-size:clamp(64px,9vw,150px);line-height:.92;letter-spacing:-.01em}
+.bar{position:absolute;z-index:3;left:50%;bottom:50px;transform:translateX(-50%);width:min(1040px,calc(100% - 40px));background:#fff;color:var(--ink);border-radius:24px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.bar label{padding:10px 18px;border-right:1px solid #e9e2d4}
+.bar small{display:block;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.bar input,.bar select{border:0;font:inherit;font-weight:700;font-size:16px;color:var(--ink);background:none;outline:none;width:100%;padding-top:3px}
+.bar .btn{border-radius:16px;padding:0 30px}
+.best{position:absolute;z-index:3;left:50%;bottom:150px;transform:translateX(-50%);background:var(--sea);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px}
+section{padding:120px 0}
+.eye{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);margin-bottom:14px}
+.h2{font-family:Gloock;font-weight:400;font-size:clamp(44px,5vw,78px);line-height:1;letter-spacing:-.01em}
+.top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}.top p{max-width:400px;color:var(--mute);line-height:1.6;font-size:17px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.intro p{font-size:19px;line-height:1.65;color:#41565a;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.facts b{font-family:Gloock;font-weight:400;font-size:44px;display:block;color:var(--sea)}.facts span{font-size:14px;color:var(--mute)}
+.stack{position:relative;height:520px}.stack div{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(20,38,43,.15)}.stack img{width:100%;height:100%;object-fit:cover}
+.stack .a{left:0;top:0;width:62%;height:80%}.stack .b{right:0;bottom:0;width:52%;height:62%;border:8px solid var(--shell)}
+.rooms{background:var(--sand)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.room{background:#fff;border-radius:24px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.room:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(20,38,43,.12)}
+.room .im{height:250px;overflow:hidden;position:relative}.room img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.room:hover img{transform:scale(1.06)}
+.room .left{position:absolute;top:14px;left:14px;background:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;color:var(--sun)}
+.room .bd{padding:22px 24px 24px}
+.room h3{font-family:Gloock;font-weight:400;font-size:28px}
+.room ul{display:flex;gap:14px;list-style:none;color:var(--mute);font-size:14px;margin:10px 0 18px;flex-wrap:wrap}
+.room .rw{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #efe7d8;padding-top:16px}
+.room .pr small{display:block;font-size:12px;color:var(--mute)}.room .pr b{font-family:Gloock;font-weight:400;font-size:28px}
+.room .tot{font-size:13px;color:var(--sea2);font-weight:700;margin-top:2px}
+.sel{background:var(--sea);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;font-size:14px;transition:.2s}.sel:hover{background:var(--sun)}
+.am{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ai{border-radius:22px;padding:26px;background:#fff;border:1px solid #ece4d5}
+.ai svg{width:34px;height:34px;stroke:var(--sea);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px}
+.ai h4{font-family:Gloock;font-weight:400;font-size:22px}.ai p{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
+.direct{background:var(--sea);color:#fff;border-radius:34px;margin:0 16px;padding:90px 0}
+.dg{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.direct .eye{color:#ffb98c}
+.cmp{background:rgba(255,255,255,.08);border-radius:24px;padding:26px}
+.cmp .row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;align-items:center}
+.cmp .row:last-child{border:0}.cmp .hd{font-size:13px;color:#a9cbd2;font-weight:700}
+.cmp .yes{color:#9ff0c9;font-weight:700}.cmp .no{color:#ffb3a1}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv2{background:#fff;border-radius:22px;padding:28px;border:1px solid #ece4d5}
+.rv2 .s{color:var(--sun);letter-spacing:3px}.rv2 p{font-family:Gloock;font-size:22px;line-height:1.35;margin:14px 0 18px}.rv2 span{font-size:14px;color:var(--mute)}
+footer{padding:34px 0;color:var(--mute);font-size:14px;border-top:1px solid #ece4d5}footer .wrap{display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:var(--sea);color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;z-index:50;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}.toast.on{transform:translate(-50%,0)}
+.demo-badge{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--sea);color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px}
+@media(max-width:960px){.nav nav{display:none}.nav{padding:18px 20px}.bar{grid-template-columns:1fr 1fr;bottom:20px}.bar .btn{grid-column:1/-1;padding:14px}.best{display:none}.intro,.dg{grid-template-columns:1fr}.rg,.rev{grid-template-columns:1fr}.am{grid-template-columns:1fr 1fr}.top{flex-direction:column;align-items:start}.stack{height:380px}section{padding:80px 0}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="#">Casa Batey<small>Las Terrenas · Samaná</small></a><nav><a href="#habitaciones">Habitaciones</a><a href="#experiencias">Experiencias</a><a href="#directo">Reserva directa</a><a href="#opiniones">Opiniones</a></nav><a class="btn lt" href="#habitaciones">Reservar</a></header>
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=2000&q=80" alt="Hotel frente al mar">
+  <div class="hin"><p class="k">Hotel boutique · 14 habitaciones</p><h1>Despierta con<br>el mar enfrente.</h1></div>
+  <span class="best">✓ Mejor precio garantizado reservando aquí</span>
+  <form class="bar" id="bar"><label><small>Llegada</small><input type="date" id="din"></label><label><small>Salida</small><input type="date" id="dout"></label><label><small>Huéspedes</small><select id="gst"><option>1 adulto</option><option selected>2 adultos</option><option>2 adultos, 1 niño</option><option>2 adultos, 2 niños</option></select></label><button class="btn">Ver disponibilidad</button></form>
+</section>
+<section><div class="wrap intro">
+  <div><p class="eye">Bienvenidos</p><h2 class="h2">Una casa grande<br>junto a la playa.</h2><p>Catorce habitaciones a pasos de Playa Bonita, desayuno con frutas del patio y un equipo que te trata por tu nombre. Sin pulseras ni filas.</p>
+    <div class="facts"><div><b>30 m</b><span>a la playa</span></div><div><b>4.9</b><span>en Google</span></div><div><b>14</b><span>habitaciones</span></div></div></div>
+  <div class="stack"><div class="a"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=75" alt=""></div><div class="b"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=700&q=75" alt=""></div></div>
+</div></section>
+<section class="rooms" id="habitaciones"><div class="wrap">
+  <div class="top"><div><p class="eye">Habitaciones</p><h2 class="h2">Elige dónde<br>despertar.</h2></div><p id="stayTxt">Precio por noche con desayuno incluido. Cambia las fechas arriba y el total se actualiza.</p></div>
+  <div class="rg">
+    <div class="room" data-p="6200"><div class="im"><span class="left">Quedan 2</span><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=75" alt=""></div><div class="bd"><h3>Jardín</h3><ul><li>2 personas</li><li>Cama queen</li><li>Terraza</li></ul><div class="rw"><div class="pr"><small>por noche</small><b>RD$6,200</b><div class="tot"></div></div><button class="sel">Reservar</button></div></div></div>
+    <div class="room" data-p="8900"><div class="im"><span class="left">Más reservada</span><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=75" alt=""></div><div class="bd"><h3>Vista al mar</h3><ul><li>2 personas</li><li>Cama king</li><li>Balcón</li></ul><div class="rw"><div class="pr"><small>por noche</small><b>RD$8,900</b><div class="tot"></div></div><button class="sel">Reservar</button></div></div></div>
+    <div class="room" data-p="13500"><div class="im"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=75" alt=""></div><div class="bd"><h3>Suite familiar</h3><ul><li>4 personas</li><li>2 habitaciones</li><li>Cocina</li></ul><div class="rw"><div class="pr"><small>por noche</small><b>RD$13,500</b><div class="tot"></div></div><button class="sel">Reservar</button></div></div></div>
+  </div>
+</div></section>
+<section id="experiencias"><div class="wrap">
+  <div class="top"><div><p class="eye">Experiencias</p><h2 class="h2">Todo cerca,<br>nada apurado.</h2></div><p>Te ayudamos a reservar cualquiera desde la recepción o por WhatsApp.</p></div>
+  <div class="am">
+    <div class="ai"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M12 3v10M7 8l5-5 5 5"/></svg><h4>Ballenas en Samaná</h4><p>De enero a marzo, salida desde el muelle a 30 min.</p></div>
+    <div class="ai"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V10l6-6 6 6v10M10 20v-5h4v5"/></svg><h4>Desayuno criollo</h4><p>Mangú, frutas del patio y café de la loma, incluido.</p></div>
+    <div class="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><h4>Cayo Levantado</h4><p>Excursión de día completo con almuerzo en la playa.</p></div>
+    <div class="ai"><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.5-5h-11zM7 12l1-4h8l1 4M7 20v-3M17 20v-3"/></svg><h4>Traslado aeropuerto</h4><p>Desde El Catey en 25 minutos. RD$2,500 por viaje.</p></div>
+  </div>
+</div></section>
+<section class="direct" id="directo"><div class="wrap dg">
+  <div><p class="eye">Reserva directa</p><h2 class="h2">Reservando aquí<br>siempre ganas.</h2><p style="font-size:18px;line-height:1.6;color:#cfe3e7;margin:22px 0 28px;max-width:440px">Sin comisiones de plataformas, así que te damos el mejor precio y un detalle de bienvenida.</p><a class="btn" href="#habitaciones">Reservar ahora</a></div>
+  <div class="cmp"><div class="row hd"><span></span><span>Aquí</span><span>Otras webs</span></div><div class="row"><span>Precio</span><span class="yes">El más bajo</span><span class="no">+15%</span></div><div class="row"><span>Late checkout</span><span class="yes">Gratis</span><span class="no">No</span></div><div class="row"><span>Bebida de bienvenida</span><span class="yes">Incluida</span><span class="no">No</span></div><div class="row"><span>Cancelación</span><span class="yes">Hasta 72 h</span><span class="no">Según tarifa</span></div></div>
+</div></section>
+<section id="opiniones"><div class="wrap">
+  <div class="top"><div><p class="eye">Opiniones</p><h2 class="h2">Vuelven, y<br>traen a la familia.</h2></div></div>
+  <div class="rev">
+    <div class="rv2"><span class="s">★★★★★</span><p>“La habitación con vista al mar vale cada peso. El desayuno, de los mejores que he probado.”</p><span>Laura y Miguel · Santo Domingo</span></div>
+    <div class="rv2"><span class="s">★★★★★</span><p>“Reservamos por la página y nos esperaban con jugo de chinola y la suite lista temprano.”</p><span>Familia Peralta · Santiago</span></div>
+    <div class="rv2"><span class="s">★★★★★</span><p>“Tranquilo, limpio y a pasos de la playa. El personal te resuelve todo.”</p><span>Daniel K. · Toronto</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Casa Batey · Playa Bonita, Las Terrenas</span><span>WhatsApp 829-989-5998 · reservas@casabatey.do</span></div></footer>
+<div class="toast" id="toast"></div>
+<a class="demo-badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+const a=new Date();a.setDate(a.getDate()+14);const b=new Date(a);b.setDate(b.getDate()+3);$('#din').valueAsDate=a;$('#dout').valueAsDate=b;
+function nights(){return Math.max(1,Math.round(($('#dout').valueAsDate-$('#din').valueAsDate)/864e5))}
+function upd(){const n=nights();$$('.room').forEach(r=>r.querySelector('.tot').textContent=`${n} ${n>1?'noches':'noche'}: RD$${(r.dataset.p*n).toLocaleString('en-US')}`);
+const f=d=>d.toLocaleDateString('es-DO',{day:'numeric',month:'short'});$('#stayTxt').textContent=`Del ${f($('#din').valueAsDate)} al ${f($('#dout').valueAsDate)} · ${$('#gst').value}. Desayuno incluido.`}
+['din','dout','gst'].forEach(i=>$('#'+i).addEventListener('change',upd));upd();
+$('#bar').addEventListener('submit',e=>{e.preventDefault();upd();$('#habitaciones').scrollIntoView({behavior:'smooth'})});
+$$('.room').forEach(r=>r.querySelector('.sel').onclick=()=>{toast('Habitación apartada. Te confirmamos por WhatsApp');const m=`Hola Casa Batey, quiero reservar ${r.querySelector('h3').textContent}: ${$('#stayTxt').textContent} Total ${r.querySelector('.tot').textContent}`;setTimeout(()=>open('https://wa.me/18299895998?text='+encodeURIComponent(m),'_blank'),700)});
+</script>
+</body></html>

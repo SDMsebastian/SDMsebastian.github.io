@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casabe · Cocina dominicana de autor en la Zona Colonial (demo)</title>
+<meta name="description" content="Casabe: cocina dominicana de autor en la Zona Colonial. Menú, pedidos para llevar por WhatsApp y reservas. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1d3a2c;--green2:#26493a;--mus:#e3a72f;--cream:#f6efe1;--ink:#1a1712;--mute:#6f6758;--chili:#c2412d}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{display:block;max-width:100%}
+.serif{font-family:"Young Serif",serif;font-weight:400}
+.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 40px;background:var(--green);color:var(--cream)}
+.logo{font-family:"Young Serif";font-size:30px}.logo b{color:var(--mus);font-weight:400}
+.nav nav{display:flex;gap:30px;font-weight:600;font-size:15px;opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--mus);color:var(--ink);font-weight:800;font-size:15px;padding:14px 22px;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.dk{background:var(--ink);color:var(--cream)}
+.hero{background:var(--green);color:var(--cream);padding:40px 40px 0;overflow:hidden}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;max-width:1380px;margin:0 auto}
+.hero h1{font-family:"Young Serif";font-weight:400;font-size:clamp(64px,8.4vw,136px);line-height:.92;letter-spacing:-.02em;padding-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--mus)}
+.hero p{font-size:19px;line-height:1.55;max-width:450px;color:#d7dccf;margin-bottom:30px}
+.hl{padding-bottom:70px}
+.chips{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.chips span{border:1px solid rgba(246,239,225,.25);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.plate{position:relative;height:600px}
+.plate .big{position:absolute;right:-60px;bottom:-130px;width:640px;height:640px;border-radius:50%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:turn 60s linear infinite}
+.plate .big img{width:100%;height:100%;object-fit:cover}
+@keyframes turn{to{transform:rotate(360deg)}}
+.sticker{position:absolute;left:30px;top:60px;width:150px;height:150px;border-radius:50%;background:var(--chili);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.15;transform:rotate(-12deg);font-size:15px}
+.sticker b{font-family:"Young Serif";font-weight:400;font-size:34px;display:block}
+.day{position:absolute;left:0;bottom:90px;background:var(--cream);color:var(--ink);border-radius:20px;padding:18px 20px;width:270px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.day small{font-weight:700;color:var(--chili);font-size:13px}.day b{display:block;font-family:"Young Serif";font-weight:400;font-size:24px;margin:4px 0}.day span{font-size:14px;color:var(--mute)}
+section{padding:110px 0}
+.eye{font-weight:800;font-size:14px;color:var(--chili);margin-bottom:12px}
+.h2{font-family:"Young Serif";font-weight:400;font-size:clamp(46px,5.4vw,82px);line-height:.98;letter-spacing:-.015em}
+.top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px}
+.top p{max-width:380px;color:var(--mute);font-size:17px;line-height:1.55}
+.tabs{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.tabs button{padding:12px 20px;border-radius:999px;border:1.5px solid #d9cdb4;font-weight:700;transition:.25s}
+.tabs .on{background:var(--green);border-color:var(--green);color:var(--cream)}
+.mg{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dish{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.dish:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(29,58,44,.12)}
+.dish .im{height:190px;overflow:hidden;position:relative}.dish img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.dish:hover img{transform:scale(1.06)}
+.dish .bd{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.dish h4{font-family:"Young Serif";font-weight:400;font-size:24px}
+.dish p{color:var(--mute);font-size:14px;line-height:1.45;margin:6px 0 16px;flex:1}
+.dish .rw{display:flex;justify-content:space-between;align-items:center}
+.dish b{font-size:20px;font-weight:800}
+.add{background:var(--green);color:var(--cream);font-weight:800;padding:10px 16px;border-radius:999px;font-size:14px;transition:.2s}
+.add:hover{background:var(--chili)}
+.badge{position:absolute;top:12px;left:12px;background:var(--mus);font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px}
+.cart{position:sticky;top:20px;background:var(--green);color:var(--cream);border-radius:24px;padding:26px}
+.cart h3{font-family:"Young Serif";font-weight:400;font-size:28px;margin-bottom:6px}
+.cart .sub{font-size:14px;color:#b9c4b6;margin-bottom:16px}
+.cl{list-style:none;max-height:250px;overflow:auto}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(246,239,225,.12);font-size:15px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:26px;height:26px;border-radius:50%;background:rgba(246,239,225,.14);font-weight:800}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px 0;background:rgba(0,0,0,.2);padding:5px;border-radius:999px}
+.mode button{padding:10px;border-radius:999px;font-weight:700;font-size:14px}.mode .on{background:var(--cream);color:var(--ink)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:16px}
+.cart .btn{width:100%;justify-content:center}
+.empty{color:#b9c4b6;font-size:14px;padding:16px 0}
+.res{background:var(--mus)}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.form{background:var(--cream);border-radius:26px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.form input,.form select{width:100%;font:inherit;padding:13px 14px;border-radius:12px;border:1.5px solid #e1d6be;background:#fff;outline:none}
+.form .full{grid-column:1/-1}
+.ppl{display:flex;gap:6px}.ppl button{flex:1;padding:12px 0;border-radius:12px;border:1.5px solid #e1d6be;background:#fff;font-weight:800}.ppl .on{background:var(--green);color:var(--cream);border-color:var(--green)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.story .ph{border-radius:26px;overflow:hidden;min-height:440px}.story .ph img{width:100%;height:100%;object-fit:cover}
+.story .tx{background:var(--green);color:var(--cream);border-radius:26px;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
+.story blockquote{font-family:"Young Serif";font-size:32px;line-height:1.25}
+.story cite{font-style:normal;color:var(--mus);font-weight:700;margin-top:20px;display:block}
+footer{background:var(--ink);color:#a39b8a;padding:30px 0;font-size:14px}footer .wrap{display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:var(--ink);color:var(--cream);font-weight:700;padding:14px 20px;border-radius:14px;z-index:50;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}.toast.on{transform:translate(-50%,0)}
+.demo-badge{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:var(--cream);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px}
+@media(max-width:960px){.nav nav{display:none}.nav{padding:18px 20px}.hero{padding:30px 20px 0}.hg,.mg,.rg,.story{grid-template-columns:1fr}.plate{height:420px}.plate .big{width:420px;height:420px;right:-80px;bottom:-90px}.dishes{grid-template-columns:1fr}.top{flex-direction:column;align-items:start}.cart{position:relative;top:0}section{padding:80px 0}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="#">Casabe<b>.</b></a><nav><a href="#menu">Menú</a><a href="#menu">Pedir para llevar</a><a href="#reservar">Reservar</a><a href="#historia">Historia</a></nav><a class="btn" href="#reservar">Reservar mesa</a></header>
+<section class="hero">
+  <div class="hg">
+    <div class="hl">
+      <h1>El sabor de casa, <em>servido</em> con calma.</h1>
+      <p>Cocina dominicana de autor en la Zona Colonial. Pide para llevar en dos minutos o reserva tu mesa para esta noche.</p>
+      <a class="btn" href="#menu">Ver menú y pedir</a> <a class="btn dk" href="#reservar" style="margin-left:6px">Reservar mesa</a>
+      <div class="chips"><span>Abierto · 12 a 11 p. m.</span><span>Delivery en Zona Colonial y Gazcue</span><span>4.8 ★ en Google</span></div>
+    </div>
+    <div class="plate">
+      <div class="big"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Plato servido"></div>
+      <div class="sticker"><div><b>Hoy</b>sancocho<br>de 7 carnes</div></div>
+      <div class="day"><small>Plato del día</small><b>Locrio de pollo</b><span>Con ensalada verde y tostones · RD$495</span></div>
+    </div>
+  </div>
+</section>
+<section id="menu"><div class="wrap">
+  <div class="top"><div><p class="eye">Menú</p><h2 class="h2">Elige, añade<br>y recoge.</h2></div><p>Arma tu pedido aquí y te llega completo al WhatsApp de la cocina. Lo tenemos listo en 20 minutos.</p></div>
+  <div class="tabs" id="tabs"><button class="on" data-f="all">Todo</button><button data-f="c">Criollo</button><button data-f="m">Mariscos</button><button data-f="p">Para picar</button><button data-f="d">Postres</button></div>
+  <div class="mg">
+    <div class="dishes" id="dishes">
+      <div class="dish" data-t="c"><div class="im"><span class="badge">El más pedido</span><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=75" alt=""></div><div class="bd"><h4>La bandera</h4><p>Arroz, habichuelas guisadas, carne de res y ensalada.</p><div class="rw"><b>RD$450</b><button class="add">Añadir</button></div></div></div>
+      <div class="dish" data-t="m"><div class="im"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=700&q=75" alt=""></div><div class="bd"><h4>Pescado con coco</h4><p>Chillo entero en salsa de coco de Samaná, con tostones.</p><div class="rw"><b>RD$1,150</b><button class="add">Añadir</button></div></div></div>
+      <div class="dish" data-t="p"><div class="im"><img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=700&q=75" alt=""></div><div class="bd"><h4>Picadera Casabe</h4><p>Chicharrón, longaniza, queso frito y yaniqueques.</p><div class="rw"><b>RD$890</b><button class="add">Añadir</button></div></div></div>
+      <div class="dish" data-t="c"><div class="im"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=75" alt=""></div><div class="bd"><h4>Mangú con los tres golpes</h4><p>Mangú, salami, queso frito, huevo y cebolla roja.</p><div class="rw"><b>RD$420</b><button class="add">Añadir</button></div></div></div>
+      <div class="dish" data-t="m"><div class="im"><img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=700&q=75" alt=""></div><div class="bd"><h4>Camarones al ajillo</h4><p>Camarones en mantequilla de ajo, con arroz blanco.</p><div class="rw"><b>RD$980</b><button class="add">Añadir</button></div></div></div>
+      <div class="dish" data-t="d"><div class="im"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=75" alt=""></div><div class="bd"><h4>Habichuelas con dulce</h4><p>Receta de la abuela, con galletitas de leche.</p><div class="rw"><b>RD$250</b><button class="add">Añadir</button></div></div></div>
+    </div>
+    <aside class="cart">
+      <h3>Tu pedido</h3><p class="sub">Listo en ~20 minutos</p>
+      <ul class="cl" id="cl"><li class="empty">Añade platos del menú.</li></ul>
+      <div class="mode" id="mode"><button class="on">Recoger</button><button>Delivery</button></div>
+      <div class="tot"><span>Total</span><span id="tot">RD$0</span></div>
+      <button class="btn" id="send">Enviar pedido por WhatsApp</button>
+    </aside>
+  </div>
+</div></section>
+<section class="res" id="reservar"><div class="wrap rg">
+  <div><p class="eye" style="color:var(--green)">Reservar</p><h2 class="h2">Tu mesa<br>te espera.</h2><p style="font-size:18px;line-height:1.55;margin-top:20px;max-width:420px">Confirmamos al instante por WhatsApp. Para grupos de más de 10 personas, escríbenos y preparamos el salón.</p></div>
+  <form class="form" id="rf">
+    <div class="full"><label>Personas</label><div class="ppl" id="ppl"><button type="button">1</button><button type="button" class="on">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6+</button></div></div>
+    <div><label for="rd">Fecha</label><input id="rd" type="date"></div>
+    <div><label for="rh">Hora</label><select id="rh"><option>7:00 p. m.</option><option>7:30 p. m.</option><option selected>8:00 p. m.</option><option>8:30 p. m.</option><option>9:00 p. m.</option></select></div>
+    <div class="full"><label for="rn">Nombre</label><input id="rn" placeholder="Ej. María Rodríguez"></div>
+    <div class="full"><button class="btn dk" style="width:100%;justify-content:center">Confirmar reserva</button></div>
+  </form>
+</div></section>
+<section id="historia"><div class="wrap story">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=75" alt="Cocina"></div>
+  <div class="tx"><blockquote>“Cocinamos lo que comíamos los domingos en casa de la abuela, con producto del Cibao y mucha paciencia.”</blockquote><cite>Chef Mercedes Batista · desde 2014</cite></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Casabe · Calle Hostos 112, Zona Colonial</span><span>WhatsApp 829-989-5998</span></div></footer>
+<div class="toast" id="toast"></div>
+<a class="demo-badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.dish').forEach(d=>d.style.display=b.dataset.f==='all'||d.dataset.t===b.dataset.f?'':'none')}));
+const cart=new Map();
+function draw(){const ul=$('#cl');if(!cart.size){ul.innerHTML='<li class="empty">Añade platos del menú.</li>';$('#tot').textContent='RD$0';return}
+let t=0;ul.innerHTML=[...cart].map(([n,o])=>{t+=o.p*o.q;return`<li><span>${n}</span><span class="qty"><button data-n="${n}" data-d="-1">−</button>${o.q}<button data-n="${n}" data-d="1">+</button></span></li>`}).join('');
+if($('#mode .on').textContent==='Delivery')t+=150;$('#tot').textContent='RD$'+t.toLocaleString('en-US');
+ul.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=cart.get(b.dataset.n);o.q+=+b.dataset.d;if(o.q<1)cart.delete(b.dataset.n);draw()})}
+$$('.dish').forEach(d=>d.querySelector('.add').addEventListener('click',()=>{const n=d.querySelector('h4').textContent,p=+d.querySelector('b').textContent.replace(/\D/g,'');const o=cart.get(n)||{p,q:0};o.q++;cart.set(n,o);draw();toast(n+' añadido')}));
+$$('#mode button').forEach(b=>b.addEventListener('click',()=>{$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));draw()}));
+$$('#ppl button').forEach(b=>b.addEventListener('click',()=>$$('#ppl button').forEach(x=>x.classList.toggle('on',x===b))));
+$('#rd').valueAsDate=new Date();
+$('#send').addEventListener('click',()=>{if(!cart.size)return toast('Añade al menos un plato');const m='Hola Casabe, mi pedido: '+[...cart].map(([n,o])=>o.q+'x '+n).join(', ')+' ('+$('#mode .on').textContent+'). Total '+$('#tot').textContent;open('https://wa.me/18299895998?text='+encodeURIComponent(m),'_blank')});
+$('#rf').addEventListener('submit',e=>{e.preventDefault();toast('Mesa reservada. Te confirmamos por WhatsApp')});
+</script>
+</body></html>

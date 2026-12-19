@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calle 8 · Tenis y ropa urbana en Santiago, envíos a todo el país (demo)</title>
+<meta name="description" content="Calle 8: tenis y ropa urbana originales. Compra en línea, crea tu cuenta y recibe en todo el país. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f1ec;--ink:#111;--mute:#6f6e68;--line:#dcdad2;--hot:#ff4d1f;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{display:block;max-width:100%}
+.x{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.wrap{width:min(1320px,calc(100% - 48px));margin:0 auto}
+.promo{background:var(--ink);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px}
+.promo b{color:var(--hot)}
+.nav{position:sticky;top:0;z-index:30;background:rgba(242,241,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:30px;height:70px}
+.logo{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:24px;letter-spacing:-.03em}.logo b{color:var(--hot)}
+.nav nav{display:flex;gap:22px;font-weight:600;font-size:14px}
+.nav nav a:hover{color:var(--hot)}
+.search{flex:1;max-width:340px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.search input{border:0;outline:none;font:inherit;font-size:14px;width:100%;background:none}
+.icons{display:flex;gap:6px}
+.ic{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.ic:hover{background:#e6e4dc}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic .n{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--hot);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ic .n.on{transform:scale(1)}
+.ic .n.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.4)}}
+.user{display:none;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:0 12px 0 4px;height:44px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.user i{width:34px;height:34px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-style:normal}
+.logged .user{display:inline-flex}.logged #btnUser{display:none}
+.hero{padding:26px 0 0}
+.hg{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.hmain{position:relative;border-radius:28px;overflow:hidden;background:#d9d5ca;min-height:560px;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
+.hmain img{position:absolute;right:-40px;bottom:-20px;width:78%;transform:rotate(-14deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.25));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hmain:hover img{transform:rotate(-8deg) translateY(-10px)}
+.hmain h1{font-size:clamp(54px,6.4vw,104px);line-height:.86;position:relative;max-width:620px}
+.hmain h1 span{color:var(--hot)}
+.hmain p{position:relative;max-width:330px;font-size:17px;line-height:1.5;color:#3d3c37;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:15px 24px;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--hot)}
+.btn.hot{background:var(--hot)}.btn.hot:hover{background:var(--ink)}
+.hside{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.tile{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .8s}.tile:hover img{transform:scale(1.06)}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7));z-index:-1}
+.tile h3{font-size:36px;line-height:.9}.tile span{font-weight:600;font-size:14px;margin-top:8px}
+.strip{display:flex;gap:40px;justify-content:space-between;padding:22px 6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:#3d3c37;flex-wrap:wrap}
+.strip b{color:var(--ink)}
+section{padding:80px 0}
+.top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px;flex-wrap:wrap}
+.h2{font-size:clamp(40px,4.4vw,68px);line-height:.9}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;transition:.2s}
+.filters .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.sort select{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.p{background:var(--card);border-radius:22px;padding:12px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.p:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.p .im{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#ecebe5}
+.p .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.p:hover .im img{transform:scale(1.06)}
+.p .lb{position:absolute;top:10px;left:10px;background:var(--hot);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.p .lb.nw{background:var(--ink)}
+.heart{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.heart svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2}.heart.on svg{fill:var(--hot);stroke:var(--hot)}.heart:active{transform:scale(.85)}
+.sizes{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.p:hover .sizes,.p.show .sizes{transform:none}
+.sizes small{width:100%;font-size:12px;font-weight:700;color:var(--mute)}
+.sizes button{flex:1;min-width:40px;padding:8px 0;border-radius:9px;border:1px solid var(--line);font-weight:700;font-size:13px;transition:.15s}
+.sizes button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sizes button.out{opacity:.3;text-decoration:line-through;pointer-events:none}
+.p .bd{padding:14px 6px 6px}
+.p small.br{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.p h4{font-size:16px;font-weight:700;margin:4px 0 8px}
+.p .pr{display:flex;align-items:baseline;gap:8px}.p .pr b{font-size:18px}.p .pr s{color:var(--mute);font-size:14px}
+.sw{display:flex;gap:5px;margin-top:10px}.sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:70;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid #eee}
+.dh h3{font-size:26px}
+.close{width:40px;height:40px;border-radius:50%;background:#f1f0ea;font-size:20px}
+.ship{padding:16px 24px;border-bottom:1px solid #eee;font-size:14px}
+.ship .bar{height:7px;border-radius:9px;background:#eee;margin-top:10px;overflow:hidden}.ship .bar i{display:block;height:100%;background:var(--hot);border-radius:9px;transition:width .5s}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid #f0efe9;align-items:center}
+.it img{width:84px;height:84px;border-radius:14px;object-fit:cover;background:#ecebe5}
+.it h5{font-size:15px}.it small{color:var(--mute);font-size:13px;display:block;margin:3px 0 8px}
+.q{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:700}
+.q button{font-size:17px;width:18px}
+.it .rm{font-size:12px;color:var(--mute);text-decoration:underline;display:block;margin-top:6px;text-align:right}
+.it b{font-size:15px;text-align:right}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+.df{padding:20px 24px 24px;border-top:1px solid #eee}
+.df .r{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px;color:#3d3c37}
+.df .r.t{font-size:20px;font-weight:800;color:var(--ink);margin:12px 0 16px}
+.df .btn{width:100%;justify-content:center;padding:17px}
+.pay{display:flex;gap:8px;justify-content:center;margin-top:12px;font-size:12px;color:var(--mute);font-weight:600}
+.modal{position:fixed;left:50%;top:50%;z-index:70;width:min(440px,calc(100% - 32px));background:#fff;border-radius:28px;padding:30px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.modal .close{position:absolute;top:18px;right:18px}
+.modal h3{font-size:30px;line-height:.95;margin-bottom:6px}.modal p.s{color:var(--mute);font-size:14px;margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f0ea;border-radius:999px;padding:4px;margin-bottom:20px}
+.tabs button{padding:11px;border-radius:999px;font-weight:700;font-size:14px}.tabs .on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.modal label{display:block;font-size:13px;font-weight:700;color:#3d3c37;margin:12px 0 6px}
+.modal input{width:100%;font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;outline:none;transition:border-color .2s}
+.modal input:focus{border-color:var(--ink)}
+.pw{position:relative}.pw button{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--mute)}
+.row2{display:flex;justify-content:space-between;align-items:center;margin:14px 0 18px;font-size:13px}.row2 label{margin:0;display:flex;gap:8px;align-items:center;font-weight:600}.row2 a{font-weight:700;text-decoration:underline}
+.modal .btn{width:100%;justify-content:center;padding:16px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:#eee}
+.gbtn{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;border:1.5px solid var(--line);border-radius:999px;font-weight:700}
+.perk{margin-top:16px;background:#fff3ee;color:#a8340f;font-size:13px;font-weight:600;padding:12px 14px;border-radius:14px}
+.reg{display:none}.modal.r .reg{display:block}.modal.r .lgn{display:none}
+footer{background:var(--ink);color:#9d9c96;padding:40px 0;font-size:14px}footer .wrap{display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:var(--ink);color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;z-index:90;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}.toast.on{transform:translate(-50%,0)}
+.demo-badge{position:fixed;left:16px;bottom:16px;z-index:55;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px}
+@media(max-width:1000px){.nav nav,.search{display:none}.icons{margin-left:auto}.hg{grid-template-columns:1fr}.hside{grid-template-columns:1fr 1fr;grid-template-rows:240px}.grid{grid-template-columns:1fr 1fr}.hmain{min-height:480px;padding:28px}}
+</style>
+</head>
+<body>
+<div class="promo">Envío <b>gratis</b> en compras desde RD$4,500 · Entrega en 24 h en Santiago y Santo Domingo</div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#">CALLE<b>8</b></a>
+  <nav><a href="#tienda">Tenis</a><a href="#tienda">Ropa</a><a href="#tienda">Gorras</a><a href="#tienda">Ofertas</a></nav>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6f6e68" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Busca Jordan, Nike, hoodie…"></label>
+  <div class="icons">
+    <button class="ic" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="n" id="nFav">0</span></button>
+    <button class="ic" id="btnUser" aria-label="Iniciar sesión"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+    <button class="user" id="userChip"><i>S</i><span id="uname">Hola</span></button>
+    <button class="ic" id="btnCart" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="n" id="nCart">0</span></button>
+  </div>
+</div></header>
+<section class="hero" style="padding-top:26px;padding-bottom:0"><div class="wrap">
+  <div class="hg">
+    <div class="hmain"><div><h1 class="x">Pisa<br>con <span>estilo.</span></h1><p>Tenis y ropa urbana 100% originales. Compra hoy y recíbelo mañana en tu puerta.</p><a class="btn hot" href="#tienda">Comprar ahora</a></div>
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80" alt="Tenis rojo"></div>
+    <div class="hside">
+      <a class="tile" href="#tienda"><img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=75" alt=""><h3 class="x">Drop de diciembre</h3><span>Nuevos modelos cada viernes →</span></a>
+      <a class="tile" href="#tienda"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=75" alt=""><h3 class="x">Hoodies y gorras</h3><span>Desde RD$1,450 →</span></a>
+    </div>
+  </div>
+  <div class="strip"><span><b>Originales</b> con garantía</span><span><b>Envío gratis</b> desde RD$4,500</span><span><b>Cambios</b> de talla en 15 días</span><span><b>Paga</b> con tarjeta, transferencia o al recibir</span></div>
+</div></section>
+<section id="tienda"><div class="wrap">
+  <div class="top"><h2 class="h2 x">Lo más<br>vendido</h2>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="filters" id="filters"><button class="on" data-f="all">Todo</button><button data-f="t">Tenis</button><button data-f="r">Ropa</button><button data-f="g">Gorras</button><button data-f="o">Ofertas</button></div>
+    <label class="sort">Ordenar<select id="sort"><option value="pop">Populares</option><option value="lo">Menor precio</option><option value="hi">Mayor precio</option></select></label></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Calle 8 · Calle del Sol 88, Santiago</span><span>WhatsApp 829-989-5998</span></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <div class="dh"><h3 class="x">Tu carrito</h3><button class="close" data-close>×</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="r"><span>Subtotal</span><span id="sub">RD$0</span></div><div class="r"><span>Envío</span><span id="env">—</span></div><div class="r t"><span>Total</span><span id="tot">RD$0</span></div><button class="btn hot" id="checkout">Pagar ahora</button><div class="pay">Visa · Mastercard · Transferencia · Pago al recibir</div></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-label="Iniciar sesión">
+  <button class="close" data-close>×</button>
+  <h3 class="x lgn">Hola de<br>nuevo</h3><h3 class="x reg">Crea tu<br>cuenta</h3>
+  <p class="s lgn">Entra para ver tus pedidos y pagar más rápido.</p><p class="s reg">Guarda tu dirección y recibe ofertas antes que nadie.</p>
+  <div class="tabs" id="mtabs"><button class="on" data-m="l">Iniciar sesión</button><button data-m="r">Crear cuenta</button></div>
+  <form id="lf">
+    <div class="reg"><label for="rn">Nombre</label><input id="rn" placeholder="Tu nombre"></div>
+    <label for="em">Correo</label><input id="em" type="email" placeholder="tucorreo@gmail.com" autocomplete="email">
+    <label for="pw">Contraseña</label><div class="pw"><input id="pw" type="password" placeholder="••••••••" autocomplete="current-password"><button type="button" id="eye">Ver</button></div>
+    <div class="row2 lgn"><label><input type="checkbox" checked style="width:auto"> Recordarme</label><a href="#">¿Olvidaste tu contraseña?</a></div>
+    <div class="reg" style="height:16px"></div>
+    <button class="btn"><span class="lgn">Entrar</span><span class="reg">Crear mi cuenta</span></button>
+  </form>
+  <div class="or">o continúa con</div>
+  <button class="gbtn" id="gbtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google</button>
+  <p class="perk reg">🎁 10% de descuento en tu primera compra al crear tu cuenta.</p>
+</div>
+<div class="toast" id="toast"></div>
+<a class="demo-badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U='https://images.unsplash.com/photo-',Q='?auto=format&fit=crop&w=600&q=75';
+const P=[
+ {id:1,b:'Nike',n:'Air Max 90 Rojo',p:7800,o:null,t:'t',img:'1542291026-7eec264c27ff',lb:'Top ventas',sz:['38','39','40','41','42','43'],out:['38'],c:['#c8102e','#fff']},
+ {id:2,b:'Jordan',n:'Retro 1 Mid',p:9900,o:null,t:'t',img:'1600185365926-3a2ce3cdb9eb',lb:'Nuevo',sz:['39','40','41','42','43','44'],out:['44'],c:['#fff','#111']},
+ {id:3,b:'Adidas',n:'Forum Low Blanco',p:6200,o:5300,t:'t o',img:'1595950653106-6c9ebd614d3a',sz:['37','38','39','40','41','42'],out:[],c:['#fff','#1d4ed8']},
+ {id:4,b:'New Balance',n:'550 Verde',p:7400,o:null,t:'t',img:'1608231387042-66d1773070a5',sz:['39','40','41','42','43'],out:['40'],c:['#fff','#166534']},
+ {id:5,b:'Calle 8',n:'Hoodie Oversize Negro',p:2650,o:null,t:'r',img:'1556821840-3a63f95609a7',lb:'Nuevo',sz:['S','M','L','XL'],out:[],c:['#111','#9ca3af']},
+ {id:6,b:'Calle 8',n:'T-shirt Santiago 88',p:1450,o:1150,t:'r o',img:'1521572163474-6864f9cf17ab',sz:['S','M','L','XL','XXL'],out:['S'],c:['#fff','#111']},
+ {id:7,b:'New Era',n:'Gorra 59Fifty Negra',p:2200,o:null,t:'g',img:'1588850561407-ed78c282e89b',sz:['7','7⅛','7¼','7⅜'],out:[],c:['#111']},
+ {id:8,b:'Puma',n:'Suede Classic',p:5600,o:4480,t:'t o',img:'1608667508764-33cf0726b13a',sz:['38','39','40','41','42'],out:['42'],c:['#7c2d12','#fff']}
+];
+const fav=new Set(),cart=new Map();let F='all';
+const rd=n=>'RD$'+n.toLocaleString('en-US');
+function render(){const q=$('#q').value.toLowerCase();let L=P.filter(p=>(F==='all'||p.t.includes(F))&&(p.n+' '+p.b).toLowerCase().includes(q));
+const s=$('#sort').value;if(s!=='pop')L.sort((a,b)=>((a.o||a.p)-(b.o||b.p))*(s==='lo'?1:-1));
+$('#grid').innerHTML=L.map(p=>`<article class="p" data-id="${p.id}"><div class="im">${p.o?`<span class="lb">-${Math.round(100-p.o/p.p*100)}%</span>`:p.lb?`<span class="lb nw">${p.lb}</span>`:''}<button class="heart ${fav.has(p.id)?'on':''}" aria-label="Favorito"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button><img src="${U+p.img+Q}" alt="${p.n}" loading="lazy"><div class="sizes"><small>Elige tu talla y se añade al carrito</small>${p.sz.map(z=>`<button class="${p.out.includes(z)?'out':''}">${z}</button>`).join('')}</div></div><div class="bd"><small class="br">${p.b}</small><h4>${p.n}</h4><div class="pr"><b>${rd(p.o||p.p)}</b>${p.o?`<s>${rd(p.p)}</s>`:''}</div><div class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div></article>`).join('')||'<p style="color:#6f6e68">No encontramos productos con esa búsqueda.</p>';
+$$('.p').forEach(el=>{const p=P.find(x=>x.id==el.dataset.id);el.querySelector('.heart').onclick=()=>{fav.has(p.id)?fav.delete(p.id):fav.add(p.id);el.querySelector('.heart').classList.toggle('on');badge('#nFav',fav.size)};
+el.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>add(p,b.textContent));el.addEventListener('touchstart',()=>el.classList.add('show'),{passive:true})})}
+function badge(s,n){const e=$(s);e.textContent=n;e.classList.toggle('on',n>0);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+function add(p,z,silent){const k=p.id+'-'+z;const o=cart.get(k)||{p,z,q:0};o.q++;cart.set(k,o);drawCart();if(!silent){toast(p.n+' · talla '+z+' añadido');}}
+function drawCart(){let n=0,sub=0;cart.forEach(o=>{n+=o.q;sub+=(o.p.o||o.p.p)*o.q});badge('#nCart',n);
+$('#items').innerHTML=cart.size?[...cart].map(([k,o])=>`<div class="it"><img src="${U+o.p.img}?auto=format&fit=crop&w=200&q=70" alt=""><div><h5>${o.p.n}</h5><small>${o.p.b} · Talla ${o.z}</small><span class="q"><button data-k="${k}" data-d="-1">−</button>${o.q}<button data-k="${k}" data-d="1">+</button></span></div><div><b>${rd((o.p.o||o.p.p)*o.q)}</b><button class="rm" data-k="${k}">Quitar</button></div></div>`).join(''):'<p class="empty">Tu carrito está vacío.<br>Pasa el mouse por un producto y elige tu talla.</p>';
+const free=4500,left=Math.max(0,free-sub),env=sub===0?0:left?250:0;
+$('#ship').innerHTML=sub===0?'Envío gratis desde RD$4,500':left?`Te faltan <b>${rd(left)}</b> para envío gratis`:'🎉 ¡Tienes <b>envío gratis</b>!';$('#ship').insertAdjacentHTML('beforeend',`<div class="bar"><i style="width:${Math.min(100,sub/free*100)}%"></i></div>`);
+$('#sub').textContent=rd(sub);$('#env').textContent=sub?(env?rd(env):'Gratis'):'—';$('#tot').textContent=rd(sub+env);
+$$('#items [data-d]').forEach(b=>b.onclick=()=>{const o=cart.get(b.dataset.k);o.q+=+b.dataset.d;if(o.q<1)cart.delete(b.dataset.k);drawCart()});$$('#items .rm').forEach(b=>b.onclick=()=>{cart.delete(b.dataset.k);drawCart()})}
+function openEl(el){$('#ov').classList.add('on');el.classList.add('on');document.body.classList.add('lock')}
+function closeAll(){$$('#ov,#drawer,#modal').forEach(e=>e.classList.remove('on'));document.body.classList.remove('lock')}
+$('#btnCart').onclick=()=>openEl($('#drawer'));$('#btnUser').onclick=()=>openEl($('#modal'));$('#ov').onclick=closeAll;$$('[data-close]').forEach(b=>b.onclick=closeAll);addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$$('#mtabs button').forEach(b=>b.onclick=()=>{$$('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));$('#modal').classList.toggle('r',b.dataset.m==='r')});
+$('#eye').onclick=()=>{const i=$('#pw');i.type=i.type==='password'?'text':'password';$('#eye').textContent=i.type==='password'?'Ver':'Ocultar'};
+function login(name){document.body.classList.add('logged');$('#uname').textContent='Hola, '+name;closeAll();toast('Sesión iniciada. ¡Bienvenido, '+name+'!')}
+$('#lf').addEventListener('submit',e=>{e.preventDefault();const em=$('#em').value.trim();if(!em||!$('#pw').value){toast('Escribe tu correo y contraseña');return}login(($('#rn').value||em.split('@')[0]).split(' ')[0])});
+$('#gbtn').onclick=()=>login('Sebastián');
+$('#userChip').onclick=()=>toast('Aquí verás tus pedidos y direcciones');
+$('#checkout').onclick=()=>{if(!cart.size)return toast('Tu carrito está vacío');if(!document.body.classList.contains('logged')){$('#drawer').classList.remove('on');$('#modal').classList.add('on');toast('Inicia sesión para pagar');return}toast('Pedido listo. Te llevamos al pago seguro…')};
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));F=b.dataset.f;render()});
+$('#sort').onchange=render;$('#q').oninput=render;
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)}
+render();drawCart();
+</script>
+</body></html>
