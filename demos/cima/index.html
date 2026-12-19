@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#22160f;--mute:#76655a;--paper:#fff;--sand:#f2eee8;--cream:#fdf3e7;--acc:#c4591c;--soft:#f3b585;--r:28px}
+:root{--ink:#22160f;--mute:#76655a;--paper:#fff;--sand:#f2eee8;--cream:#fdf3e7;--acc:#c8772f;--soft:#ffd9b0;--r:28px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .hero{position:relative;margin:10px;height:calc(100vh - 20px);min-height:640px;border-radius:var(--r);overflow:hidden;background:var(--acc);transition:background .7s}
 .hero .ph{position:absolute;inset:0;opacity:0;transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.08)}
 .hero .ph.on{opacity:1;transform:scale(1)}
-.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph{display:flex;justify-content:center}.hero .ph img{width:min(56%,820px);height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 50%,rgba(0,0,0,.42));pointer-events:none}
 .tagline{position:absolute;top:96px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:15px;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .tile{position:absolute;z-index:4;width:168px;padding:10px 10px 12px;border-radius:24px;background:var(--cream);box-shadow:0 18px 40px rgba(0,0,0,.22);transform:rotate(var(--rot));transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:5px;animation:bob 6s ease-in-out infinite;animation-delay:var(--d)}
@@ -176,13 +176,13 @@ footer li a:hover{color:var(--acc)}
 <section class="hero" id="hero" style="padding:0">
   <div class="ph on" data-i="0"><img src="https://images.unsplash.com/photo-1561641377-f7456d23aa9b?auto=format&fit=crop&w=2000&q=80" alt="Frappé de café con hielo sobre fondo naranja"></div>
   <div class="ph" data-i="1"><img src="https://images.unsplash.com/photo-1647759887093-bc5023ed586d?auto=format&fit=crop&w=2000&q=80" alt="Latte frío sobre fondo azul"></div>
-  <div class="ph" data-i="2"><img src="https://images.unsplash.com/photo-1642778445328-27cea6c788aa?auto=format&fit=crop&w=2000&q=80" alt="Café con leche sobre fondo amarillo"></div>
+  <div class="ph" data-i="2"><img src="https://images.unsplash.com/photo-1769181258465-adde11962206?auto=format&fit=crop&w=2000&q=80" alt="Café con leche sobre fondo amarillo"></div>
   <div class="ph" data-i="3"><img src="https://images.unsplash.com/photo-1558416165-5fb04b79b0e7?auto=format&fit=crop&w=2000&q=80" alt="Espresso saliendo de la máquina"></div>
   <p class="tagline">Cima es un café de altura con cuatro barras en Santo Domingo. Elige tu bebida.</p>
 
   <button class="tile t1 on" data-i="0"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1561641377-f7456d23aa9b?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Frappé de sabores<small>RD$250</small></div></button>
   <button class="tile t2" data-i="1"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1647759887093-bc5023ed586d?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Latte frío<small>RD$230</small></div></button>
-  <button class="tile t3" data-i="2"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1642778445328-27cea6c788aa?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Café con leche<small>RD$180</small></div></button>
+  <button class="tile t3" data-i="2"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1769181258465-adde11962206?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Café con leche<small>RD$180</small></div></button>
   <button class="tile t4" data-i="3"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1558416165-5fb04b79b0e7?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Barra de espresso<small>RD$120</small></div></button>
 
   <h1 class="h-title" id="ht"><span class="l1"><b>Cuatro sabores,</b></span><span class="l2"><b>un doble espresso.</b></span></h1>
@@ -201,7 +201,7 @@ footer li a:hover{color:var(--acc)}
     <div class="drinks">
       <a class="dk rv" href="#pedir" data-pick="Frappé de caramelo"><img src="https://images.unsplash.com/photo-1561641377-f7456d23aa9b?auto=format&fit=crop&w=1200&q=80" alt="Frappé de café"><div class="tx"><h3>Frappé de sabores</h3><p>Toca un sabor · desde RD$250</p></div><span class="go">↗</span></a>
       <a class="dk rv" href="#pedir" data-pick="Latte frío"><img src="https://images.unsplash.com/photo-1647759887093-bc5023ed586d?auto=format&fit=crop&w=1200&q=80" alt="Latte frío"><div class="tx"><h3>Latte frío</h3><p>Añade extras al vaso · desde RD$230</p></div><span class="go">↗</span></a>
-      <a class="dk y rv" href="#pedir" data-pick="Café con leche"><img src="https://images.unsplash.com/photo-1642778445328-27cea6c788aa?auto=format&fit=crop&w=1200&q=80" alt="Café con leche"><div class="tx"><h3>Café con leche</h3><p>Frío o caliente · desde RD$180</p></div><span class="go">↗</span></a>
+      <a class="dk y rv" href="#pedir" data-pick="Café con leche"><img src="https://images.unsplash.com/photo-1769181258465-adde11962206?auto=format&fit=crop&w=1200&q=80" alt="Café con leche"><div class="tx"><h3>Café con leche</h3><p>Frío o caliente · desde RD$180</p></div><span class="go">↗</span></a>
       <a class="dk rv" href="#pedir" data-pick="Espresso"><img src="https://images.unsplash.com/photo-1558416165-5fb04b79b0e7?auto=format&fit=crop&w=1200&q=80" alt="Espresso"><div class="tx"><h3>Barra de espresso</h3><p>Elige qué tan fuerte · desde RD$120</p></div><span class="go">↗</span></a>
     </div>
   </div>
@@ -301,10 +301,10 @@ footer li a:hover{color:var(--acc)}
 
 <script>
 const D=[
- {c:'#c4591c',s:'#f3b585',t:['Cuatro sabores,','un doble espresso.'],n:'Frappé de sabores',d:'Caramelo, mocha, avellana o coco. Toca una ficha para cambiarlo.',p:'RD$250',o:'Frappé de caramelo'},
- {c:'#1f4fd1',s:'#0c1e52',t:['Ármalo','como te gusta.'],n:'Latte frío',d:'Empieza con un latte frío y añade avena, otro shot o vainilla.',p:'RD$230',o:'Latte frío'},
- {c:'#e3ad12',s:'#4a2c06',t:['Frío o caliente,','tú decides.'],n:'Café con leche',d:'Nuestro clásico de la mañana, con café de Jarabacoa.',p:'RD$180',o:'Café con leche'},
- {c:'#6e1414',s:'#e8b8a6',t:['¿Qué tan fuerte','lo quieres hoy?'],n:'Barra de espresso',d:'Cinco bebidas, del cortado al espresso puro, en una sola escala.',p:'RD$120',o:'Espresso'}
+ {c:'#c8772f',s:'#ffd9b0',t:['Cuatro sabores,','un doble espresso.'],n:'Frappé de sabores',d:'Caramelo, mocha, avellana o coco. Toca una ficha para cambiarlo.',p:'RD$250',o:'Frappé de caramelo'},
+ {c:'#1236a8',s:'#9fc0ff',t:['Ármalo','como te gusta.'],n:'Latte frío',d:'Empieza con un latte frío y añade avena, otro shot o vainilla.',p:'RD$230',o:'Latte frío'},
+ {c:'#f5c300',s:'#3d2604',t:['Frío o caliente,','tú decides.'],n:'Café con leche',d:'Nuestro clásico de la mañana, con café de Jarabacoa.',p:'RD$180',o:'Café con leche'},
+ {c:'#24150e',s:'#e8b8a6',t:['¿Qué tan fuerte','lo quieres hoy?'],n:'Barra de espresso',d:'Cinco bebidas, del cortado al espresso puro, en una sola escala.',p:'RD$120',o:'Espresso'}
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,hero=$('#hero'),ht=$('#ht'),hc=$('#hc');
