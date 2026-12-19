@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cima Café · Café de altura en Santo Domingo, pide antes y pasa a buscarlo (demo)</title>
+<meta name="description" content="Cima Café: cuatro barras de café en Santo Domingo. Elige tu bebida, pide desde la página y recógela sin hacer fila. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22160f;--mute:#76655a;--paper:#fff;--sand:#f2eee8;--cream:#fdf3e7;--acc:#c4591c;--soft:#f3b585;--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
+/* nav */
+.nav{position:fixed;top:18px;left:20px;right:20px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-radius:22px;background:rgba(253,243,231,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s,background .3s}
+.nav.sc{box-shadow:0 10px 30px rgba(34,22,15,.12);background:rgba(253,243,231,.95)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--acc);display:block;position:relative;transition:background .6s}
+.logo i:after{content:"";position:absolute;inset:6px 9px;border-radius:9px;background:var(--cream);transform:rotate(25deg)}
+.links{display:flex;gap:4px}
+.links a{font-weight:600;font-size:15px;padding:9px 14px;border-radius:12px;transition:background .2s}
+.links a:hover{background:rgba(34,22,15,.07)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:14px 22px;border-radius:16px;transition:transform .2s,background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+/* hero */
+.hero{position:relative;margin:10px;height:calc(100vh - 20px);min-height:640px;border-radius:var(--r);overflow:hidden;background:var(--acc);transition:background .7s}
+.hero .ph{position:absolute;inset:0;opacity:0;transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.08)}
+.hero .ph.on{opacity:1;transform:scale(1)}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 50%,rgba(0,0,0,.42));pointer-events:none}
+.tagline{position:absolute;top:96px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:15px;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.tile{position:absolute;z-index:4;width:168px;padding:10px 10px 12px;border-radius:24px;background:var(--cream);box-shadow:0 18px 40px rgba(0,0,0,.22);transform:rotate(var(--rot));transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:5px;animation:bob 6s ease-in-out infinite;animation-delay:var(--d)}
+.tile:hover{transform:rotate(0) scale(1.06)}
+.tile.on{transform:rotate(0) scale(1.04);outline-color:var(--cream)}
+.tile .im{height:112px;border-radius:16px;overflow:hidden;background:#eadbc9}
+.tile .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover .im img{transform:scale(1.1)}
+.tile .ln{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;font-weight:700;font-size:14px;text-align:left}
+.tile .ln small{font-weight:600;color:var(--mute);font-size:13px}
+.tile .ck{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.tile.on .ck{transform:scale(1)}
+@keyframes bob{50%{translate:0 -10px}}
+.t1{left:5%;top:17%;--rot:-8deg;--d:0s}.t2{left:15%;top:42%;--rot:9deg;--d:-1.5s}.t3{right:16%;top:15%;--rot:-10deg;--d:-3s}.t4{right:5%;top:40%;--rot:12deg;--d:-4.5s}
+.h-title{position:absolute;left:4%;bottom:6%;z-index:3;color:#fff;font-weight:800;font-size:clamp(46px,7vw,112px);line-height:.95;letter-spacing:-.045em}
+.h-title span{display:block;overflow:hidden;padding-bottom:.06em}
+.h-title b{display:block;font-weight:800;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.h-title .l2 b{color:var(--soft);transition:transform .7s .06s cubic-bezier(.2,.8,.2,1),opacity .5s,color .6s}
+.h-title.out b{transform:translateY(105%);opacity:0}
+.card{position:absolute;right:2.2%;bottom:4%;z-index:4;width:min(360px,88vw);background:var(--cream);border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.card h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.card p{color:var(--mute);font-size:15px;line-height:1.45;margin:8px 0 18px;min-height:44px}
+.card .rw{display:flex;align-items:center;justify-content:space-between}
+.card .pr{font-weight:600;color:var(--mute);font-size:14px}
+.card .pr b{color:var(--ink);font-size:26px;font-weight:800;margin-left:4px;letter-spacing:-.03em}
+.card .sw{transition:opacity .3s,transform .3s}
+.card.out .sw{opacity:0;transform:translateY(6px)}
+/* sections */
+section{padding:130px 0}
+.eye{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:16px}
+.h2{font-weight:800;font-size:clamp(38px,4.8vw,66px);line-height:1;letter-spacing:-.045em}
+.h2 em{font-style:normal;color:#76655a}
+.lead{color:var(--mute);font-size:19px;line-height:1.55;max-width:460px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
+.drinks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dk{position:relative;height:560px;border-radius:var(--r);overflow:hidden;color:#fff;isolation:isolate;display:block}
+.dk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.dk:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 45%);z-index:-1}
+.dk:hover img{transform:scale(1.06)}
+.dk .tx{padding:34px}
+.dk h3{font-size:clamp(40px,4.4vw,62px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.dk p{font-weight:600;margin-top:12px;font-size:16px}
+.dk .go{position:absolute;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-size:22px;transform:scale(.6) rotate(-45deg);opacity:0;transition:.45s cubic-bezier(.3,1.5,.5,1)}
+.dk:hover .go{transform:scale(1) rotate(0);opacity:1}
+.dk.y{color:var(--ink)}.dk.y:before{background:linear-gradient(180deg,rgba(255,240,180,.55),transparent 45%)}
+/* timeline */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.order .h2 em{color:var(--acc);transition:color .6s}
+.steps{border-top:1px solid #e6ded5}
+.st{display:grid;grid-template-columns:130px 1fr;align-items:center;padding:26px 0;border-bottom:1px solid #e6ded5;opacity:.28;transition:opacity .5s}
+.st.on{opacity:1}
+.st b{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st span{color:var(--mute);font-size:17px}
+.bar{height:6px;border-radius:9px;background:#efe7de;margin-top:30px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .5s,background .6s}
+/* menu */
+.menu{background:var(--sand)}
+.mtabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.mtabs button{padding:11px 18px;border-radius:14px;font-weight:700;font-size:15px;background:#fff;transition:.25s}
+.mtabs button.on{background:var(--ink);color:#fff}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #ddd3c8;transition:opacity .35s,transform .35s}
+.mi.hide{display:none}
+.mi h4{font-size:26px;font-weight:700;letter-spacing:-.03em}
+.mi small{display:block;color:var(--mute);font-size:14px;font-weight:500;margin-top:4px}
+.mi b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.mi:hover h4{color:var(--acc)}
+/* counters */
+.ct{display:grid;grid-template-columns:270px 1fr 200px 140px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid #e6ded5;transition:padding .35s}
+.ct:first-of-type{border-top:1px solid #e6ded5}
+.ct:hover{padding-left:14px}
+.ct h4{font-size:28px;font-weight:700;letter-spacing:-.035em}
+.ct p{color:var(--mute);font-size:16px}
+.ct .hr{font-weight:600;font-size:15px}.ct .hr small{display:block;color:var(--mute);font-weight:500;margin-top:3px}
+.ct .nw{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fa35b;margin-right:6px;box-shadow:0 0 0 4px rgba(47,163,91,.18)}
+.ct .nw.c{background:#c9b8aa;box-shadow:none}
+.ol{justify-self:end;border:1.5px solid var(--ink);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s}
+.ol:hover{background:var(--ink);color:#fff}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}
+.q{border-bottom:1px solid #e6ded5}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:26px 0;text-align:left;font-size:25px;font-weight:700;letter-spacing:-.03em}
+.q button i{width:36px;height:36px;flex:none;border-radius:50%;border:1.5px solid #d8cdc2;display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .4s,background .3s,color .3s}
+.q.open button i{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{color:var(--mute);font-size:17px;line-height:1.55;padding-bottom:26px;max-width:560px}
+/* cta */
+.cta{margin:10px;border-radius:var(--r);background:var(--ink);color:#fff;padding:110px 0}
+.cta .in{display:grid;grid-template-columns:1fr 420px;gap:70px;align-items:center}
+.cta .h2 em{color:var(--soft)}
+.cta .lead{color:#e8dcd2;margin-top:22px}
+.form{background:#fff;color:var(--ink);border-radius:24px;padding:28px}
+.form h3{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-bottom:16px}
+.form label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 7px}
+.form input,.form select{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:2px solid transparent;background:var(--sand);color:var(--ink);outline:none;transition:border-color .2s;appearance:none}
+.form select{background-image:linear-gradient(45deg,transparent 50%,#76655a 50%),linear-gradient(135deg,#76655a 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.form input:focus,.form select:focus{border-color:var(--acc)}
+.chips{display:flex;gap:8px}
+.chips button{flex:1;padding:12px 6px;border-radius:12px;background:var(--sand);font-weight:700;font-size:14px;transition:.2s}
+.chips button.on{background:var(--ink);color:#fff}
+.form .btn{width:100%;justify-content:center;margin-top:20px;background:var(--acc)}
+.ready{margin-top:12px;font-size:14px;color:var(--mute);text-align:center}
+.ready b{color:var(--ink)}
+footer{padding:90px 0 60px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer p{color:var(--mute);line-height:1.55;margin-top:14px;max-width:320px}
+footer h5{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:14px}
+footer li{list-style:none;margin:9px 0;font-weight:600}
+footer li a:hover{color:var(--acc)}
+.fb{display:flex;justify-content:space-between;margin-top:70px;padding-top:24px;border-top:1px solid #e6ded5;color:var(--mute);font-size:14px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:16px 22px;border-radius:16px;font-weight:600;z-index:80;transition:transform .5s cubic-bezier(.3,1.4,.5,1);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.toast.on{transform:translate(-50%,0)}
+.demo-badge{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px}
+@media (max-width:980px){
+ .links{display:none}
+ .t1{left:4%;top:16%}.t2{left:auto;right:4%;top:16%}.t3,.t4{display:none}
+ .tile{width:140px}.tile .im{height:88px}
+ .card{left:12px;right:12px;width:auto;bottom:12px}
+ .h-title{bottom:200px}
+ .split,.order,.faq,.cta .in{grid-template-columns:1fr;gap:28px}
+ .drinks,.mgrid{grid-template-columns:1fr}.dk{height:440px}
+ .ct{grid-template-columns:1fr auto;gap:8px 16px}.ct p{grid-column:1/-1;order:3}.ct .ol{grid-row:1/3;grid-column:2}
+ .fg{grid-template-columns:1fr 1fr}
+ section{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#"><i></i>Cima</a>
+  <nav class="links"><a href="#bebidas">Bebidas</a><a href="#menu">Menú</a><a href="#barras">Barras</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn" href="#pedir">Pedir antes</a>
+</header>
+
+<section class="hero" id="hero" style="padding:0">
+  <div class="ph on" data-i="0"><img src="https://images.unsplash.com/photo-1561641377-f7456d23aa9b?auto=format&fit=crop&w=2000&q=80" alt="Frappé de café con hielo sobre fondo naranja"></div>
+  <div class="ph" data-i="1"><img src="https://images.unsplash.com/photo-1647759887093-bc5023ed586d?auto=format&fit=crop&w=2000&q=80" alt="Latte frío sobre fondo azul"></div>
+  <div class="ph" data-i="2"><img src="https://images.unsplash.com/photo-1642778445328-27cea6c788aa?auto=format&fit=crop&w=2000&q=80" alt="Café con leche sobre fondo amarillo"></div>
+  <div class="ph" data-i="3"><img src="https://images.unsplash.com/photo-1558416165-5fb04b79b0e7?auto=format&fit=crop&w=2000&q=80" alt="Espresso saliendo de la máquina"></div>
+  <p class="tagline">Cima es un café de altura con cuatro barras en Santo Domingo. Elige tu bebida.</p>
+
+  <button class="tile t1 on" data-i="0"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1561641377-f7456d23aa9b?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Frappé de sabores<small>RD$250</small></div></button>
+  <button class="tile t2" data-i="1"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1647759887093-bc5023ed586d?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Latte frío<small>RD$230</small></div></button>
+  <button class="tile t3" data-i="2"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1642778445328-27cea6c788aa?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Café con leche<small>RD$180</small></div></button>
+  <button class="tile t4" data-i="3"><span class="ck">✓</span><div class="im"><img src="https://images.unsplash.com/photo-1558416165-5fb04b79b0e7?auto=format&fit=crop&w=400&q=70" alt=""></div><div class="ln">Barra de espresso<small>RD$120</small></div></button>
+
+  <h1 class="h-title" id="ht"><span class="l1"><b>Cuatro sabores,</b></span><span class="l2"><b>un doble espresso.</b></span></h1>
+  <div class="card" id="hc">
+    <div class="sw"><h3 id="cn">Frappé de sabores</h3><p id="cd">Caramelo, mocha, avellana o coco. Toca una ficha para cambiarlo.</p></div>
+    <div class="rw"><span class="pr sw">desde<b id="cp">RD$250</b></span><a class="btn" href="#pedir" id="cgo">Pedir este</a></div>
+  </div>
+</section>
+
+<section id="bebidas">
+  <div class="wrap">
+    <div class="split rv">
+      <div><p class="eye">Las bebidas</p><h2 class="h2">Un doble espresso, <em>cuatro formas de tomarlo.</em></h2></div>
+      <p class="lead">Café de Jarabacoa tostado cada semana. Cambia el sabor, añade lo que quieras, elige frío o caliente o ajusta qué tan fuerte lo quieres.</p>
+    </div>
+    <div class="drinks">
+      <a class="dk rv" href="#pedir" data-pick="Frappé de caramelo"><img src="https://images.unsplash.com/photo-1561641377-f7456d23aa9b?auto=format&fit=crop&w=1200&q=80" alt="Frappé de café"><div class="tx"><h3>Frappé de sabores</h3><p>Toca un sabor · desde RD$250</p></div><span class="go">↗</span></a>
+      <a class="dk rv" href="#pedir" data-pick="Latte frío"><img src="https://images.unsplash.com/photo-1647759887093-bc5023ed586d?auto=format&fit=crop&w=1200&q=80" alt="Latte frío"><div class="tx"><h3>Latte frío</h3><p>Añade extras al vaso · desde RD$230</p></div><span class="go">↗</span></a>
+      <a class="dk y rv" href="#pedir" data-pick="Café con leche"><img src="https://images.unsplash.com/photo-1642778445328-27cea6c788aa?auto=format&fit=crop&w=1200&q=80" alt="Café con leche"><div class="tx"><h3>Café con leche</h3><p>Frío o caliente · desde RD$180</p></div><span class="go">↗</span></a>
+      <a class="dk rv" href="#pedir" data-pick="Espresso"><img src="https://images.unsplash.com/photo-1558416165-5fb04b79b0e7?auto=format&fit=crop&w=1200&q=80" alt="Espresso"><div class="tx"><h3>Barra de espresso</h3><p>Elige qué tan fuerte · desde RD$120</p></div><span class="go">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="pide" style="padding-top:40px">
+  <div class="wrap order">
+    <div class="rv"><p class="eye">Pide antes</p><h2 class="h2">Pides a las 8:31, <em>sales a las 8:36.</em></h2><p class="lead" style="margin-top:24px">El formulario manda tu pedido directo a la barra que elijas. Sin cuenta y sin aplicación.</p></div>
+    <div class="rv"><div class="steps" id="steps">
+      <div class="st"><b>8:31</b><span>Pides aquí: bebida, barra y hora de recogida.</span></div>
+      <div class="st"><b>8:33</b><span>Se imprime en la barra y el barista saca tu doble.</span></div>
+      <div class="st"><b>8:35</b><span>Va al estante de recogida con tu nombre en el vaso.</span></div>
+      <div class="st"><b>8:36</b><span>Entras, lo tomas y pagas en caja. Sin fila.</span></div>
+    </div><div class="bar"><i id="barI"></i></div></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="split rv">
+      <div><p class="eye">Menú</p><h2 class="h2">Doce bebidas, <em>una sola lista de precios.</em></h2></div>
+      <p class="lead">Los mismos precios en las cuatro barras. La leche de avena no tiene costo extra, salvo en el latte frío armado a tu gusto.</p>
+    </div>
+    <div class="mtabs rv" id="tabs"><button class="on" data-f="all">Todo</button><button data-f="f">Frías</button><button data-f="c">Calientes</button><button data-f="e">Espresso</button></div>
+    <div class="mgrid" id="mgrid">
+      <div class="mi" data-t="f"><div><h4>Frappé de caramelo</h4><small>Doble espresso, caramelo de la casa, 16 oz</small></div><b>270</b></div>
+      <div class="mi" data-t="f"><div><h4>Frappé de mocha</h4><small>Doble espresso, chocolate oscuro, 16 oz</small></div><b>280</b></div>
+      <div class="mi" data-t="f"><div><h4>Latte frío</h4><small>Doble espresso con hielo, 16 oz</small></div><b>230</b></div>
+      <div class="mi" data-t="f"><div><h4>Cold brew</h4><small>Reposado 18 horas, servido negro</small></div><b>220</b></div>
+      <div class="mi" data-t="c"><div><h4>Café con leche</h4><small>Doble espresso, 240 ml de leche</small></div><b>180</b></div>
+      <div class="mi" data-t="c"><div><h4>Flat white</h4><small>Doble espresso, 150 ml de leche</small></div><b>190</b></div>
+      <div class="mi" data-t="e"><div><h4>Cortado</h4><small>Doble espresso, 60 ml de leche</small></div><b>160</b></div>
+      <div class="mi" data-t="e"><div><h4>Macchiato</h4><small>Doble espresso bajo una cucharada de espuma</small></div><b>150</b></div>
+      <div class="mi" data-t="e"><div><h4>Espresso</h4><small>Doble, corto e intenso</small></div><b>120</b></div>
+      <div class="mi" data-t="e"><div><h4>Americano</h4><small>Doble espresso y agua caliente</small></div><b>140</b></div>
+      <div class="mi" data-t="c"><div><h4>Chai latte</h4><small>Té negro especiado y leche vaporizada</small></div><b>210</b></div>
+      <div class="mi" data-t="c"><div><h4>Chocolate caliente</h4><small>Cacao dominicano y leche entera</small></div><b>190</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="barras">
+  <div class="wrap">
+    <p class="eye rv">Barras</p><h2 class="h2 rv" style="margin-bottom:44px">Cuatro barras, <em>un estante con tu nombre.</em></h2>
+    <div class="ct rv" data-o="6.5" data-c="20"><h4>Zona Colonial</h4><p>La primera barra, a una cuadra del Conde. Los siropes se hacen aquí cada mañana.</p><div class="hr"><span class="nw"></span>6:30 a 8 todos los días<small>809-555-0142</small></div><a class="ol" href="https://maps.google.com/?q=Zona+Colonial+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="ct rv" data-o="6.5" data-c="16"><h4>Piantini</h4><p>Solo para llevar, y el estante de recogida más rápido que tenemos.</p><div class="hr"><span class="nw"></span>6:30 a 4 todos los días<small>809-555-0178</small></div><a class="ol" href="https://maps.google.com/?q=Piantini+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="ct rv" data-o="7" data-c="18"><h4>Naco</h4><p>Frente al parque, con una mesa larga y enchufes de sobra.</p><div class="hr"><span class="nw"></span>7 a 6 todos los días<small>809-555-0119</small></div><a class="ol" href="https://maps.google.com/?q=Naco+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="ct rv" data-o="7" data-c="19" data-sun="1"><h4>Bella Vista</h4><p>En el lobby del Blue Mall. Lleno al mediodía, tranquilo después de las tres.</p><div class="hr"><span class="nw"></span>7 a 7 de lunes a sábado<small>809-555-0163</small></div><a class="ol" href="https://maps.google.com/?q=Blue+Mall+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a></div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding-top:20px">
+  <div class="wrap faq">
+    <div class="rv"><p class="eye">Preguntas</p><h2 class="h2">Antes de <em>pedir.</em></h2></div>
+    <div class="rv" id="faq">
+      <div class="q open"><button>¿Cómo funciona pedir antes?<i>+</i></button><div class="a"><div><p>Eliges la bebida, la barra y en cuánto tiempo pasas. Tu pedido llega a la barra al instante y lo encuentras en el estante con tu nombre.</p></div></div></div>
+      <div class="q"><button>¿Puedo cambiar mi pedido después de enviarlo?<i>+</i></button><div class="a"><div><p>Sí, escríbenos por WhatsApp antes de la hora de recogida y lo cambiamos sin problema.</p></div></div></div>
+      <div class="q"><button>¿La leche de avena cuesta extra?<i>+</i></button><div class="a"><div><p>No. Es gratis en todo, salvo en el latte frío armado a tu gusto, donde cuesta RD$40.</p></div></div></div>
+      <div class="q"><button>¿Tienen descafeinado?<i>+</i></button><div class="a"><div><p>Sí, cualquier bebida de espresso se puede preparar descafeinada sin costo adicional.</p></div></div></div>
+      <div class="q"><button>¿Qué pasa si llego tarde?<i>+</i></button><div class="a"><div><p>Guardamos tu bebida 20 minutos. Si se enfría, te la preparamos de nuevo.</p></div></div></div>
+      <div class="q"><button>¿Hacen pedidos para oficinas?<i>+</i></button><div class="a"><div><p>Sí, desde 10 bebidas. Escríbenos con un día de anticipación y te lo llevamos.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="pedir">
+  <div class="wrap in">
+    <div class="rv"><h2 class="h2" style="font-size:clamp(44px,5.4vw,78px)">Pide antes. <em>Salta la fila.</em></h2><p class="lead">Elige una barra y una hora. Empezamos tu bebida para que esté en el estante con tu nombre cuando llegues. Pagas al recoger.</p></div>
+    <form class="form rv" id="of">
+      <h3>Tu pedido</h3>
+      <label for="nm">Nombre en el vaso</label><input id="nm" placeholder="Ej. Laura" autocomplete="given-name" required>
+      <label for="dr">Bebida</label>
+      <select id="dr"><option>Frappé de caramelo</option><option>Frappé de mocha</option><option>Frappé de avellana</option><option>Frappé de coco</option><option>Latte frío</option><option>Cold brew</option><option>Café con leche</option><option>Flat white</option><option>Cortado</option><option>Macchiato</option><option>Espresso</option><option>Americano</option><option>Chai latte</option><option>Chocolate caliente</option></select>
+      <label for="br">Barra</label>
+      <select id="br"><option>Zona Colonial</option><option>Piantini</option><option>Naco</option><option>Bella Vista</option></select>
+      <label>Recoger</label>
+      <div class="chips" id="chips"><button type="button" class="on" data-m="10">En 10 min</button><button type="button" data-m="20">En 20 min</button><button type="button" data-m="30">En 30 min</button></div>
+      <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="ready" id="ready"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#"><i></i>Cima</a><p>Café de altura con cuatro barras en Santo Domingo. Cada bebida se prepara al momento y puedes pedirla desde aquí.</p><p style="margin-top:18px;color:var(--ink);font-weight:600">Abierto de 6:30 a 8, todos los días<br>hola@cimacafe.do</p></div>
+      <div><h5>Bebidas</h5><ul><li><a href="#bebidas">Frappé de sabores</a></li><li><a href="#bebidas">Latte frío</a></li><li><a href="#bebidas">Café con leche</a></li><li><a href="#bebidas">Barra de espresso</a></li></ul></div>
+      <div><h5>Barras</h5><ul><li><a href="#barras">Zona Colonial</a></li><li><a href="#barras">Piantini</a></li><li><a href="#barras">Naco</a></li><li><a href="#barras">Bella Vista</a></li></ul></div>
+      <div><h5>Páginas</h5><ul><li><a href="#menu">Menú</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#pedir">Pedidos para oficinas</a></li><li><a href="#pedir">Contacto</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Cima Café</span><span>Instagram · WhatsApp</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<a class="demo-badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+
+<script>
+const D=[
+ {c:'#c4591c',s:'#f3b585',t:['Cuatro sabores,','un doble espresso.'],n:'Frappé de sabores',d:'Caramelo, mocha, avellana o coco. Toca una ficha para cambiarlo.',p:'RD$250',o:'Frappé de caramelo'},
+ {c:'#1f4fd1',s:'#0c1e52',t:['Ármalo','como te gusta.'],n:'Latte frío',d:'Empieza con un latte frío y añade avena, otro shot o vainilla.',p:'RD$230',o:'Latte frío'},
+ {c:'#e3ad12',s:'#4a2c06',t:['Frío o caliente,','tú decides.'],n:'Café con leche',d:'Nuestro clásico de la mañana, con café de Jarabacoa.',p:'RD$180',o:'Café con leche'},
+ {c:'#6e1414',s:'#e8b8a6',t:['¿Qué tan fuerte','lo quieres hoy?'],n:'Barra de espresso',d:'Cinco bebidas, del cortado al espresso puro, en una sola escala.',p:'RD$120',o:'Espresso'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,hero=$('#hero'),ht=$('#ht'),hc=$('#hc');
+let cur=0,lock=false,auto;
+function pick(i,user){
+ if(i===cur||lock)return;lock=true;cur=i;const x=D[i];
+ $$('.tile').forEach(t=>t.classList.toggle('on',+t.dataset.i===i));
+ $$('.ph').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
+ hero.style.background=x.c;root.style.setProperty('--acc',x.c);root.style.setProperty('--soft',x.s);
+ ht.classList.add('out');hc.classList.add('out');
+ setTimeout(()=>{ht.querySelector('.l1 b').textContent=x.t[0];ht.querySelector('.l2 b').textContent=x.t[1];
+  $('#cn').textContent=x.n;$('#cd').textContent=x.d;$('#cp').textContent=x.p;
+  ht.classList.remove('out');hc.classList.remove('out');setTimeout(()=>lock=false,350)},420);
+ if(user)clearInterval(auto);
+}
+$$('.tile').forEach(t=>t.addEventListener('click',()=>pick(+t.dataset.i,true)));
+auto=setInterval(()=>{if(scrollY<innerHeight*.5&&!document.hidden)pick((cur+1)%4)},5200);
+$('#cgo').addEventListener('click',()=>setDrink(D[cur].o));
+// nav shadow
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>40),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%4)*70+'ms';io.observe(el)});
+// timeline steps light up with scroll
+const steps=$$('.st');
+function stepFrame(){const r=$('#steps').getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height+innerHeight*.15)));
+ const n=Math.min(4,Math.floor(p*4.4));steps.forEach((s,k)=>s.classList.toggle('on',k<Math.max(1,n)));$('#barI').style.width=(Math.max(1,n)/4*100)+'%'}
+addEventListener('scroll',stepFrame,{passive:true});stepFrame();
+// menu tabs
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+ $$('.mi').forEach(m=>m.classList.toggle('hide',f!=='all'&&m.dataset.t!==f))}));
+// open now
+const now=new Date(),h=now.getHours()+now.getMinutes()/60,sun=now.getDay()===0;
+$$('.ct').forEach(c=>{const open=h>=+c.dataset.o&&h<+c.dataset.c&&!(sun&&c.dataset.sun);const dot=c.querySelector('.nw');dot.classList.toggle('c',!open);dot.title=open?'Abierto ahora':'Cerrado ahora'});
+// faq
+$$('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=q.classList.contains('open');$$('.q').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')}));
+// order form
+let mins=10;
+function ready(){const t=new Date(Date.now()+mins*6e4);$('#ready').innerHTML='Estará en el estante a las <b>'+t.toLocaleTimeString('es-DO',{hour:'numeric',minute:'2-digit'})+'</b> en '+$('#br').value+'.'}
+$$('#chips button').forEach(b=>b.addEventListener('click',()=>{$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));mins=+b.dataset.m;ready()}));
+$('#br').addEventListener('change',ready);ready();setInterval(ready,30000);
+function setDrink(v){const s=$('#dr');[...s.options].forEach(o=>{if(o.text===v)s.value=v})}
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>setDrink(a.dataset.pick)));
+$$('.mi').forEach(m=>{m.style.cursor='pointer';m.addEventListener('click',()=>{setDrink(m.querySelector('h4').textContent);$('#pedir').scrollIntoView({behavior:'smooth'})})});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3200)}
+$('#of').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}
+ const msg=`Hola Cima, quiero pedir: ${$('#dr').value} para ${n}. Recojo en ${$('#br').value} ${$('#chips .on').textContent.toLowerCase()}.`;
+ toast('Pedido listo, abriendo WhatsApp…');setTimeout(()=>open('https://wa.me/18299895998?text='+encodeURIComponent(msg),'_blank'),700)});
+</script>
+</body>
+</html>

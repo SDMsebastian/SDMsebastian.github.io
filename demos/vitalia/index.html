@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro Médico Vitalia · Consultas y especialistas en Santo Domingo (demo)</title>
+<meta name="description" content="Centro Médico Vitalia: medicina general, pediatría, ginecología, cardiología y más. Agenda tu cita en línea, mira los seguros que aceptamos y el tiempo de espera. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0c3b3f;--teal:#13696f;--mint:#d4f3e9;--mint2:#eaf8f3;--coral:#ff6f4f;--ink:#0d2426;--mute:#5d7577;--line:#dde9e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fbfdfc;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1220px,calc(100% - 48px));margin:0 auto}
+.alert{background:var(--deep);color:#cfe9e4;font-size:14px;font-weight:600;text-align:center;padding:10px}
+.alert a{color:#fff;text-decoration:underline;margin-left:6px}
+.nav{position:sticky;top:0;z-index:40;background:rgba(251,253,252,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--teal);position:relative}
+.logo i:before,.logo i:after{content:"";position:absolute;background:#fff;border-radius:3px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.logo i:before{width:16px;height:5px}.logo i:after{width:5px;height:16px}
+.nav nav{display:flex;gap:28px;font-weight:600;font-size:15px;color:var(--mute)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;font-weight:700;font-size:15px;padding:14px 22px;border-radius:14px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,111,79,.35)}
+.btn.dk{background:var(--deep)}.btn.dk:hover{box-shadow:0 12px 26px rgba(12,59,63,.3)}
+.hero{padding:56px 0 90px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--deep);font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px}
+.live i{width:9px;height:9px;border-radius:50%;background:#1bb57a;box-shadow:0 0 0 0 rgba(27,181,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(27,181,122,0)}100%{box-shadow:0 0 0 0 rgba(27,181,122,0)}}
+.hero h1{font-size:clamp(48px,5.8vw,86px);line-height:1;letter-spacing:-.05em;font-weight:800;margin:24px 0}
+.hero h1 span{color:var(--teal)}
+.hero p.l{font-size:19px;line-height:1.6;color:var(--mute);max-width:520px}
+.find{margin-top:34px;display:flex;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 20px 40px rgba(12,59,63,.07);max-width:580px}
+.find label{flex:1;padding:8px 14px;border-right:1px solid var(--line)}
+.find label:last-of-type{border:0}
+.find small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.find select{border:0;font:inherit;font-weight:700;font-size:16px;color:var(--ink);background:none;width:100%;outline:none;padding-top:2px;cursor:pointer}
+.trust{display:flex;gap:28px;margin-top:30px;color:var(--mute);font-size:14px;font-weight:600}
+.trust b{display:block;color:var(--ink);font-size:24px;font-weight:800}
+.hv{position:relative;height:600px}
+.hv .main{position:absolute;inset:0 0 0 60px;border-radius:34px;overflow:hidden}
+.hv .main img{width:100%;height:100%;object-fit:cover}
+.fl{position:absolute;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 22px 44px rgba(12,59,63,.14);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.fl.a{left:0;top:70px;width:250px}.fl.b{right:-20px;bottom:60px;width:230px;animation-delay:-3s}
+.fl small{font-size:12px;color:var(--mute);font-weight:700}
+.fl b{display:block;font-size:17px;margin:3px 0}
+.fl .doc{display:flex;gap:12px;align-items:center}
+.fl .doc img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.fl .ok{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;font-weight:700;color:#14915f;background:#e2f7ee;padding:5px 10px;border-radius:999px}
+.wait{display:flex;align-items:end;gap:6px}.wait b{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.04em}.wait span{font-weight:700;color:var(--mute);padding-bottom:5px}
+section{padding:110px 0}
+.eye{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:14px}
+.h2{font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.045em;font-weight:800}
+.h2 span{color:var(--teal)}
+.lead{color:var(--mute);font-size:18px;line-height:1.6;max-width:460px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sp{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .35s,background .35s,color .35s,border-color .35s;position:relative;overflow:hidden}
+.sp:hover{transform:translateY(-6px);background:var(--deep);color:#fff;border-color:var(--deep)}
+.sp .ic{width:52px;height:52px;border-radius:16px;background:var(--mint);display:grid;place-items:center;margin-bottom:34px;transition:background .35s}
+.sp:hover .ic{background:rgba(255,255,255,.12)}
+.sp svg{width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.sp:hover svg{stroke:#9ff0d4}
+.sp h4{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.sp p{font-size:14px;color:var(--mute);margin-top:6px;transition:color .35s}
+.sp:hover p{color:#b7d8d3}
+.sp .ar{position:absolute;top:24px;right:24px;font-size:20px;opacity:0;transform:translate(-8px,8px);transition:.35s}
+.sp:hover .ar{opacity:1;transform:none}
+/* booking */
+.book{background:var(--deep);color:#fff;border-radius:40px;margin:0 16px}
+.book .h2 span{color:#9ff0d4}.book .lead{color:#b7d8d3}
+.bk{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.steps3{margin-top:40px}
+.s3{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#b7d8d3;font-weight:600}
+.s3 b{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px;transition:.3s}
+.s3.on{color:#fff}.s3.on b{background:#9ff0d4;border-color:#9ff0d4;color:var(--deep)}
+.panel{background:#fff;color:var(--ink);border-radius:28px;padding:30px}
+.panel h3{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.lab{font-size:13px;font-weight:700;color:var(--mute);margin:22px 0 10px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dc{display:flex;gap:12px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:18px;text-align:left;transition:.25s}
+.dc img{width:48px;height:48px;border-radius:14px;object-fit:cover}
+.dc b{display:block;font-size:15px}.dc small{color:var(--mute);font-size:13px;font-weight:600}
+.dc.on{border-color:var(--teal);background:var(--mint2)}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cd{padding:10px 0;border-radius:14px;border:1.5px solid var(--line);text-align:center;transition:.2s}
+.cd small{display:block;font-size:11px;color:var(--mute);font-weight:700}.cd b{font-size:18px}
+.cd.on{background:var(--teal);color:#fff;border-color:var(--teal)}.cd.on small{color:#c9f0e4}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tm{padding:11px 0;border-radius:12px;background:var(--mint2);font-weight:700;font-size:14px;transition:.2s}
+.tm.on{background:var(--coral);color:#fff}.tm.x{opacity:.3;text-decoration:line-through;pointer-events:none}
+.pay{display:flex;gap:8px}
+.pay button{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;transition:.2s}
+.pay button.on{border-color:var(--teal);background:var(--mint2)}
+.ars{margin-top:10px;width:100%;font:inherit;font-weight:600;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);outline:none}
+.conf{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;border-top:1px dashed var(--line)}
+.conf p{font-size:14px;color:var(--mute);line-height:1.5}.conf p b{color:var(--ink)}
+/* insurers */
+.ins{display:flex;gap:14px;flex-wrap:wrap}
+.in{padding:18px 26px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:18px;color:var(--deep);letter-spacing:-.02em}
+.check{margin-top:30px;display:flex;gap:10px;max-width:520px}
+.check select{flex:1;font:inherit;font-weight:600;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;outline:none}
+.res{margin-top:14px;font-weight:700;color:#14915f;min-height:24px}
+/* doctors */
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dr{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.dr:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(12,59,63,.1)}
+.dr .ph{aspect-ratio:1/1;overflow:hidden;background:var(--mint)}
+.dr img{width:100%;height:100%;object-fit:cover}
+.dr div.t{padding:18px 20px 22px}
+.dr b{font-size:17px}.dr small{display:block;color:var(--teal);font-weight:700;font-size:14px;margin:3px 0 10px}
+.dr span{font-size:13px;color:var(--mute);font-weight:600}
+/* hours */
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bx{border-radius:28px;padding:36px;background:var(--mint2)}
+.bx.em{background:var(--coral);color:#fff}
+.bx h3{font-size:28px;font-weight:800;letter-spacing:-.04em;margin-bottom:18px}
+.bx li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(13,36,38,.08);font-weight:600}
+.bx li.today{color:var(--teal);font-weight:800}
+.bx.em p{font-size:18px;line-height:1.55;margin-bottom:26px;color:#fff3ef}
+.bx.em .big{font-size:52px;font-weight:800;letter-spacing:-.04em;display:block;margin-bottom:20px}
+.bx.em .btn{background:#fff;color:var(--coral)}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);background:var(--deep);color:#fff;padding:16px 22px;border-radius:16px;font-weight:700;z-index:80;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.toast.on{transform:translate(-50%,0)}
+.demo-badge{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--deep);color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px}
+@media (max-width:980px){
+ .nav nav{display:none}.hgrid,.bk,.hrs{grid-template-columns:1fr}
+ .hv{height:440px}.specs,.dgrid{grid-template-columns:1fr 1fr}
+ .top{flex-direction:column;align-items:start}.find{flex-direction:column}.find label{border-right:0;border-bottom:1px solid var(--line)}
+ .times{grid-template-columns:repeat(3,1fr)}.docs{grid-template-columns:1fr}
+ section{padding:80px 0}.book{margin:0 8px;border-radius:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="alert">Emergencias 24 horas en nuestra sede de Gazcue <a href="tel:+18095550190">Llamar al 809-555-0190</a></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><i></i>Vitalia</a>
+  <nav><a href="#especialidades">Especialidades</a><a href="#agendar">Agendar</a><a href="#seguros">Seguros</a><a href="#medicos">Médicos</a><a href="#horario">Horario</a></nav>
+  <a class="btn" href="#agendar">Agendar cita</a>
+</div></header>
+
+<section class="hero">
+  <div class="wrap hgrid">
+    <div class="rv">
+      <span class="live"><i></i><span id="waitTxt">Tiempo de espera hoy: 12 minutos</span></span>
+      <h1>Tu médico, <span>sin filas</span> ni llamadas.</h1>
+      <p class="l">Agenda con el especialista que necesitas, mira si tu seguro aplica y llega a la hora exacta. Más de 20 especialidades en Gazcue.</p>
+      <div class="find">
+        <label><small>Especialidad</small><select id="fspec"><option>Medicina general</option><option>Pediatría</option><option>Ginecología</option><option>Cardiología</option><option>Dermatología</option><option>Odontología</option></select></label>
+        <label><small>Cuándo</small><select id="fwhen"><option>Lo antes posible</option><option>Esta semana</option><option>Próxima semana</option></select></label>
+        <a class="btn" href="#agendar" id="fgo">Buscar</a>
+      </div>
+      <div class="trust"><div><b>20+</b>especialidades</div><div><b>38</b>médicos</div><div><b>4.8 ★</b>1,240 reseñas</div></div>
+    </div>
+    <div class="hv rv">
+      <div class="main"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=80" alt="Doctora atendiendo a un paciente"></div>
+      <div class="fl a"><small>Próxima cita disponible</small><div class="doc" style="margin-top:10px"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=70" alt=""><div><b>Dra. Rosa Almonte</b><small>Pediatría · hoy 3:30 p. m.</small></div></div><span class="ok">✓ Acepta tu seguro</span></div>
+      <div class="fl b"><small>Espera promedio hoy</small><div class="wait"><b id="waitN">12</b><span>minutos</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="especialidades" style="padding-top:20px">
+  <div class="wrap">
+    <div class="top rv"><div><p class="eye">Especialidades</p><h2 class="h2">Todo lo que tu familia<br><span>necesita, en un lugar.</span></h2></div><p class="lead">Toca una especialidad para ver sus médicos y los próximos espacios libres.</p></div>
+    <div class="specs">
+      <a class="sp rv" href="#agendar" data-s="Medicina general"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h4>Medicina general</h4><p>Chequeos, certificados y consultas</p></a>
+      <a class="sp rv" href="#agendar" data-s="Pediatría"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/></svg></div><h4>Pediatría</h4><p>Del recién nacido al adolescente</p></a>
+      <a class="sp rv" href="#agendar" data-s="Ginecología"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></div><h4>Ginecología</h4><p>Control, embarazo y planificación</p></a>
+      <a class="sp rv" href="#agendar" data-s="Cardiología"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><h4>Cardiología</h4><p>Electrocardiograma el mismo día</p></a>
+      <a class="sp rv" href="#agendar" data-s="Dermatología"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><h4>Dermatología</h4><p>Piel, cabello y uñas</p></a>
+      <a class="sp rv" href="#agendar" data-s="Odontología"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4c2 0 3 1 5 1s3-1 5-1c2 0 3 2 3 4 0 4-2 5-2 9 0 2-1 3-2 3s-2-3-4-3-3 3-4 3-2-1-2-3c0-4-2-5-2-9 0-2 1-4 3-4z"/></svg></div><h4>Odontología</h4><p>Limpieza, resinas y ortodoncia</p></a>
+      <a class="sp rv" href="#agendar" data-s="Laboratorio"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><h4>Laboratorio</h4><p>Resultados por WhatsApp</p></a>
+      <a class="sp rv" href="#agendar" data-s="Imágenes"><span class="ar">↗</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Imágenes</h4><p>Sonografía, rayos X y mamografía</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="agendar">
+  <div class="wrap bk">
+    <div class="rv">
+      <p class="eye" style="color:#9ff0d4">Agendar cita</p><h2 class="h2">Tres pasos y <span>listo.</span></h2>
+      <p class="lead" style="margin-top:20px">Te enviamos la confirmación por WhatsApp y un recordatorio el día antes. Si no puedes ir, la cambias desde el mismo mensaje.</p>
+      <div class="steps3"><div class="s3 on" id="p1"><b>1</b>Elige el médico</div><div class="s3" id="p2"><b>2</b>Elige el día y la hora</div><div class="s3" id="p3"><b>3</b>Seguro o pago privado</div></div>
+    </div>
+    <div class="panel rv">
+      <h3 id="pspec">Medicina general</h3>
+      <p class="lab">Médico</p>
+      <div class="docs" id="docs">
+        <button class="dc on"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=70" alt=""><div><b>Dr. Luis Fermín</b><small>Desde RD$2,000</small></div></button>
+        <button class="dc"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=70" alt=""><div><b>Dra. Rosa Almonte</b><small>Desde RD$2,500</small></div></button>
+      </div>
+      <p class="lab">Día</p><div class="cal" id="cal"></div>
+      <p class="lab">Hora</p><div class="times" id="times"></div>
+      <p class="lab">Forma de pago</p>
+      <div class="pay" id="pay"><button class="on" data-p="ars">Con seguro</button><button data-p="priv">Privado</button></div>
+      <select class="ars" id="ars"><option>ARS Humano</option><option>ARS Universal</option><option>SeNaSa</option><option>ARS Mapfre Salud</option><option>ARS Reservas</option><option>ARS Palic</option></select>
+      <div class="conf"><p id="ctext">Elige una hora</p><button class="btn" id="cbtn">Confirmar</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="seguros">
+  <div class="wrap">
+    <div class="top rv"><div><p class="eye">Seguros</p><h2 class="h2">Aceptamos las <span>principales ARS.</span></h2></div><p class="lead">Elige tu seguro y te decimos al momento qué cubre en consulta.</p></div>
+    <div class="ins rv"><span class="in">ARS Humano</span><span class="in">ARS Universal</span><span class="in">SeNaSa</span><span class="in">Mapfre Salud</span><span class="in">ARS Reservas</span><span class="in">ARS Palic</span><span class="in">ARS Monumental</span><span class="in">ARS Futuro</span></div>
+    <div class="check rv"><select id="chk"><option value="">¿Cuál es tu seguro?</option><option value="90">ARS Humano</option><option value="85">ARS Universal</option><option value="100">SeNaSa</option><option value="80">Mapfre Salud</option><option value="85">ARS Reservas</option><option value="80">ARS Palic</option></select></div>
+    <p class="res" id="chkr"></p>
+  </div>
+</section>
+
+<section id="medicos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="top rv"><div><p class="eye">Médicos</p><h2 class="h2">Especialistas que <span>te escuchan.</span></h2></div><p class="lead">38 médicos certificados por el Colegio Médico Dominicano.</p></div>
+    <div class="dgrid">
+      <div class="dr rv"><div class="ph"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=75" alt=""></div><div class="t"><b>Dr. Luis Fermín</b><small>Medicina general</small><span>Lun a vie · 8 a 4</span></div></div>
+      <div class="dr rv"><div class="ph"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=75" alt=""></div><div class="t"><b>Dra. Rosa Almonte</b><small>Pediatría</small><span>Lun a sáb · 9 a 5</span></div></div>
+      <div class="dr rv"><div class="ph"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=75" alt=""></div><div class="t"><b>Dr. Manuel Vásquez</b><small>Cardiología</small><span>Mar y jue · 8 a 1</span></div></div>
+      <div class="dr rv"><div class="ph"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=75" alt=""></div><div class="t"><b>Dra. Carla Núñez</b><small>Ginecología</small><span>Lun a vie · 10 a 6</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="horario" style="padding-top:20px">
+  <div class="wrap hrs">
+    <div class="bx rv"><h3>Horario de consultas</h3><ul id="hrs"><li data-d="1"><span>Lunes</span><span>7:00 a 8:00</span></li><li data-d="2"><span>Martes</span><span>7:00 a 8:00</span></li><li data-d="3"><span>Miércoles</span><span>7:00 a 8:00</span></li><li data-d="4"><span>Jueves</span><span>7:00 a 8:00</span></li><li data-d="5"><span>Viernes</span><span>7:00 a 8:00</span></li><li data-d="6"><span>Sábado</span><span>8:00 a 2:00</span></li><li data-d="0"><span>Domingo</span><span>Solo emergencias</span></li></ul></div>
+    <div class="bx em rv"><h3>Emergencias 24 horas</h3><span class="big">809-555-0190</span><p>Atención inmediata todos los días en Av. Independencia 205, Gazcue. Parqueo gratis para pacientes.</p><a class="btn" href="tel:+18095550190">Llamar ahora</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Centro Médico Vitalia</span><span>Av. Independencia 205, Gazcue · WhatsApp 829-989-5998</span></div></footer>
+<div class="toast" id="toast"></div>
+<a class="demo-badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%4)*80+'ms';io.observe(el)});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+// live wait time
+const w=8+((new Date().getHours()*7)%14);$('#waitN').textContent=w;$('#waitTxt').textContent='Tiempo de espera hoy: '+w+' minutos';
+// spec pick
+function setSpec(s){$('#pspec').textContent=s}
+$$('.sp').forEach(a=>a.addEventListener('click',()=>setSpec(a.dataset.s)));
+$('#fgo').addEventListener('click',()=>setSpec($('#fspec').value));
+// doctors
+$$('.dc').forEach(d=>d.addEventListener('click',()=>{$$('.dc').forEach(x=>x.classList.toggle('on',x===d));$('#p1').classList.add('on');mk();txt()}));
+const dn=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];let sd=null,st=null;
+const cal=$('#cal');let added=0;for(let i=0;added<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0)continue;added++;
+ const b=document.createElement('button');b.className='cd';b.dataset.l=(i===0?'hoy':dn[d.getDay()]+' '+d.getDate());b.dataset.k=i;b.innerHTML=`<small>${i===0?'Hoy':dn[d.getDay()]}</small><b>${d.getDate()}</b>`;cal.appendChild(b);
+ b.addEventListener('click',()=>{$$('.cd').forEach(x=>x.classList.toggle('on',x===b));sd=b;$('#p2').classList.add('on');mk();txt()})}
+function mk(){const t=$('#times');t.innerHTML='';st=null;const seed=(sd?+sd.dataset.k:0)+$$('.dc').findIndex(x=>x.classList.contains('on'))*3;
+ ['8:00','8:30','9:30','10:00','11:00','2:00','3:30','4:30'].forEach((h,k)=>{const b=document.createElement('button');b.className='tm'+((k*3+seed)%5===0?' x':'');b.textContent=h;t.appendChild(b);
+ b.addEventListener('click',()=>{$$('.tm').forEach(x=>x.classList.toggle('on',x===b));st=b;txt()})})}
+$$('.cd')[0].click();
+$$('#pay button').forEach(b=>b.addEventListener('click',()=>{$$('#pay button').forEach(x=>x.classList.toggle('on',x===b));$('#ars').style.display=b.dataset.p==='ars'?'block':'none';$('#p3').classList.add('on');txt()}));
+$('#ars').addEventListener('change',()=>{$('#p3').classList.add('on');txt()});
+function txt(){const d=$('.dc.on b').textContent;const pay=$('#pay .on').dataset.p==='ars'?$('#ars').value:'pago privado';
+ $('#ctext').innerHTML=st?`<b>${d}</b> · ${$('#pspec').textContent}<br>${sd.dataset.l} a las ${st.textContent} · ${pay}`:'Elige una hora'}
+$('#cbtn').addEventListener('click',()=>{if(!st){toast('Elige una hora primero');return}toast('Cita reservada. Te escribimos por WhatsApp');
+ const m=`Hola Vitalia, quiero confirmar mi cita: ${$('#pspec').textContent} con ${$('.dc.on b').textContent}, ${sd.dataset.l} a las ${st.textContent}.`;setTimeout(()=>open('https://wa.me/18299895998?text='+encodeURIComponent(m),'_blank'),700)});
+// insurance check
+$('#chk').addEventListener('change',e=>{const v=e.target.value,n=e.target.selectedOptions[0].text;$('#chkr').textContent=v?`✓ ${n} cubre el ${v}% de la consulta general. Solo pagas la diferencia al llegar.`:''});
+// today's hours
+const td=new Date().getDay();$$('#hrs li').forEach(l=>{if(+l.dataset.d===td){l.classList.add('today');l.firstElementChild.textContent+=' (hoy)'}});
+</script>
+</body>
+</html>

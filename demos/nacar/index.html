@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nácar Salón &amp; Spa · Uñas, cabello y spa en Naco, Santo Domingo (demo)</title>
+<meta name="description" content="Nácar Salón &amp; Spa en Naco: uñas, cabello, cejas, pestañas y spa. Reserva tu cita en línea en menos de un minuto. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2a1620;--plum2:#3d2230;--rose:#f2b8c6;--blush:#f8e4e8;--champ:#efe3d3;--ink:#2a1620;--mute:#7c6570;--gold:#c99a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1220px,calc(100% - 48px));margin:0 auto}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px 40px;color:var(--champ)}
+.logo{font-family:"Instrument Serif",serif;font-size:32px;letter-spacing:-.01em}
+.logo em{color:var(--rose)}
+.nav nav{display:flex;gap:30px;font-weight:600;font-size:14px}
+.nav nav a{opacity:.8;transition:opacity .2s}.nav nav a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:var(--plum);font-weight:800;font-size:14px;padding:14px 22px;border-radius:999px;transition:transform .25s,background .25s}
+.pill:hover{transform:translateY(-2px);background:#f7cbd6}
+/* hero */
+.hero{background:var(--plum);color:var(--champ);padding:130px 40px 60px;position:relative;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:end;max-width:1360px;margin:0 auto}
+.kick{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--rose);margin-bottom:26px}
+.kick i{width:34px;height:1px;background:var(--rose)}
+.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(64px,8.6vw,142px);line-height:.88;letter-spacing:-.02em}
+.hero h1 em{color:var(--rose)}
+.hero p.l{max-width:440px;font-size:18px;line-height:1.6;color:#d9c9cf;margin:30px 0 34px}
+.hero .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ghost{border:1.5px solid rgba(239,227,211,.35);padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;transition:border-color .2s}
+.ghost:hover{border-color:var(--champ)}
+.frame{position:relative;height:640px}
+.arch{position:absolute;right:0;bottom:0;width:78%;height:100%;border-radius:400px 400px 26px 26px;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+.mini{position:absolute;left:0;bottom:40px;width:42%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:8px solid var(--plum)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:62%;top:70px;width:132px;height:132px;border-radius:50%;background:var(--rose);color:var(--plum);display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.25;animation:spin 18s linear infinite}
+.badge span{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;display:block;line-height:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge>div{animation:spin 18s linear infinite reverse}
+.stats{display:flex;gap:50px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(239,227,211,.16)}
+.stats b{font-family:"Instrument Serif",serif;font-weight:400;font-size:46px;display:block;color:var(--champ)}
+.stats span{font-size:13px;color:#bba6ae;font-weight:600}
+/* marquee */
+.mq{background:var(--rose);color:var(--plum);overflow:hidden;padding:18px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 30s linear infinite;font-family:"Instrument Serif",serif;font-size:34px}
+.mq span{margin:0 26px}.mq i{font-style:normal;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:120px 0}
+.eye{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:14px}
+.h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(46px,5.4vw,84px);line-height:.95;letter-spacing:-.015em}
+.h2 em{color:var(--gold)}
+.lead{color:var(--mute);font-size:18px;line-height:1.6;max-width:430px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}
+/* services */
+.stabs{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.stabs button{padding:12px 20px;border-radius:999px;border:1.5px solid #ead9de;font-weight:700;font-size:14px;transition:.25s}
+.stabs button.on{background:var(--plum);border-color:var(--plum);color:var(--champ)}
+.svc{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.sv-ph{position:sticky;top:30px;height:560px;border-radius:26px;overflow:hidden}
+.sv-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,transform 1.2s;transform:scale(1.06)}
+.sv-ph img.on{opacity:1;transform:none}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:24px 4px;border-bottom:1px solid #f0e3e7;transition:background .25s,padding .25s}
+.row:hover{background:var(--blush);padding-left:18px;padding-right:18px;border-radius:16px}
+.row h4{font-size:20px;font-weight:700}
+.row small{display:block;color:var(--mute);font-size:14px;margin-top:4px;font-weight:500}
+.row .t{color:var(--mute);font-weight:600;font-size:14px}
+.row b{font-size:19px;font-weight:800;min-width:92px;text-align:right}
+.row .add{width:40px;height:40px;border-radius:50%;background:var(--plum);color:var(--champ);font-size:20px;display:grid;place-items:center;transition:transform .3s,background .3s}
+.row .add:hover{transform:rotate(90deg)}
+.row.sel .add{background:var(--gold)}
+.grp{display:none}.grp.on{display:block}
+/* booking */
+.book{background:var(--blush)}
+.bk{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.panel{background:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 60px rgba(42,22,32,.08)}
+.panel h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;margin-bottom:6px}
+.lab{font-size:13px;font-weight:700;color:var(--mute);margin:22px 0 10px}
+.pros{display:flex;gap:10px}
+.pro{flex:1;padding:10px;border-radius:18px;border:1.5px solid #f0e3e7;text-align:center;transition:.25s}
+.pro img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto 8px}
+.pro b{font-size:14px;display:block}.pro small{font-size:12px;color:var(--mute)}
+.pro.on{border-color:var(--plum);background:var(--blush)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{padding:10px 0;border-radius:14px;text-align:center;border:1.5px solid #f0e3e7;transition:.2s}
+.day small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+.day b{font-size:19px}
+.day.on{background:var(--plum);color:var(--champ);border-color:var(--plum)}.day.on small{color:var(--rose)}
+.day.off{opacity:.35;pointer-events:none}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:10px 14px;border-radius:12px;background:#faf3f5;font-weight:700;font-size:14px;transition:.2s}
+.slot.on{background:var(--rose)}
+.slot.x{text-decoration:line-through;opacity:.35;pointer-events:none}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:22px;border-top:1px dashed #ead9de}
+.sum p{font-size:14px;color:var(--mute);line-height:1.5}.sum p b{color:var(--ink)}
+.cart{margin-top:30px}
+.cart li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ecd4da;font-weight:600}
+.cart .tot{font-weight:800;font-size:20px;border:0}
+/* ba */
+.ba{position:relative;height:560px;border-radius:28px;overflow:hidden;user-select:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.ba .hd:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;color:var(--plum);display:grid;place-items:center;font-size:20px;font-weight:800}
+.ba .tg{position:absolute;top:20px;padding:8px 14px;border-radius:999px;background:rgba(42,22,32,.7);color:#fff;font-size:13px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tm{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4}
+.tm img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tm:hover img{transform:scale(1.06)}
+.tm div{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:16px;padding:14px 16px}
+.tm b{font-size:16px}.tm small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+/* reviews */
+.rev{background:var(--plum);color:var(--champ)}
+.rev .h2 em{color:var(--rose)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.qt{background:var(--plum2);border-radius:24px;padding:30px}
+.qt .st{color:var(--rose);letter-spacing:3px}
+.qt p{font-family:"Instrument Serif",serif;font-size:25px;line-height:1.25;margin:16px 0 22px}
+.qt span{font-size:14px;color:#bba6ae;font-weight:600}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.map{border-radius:28px;background:var(--champ);min-height:420px;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.info{border-radius:28px;background:var(--blush);padding:40px}
+.info dl{display:grid;grid-template-columns:120px 1fr;gap:16px 10px;margin-top:26px;font-size:16px}
+.info dt{color:var(--mute);font-weight:600}.info dd{font-weight:700}
+footer{background:var(--plum);color:#bba6ae;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);background:var(--plum);color:var(--champ);padding:16px 22px;border-radius:16px;font-weight:700;z-index:80;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.toast.on{transform:translate(-50%,0)}
+.demo-badge{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--plum);color:var(--champ);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px}
+@media (max-width:980px){
+ .nav{padding:20px}.nav nav{display:none}
+ .hero{padding:110px 20px 40px}.hgrid,.svc,.bk,.two,.visit{grid-template-columns:1fr}
+ .frame{height:460px}.sv-ph{position:relative;height:340px;top:0}
+ .team{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}
+ .top{flex-direction:column;align-items:start}.stats{gap:26px}
+ section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#">Nácar<em>.</em></a>
+  <nav><a href="#servicios">Servicios</a><a href="#reservar">Reservar</a><a href="#equipo">Equipo</a><a href="#visitanos">Visítanos</a></nav>
+  <a class="pill" href="#reservar">Reservar cita</a>
+</header>
+
+<section class="hero">
+  <div class="hgrid">
+    <div>
+      <p class="kick"><i></i>Salón &amp; spa en Naco, Santo Domingo</p>
+      <h1>Sal sintiéndote <em>tú</em>, <em>pero</em> mejor.</h1>
+      <p class="l">Uñas, cabello, cejas, pestañas y spa en un mismo lugar. Eliges el servicio, la estilista y la hora, y te confirmamos por WhatsApp.</p>
+      <div class="acts"><a class="pill" href="#reservar">Reservar en 1 minuto</a><a class="ghost" href="#servicios">Ver precios</a></div>
+      <div class="stats"><div><b>4.9</b><span>612 reseñas en Google</span></div><div><b>9</b><span>estilistas certificadas</span></div><div><b>11</b><span>años en Naco</span></div></div>
+    </div>
+    <div class="frame">
+      <div class="arch"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Interior del salón"></div>
+      <div class="mini"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80" alt="Manicura en tono rosa"></div>
+      <div class="badge"><div><span>-20%</span>tu primera<br>visita</div></div>
+    </div>
+  </div>
+</section>
+<div class="mq"><div><span>Manicura rusa <i>✦</i></span><span>Balayage <i>✦</i></span><span>Laminado de cejas <i>✦</i></span><span>Extensiones de pestañas <i>✦</i></span><span>Masaje relajante <i>✦</i></span><span>Alisado de keratina <i>✦</i></span><span>Manicura rusa <i>✦</i></span><span>Balayage <i>✦</i></span><span>Laminado de cejas <i>✦</i></span><span>Extensiones de pestañas <i>✦</i></span><span>Masaje relajante <i>✦</i></span><span>Alisado de keratina <i>✦</i></span></div></div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="top rv"><div><p class="eye">Servicios y precios</p><h2 class="h2">Todo lo que <em>necesitas</em>,<br>con precio claro.</h2></div><p class="lead">Toca + para añadir servicios a tu cita. El total se calcula solo y lo llevas directo a la reserva.</p></div>
+    <div class="stabs rv" id="stabs"><button class="on" data-g="0">Uñas</button><button data-g="1">Cabello</button><button data-g="2">Cejas y pestañas</button><button data-g="3">Spa</button></div>
+    <div class="svc">
+      <div class="sv-ph rv" id="svph">
+        <img class="on" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=80" alt="Uñas">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=80" alt="Cabello">
+        <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=1000&q=80" alt="Pestañas">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80" alt="Spa">
+      </div>
+      <div id="groups">
+        <div class="grp on"><div class="row"><div><h4>Manicura rusa</h4><small>Limpieza profunda de cutícula y esmalte en gel</small></div><span class="t">75 min</span><b>RD$1,400</b><button class="add" aria-label="Añadir">+</button></div><div class="row"><div><h4>Uñas acrílicas</h4><small>Set completo, largo y forma a tu gusto</small></div><span class="t">90 min</span><b>RD$1,900</b><button class="add">+</button></div><div class="row"><div><h4>Pedicura spa</h4><small>Exfoliación, mascarilla y masaje de pies</small></div><span class="t">60 min</span><b>RD$1,100</b><button class="add">+</button></div><div class="row"><div><h4>Retiro y retoque</h4><small>Retiro seguro de gel o acrílico</small></div><span class="t">30 min</span><b>RD$500</b><button class="add">+</button></div></div>
+        <div class="grp"><div class="row"><div><h4>Corte y secado</h4><small>Lavado, corte y secado con forma</small></div><span class="t">60 min</span><b>RD$1,200</b><button class="add">+</button></div><div class="row"><div><h4>Balayage</h4><small>Aclarado a mano alzada y matiz</small></div><span class="t">3 h</span><b>RD$6,500</b><button class="add">+</button></div><div class="row"><div><h4>Alisado de keratina</h4><small>Hasta 4 meses sin frizz</small></div><span class="t">2.5 h</span><b>RD$5,000</b><button class="add">+</button></div><div class="row"><div><h4>Tratamiento hidratante</h4><small>Mascarilla profunda con vapor</small></div><span class="t">45 min</span><b>RD$950</b><button class="add">+</button></div></div>
+        <div class="grp"><div class="row"><div><h4>Laminado de cejas</h4><small>Incluye diseño y tinte</small></div><span class="t">50 min</span><b>RD$1,300</b><button class="add">+</button></div><div class="row"><div><h4>Extensiones pelo a pelo</h4><small>Efecto natural, juego completo</small></div><span class="t">2 h</span><b>RD$2,800</b><button class="add">+</button></div><div class="row"><div><h4>Lifting de pestañas</h4><small>Curvatura natural por 6 semanas</small></div><span class="t">60 min</span><b>RD$1,500</b><button class="add">+</button></div></div>
+        <div class="grp"><div class="row"><div><h4>Masaje relajante</h4><small>Cuerpo completo con aceites tibios</small></div><span class="t">60 min</span><b>RD$2,400</b><button class="add">+</button></div><div class="row"><div><h4>Limpieza facial profunda</h4><small>Extracción, vapor y mascarilla</small></div><span class="t">75 min</span><b>RD$2,200</b><button class="add">+</button></div><div class="row"><div><h4>Día de spa para dos</h4><small>Masaje, facial y bebida para dos personas</small></div><span class="t">3 h</span><b>RD$8,900</b><button class="add">+</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="reservar">
+  <div class="wrap bk">
+    <div class="rv">
+      <p class="eye">Reservar</p><h2 class="h2">Tu cita, <em>en menos</em><br>de un minuto.</h2>
+      <p class="lead" style="margin-top:22px">Ves los espacios libres de verdad. Al confirmar te escribimos por WhatsApp y te recordamos la cita un día antes.</p>
+      <ul class="cart" id="cart"><li style="color:var(--mute)">Aún no has añadido servicios.</li></ul>
+    </div>
+    <div class="panel rv">
+      <h3>Elige quién y cuándo</h3>
+      <p class="lab">Estilista</p>
+      <div class="pros" id="pros">
+        <button class="pro on"><img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=200&q=70" alt=""><b>Yaritza</b><small>Uñas</small></button>
+        <button class="pro"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=70" alt=""><b>Massiel</b><small>Color</small></button>
+        <button class="pro"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=200&q=70" alt=""><b>Paola</b><small>Pestañas</small></button>
+        <button class="pro"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=70" alt=""><b>Cualquiera</b><small>La primera libre</small></button>
+      </div>
+      <p class="lab">Día</p><div class="days" id="days"></div>
+      <p class="lab">Hora</p><div class="slots" id="slots"></div>
+      <div class="sum"><p id="sumt">Elige una hora</p><button class="pill" id="conf">Confirmar cita</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="ba rv" id="ba"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80&sat=-100" alt="Antes"><img class="af" src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80" alt="Después"><span class="tg" style="left:20px">Antes</span><span class="tg" style="right:20px">Después</span><div class="hd"></div></div>
+    <div class="rv"><p class="eye">Resultados</p><h2 class="h2">Desliza y <em>mira</em><br>la diferencia.</h2><p class="lead" style="margin-top:22px">Color, brillo y forma trabajados a la medida. Cada trabajo se fotografía con la misma luz para que veas el cambio real.</p></div>
+  </div>
+</section>
+
+<section id="equipo" style="padding-top:0">
+  <div class="wrap">
+    <div class="top rv"><div><p class="eye">Equipo</p><h2 class="h2">Manos que <em>saben</em>.</h2></div><p class="lead">Nueve especialistas certificadas, cada una en lo suyo.</p></div>
+    <div class="team">
+      <div class="tm rv"><img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=600&q=75" alt=""><div><b>Yaritza Peña</b><small>Uñas · 8 años</small></div></div>
+      <div class="tm rv"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=75" alt=""><div><b>Massiel Rosario</b><small>Colorista · 12 años</small></div></div>
+      <div class="tm rv"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=600&q=75" alt=""><div><b>Paola Jiménez</b><small>Cejas y pestañas · 6 años</small></div></div>
+      <div class="tm rv"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=75" alt=""><div><b>Wendy Castillo</b><small>Spa y masajes · 10 años</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <p class="eye rv" style="color:var(--rose)">Reseñas</p><h2 class="h2 rv">Lo que dicen <em>al salir</em>.</h2>
+    <div class="quotes">
+      <div class="qt rv"><span class="st">★★★★★</span><p>“Reservé desde el celular a las 11 de la noche y al otro día me estaban esperando.”</p><span>Carolina M. · Google</span></div>
+      <div class="qt rv"><span class="st">★★★★★</span><p>“El balayage quedó exacto a la foto que llevé. Massiel es una artista.”</p><span>Rosanna T. · Google</span></div>
+      <div class="qt rv"><span class="st">★★★★★</span><p>“La manicura rusa me duró tres semanas perfecta. Ya no voy a otro sitio.”</p><span>Ámbar L. · Instagram</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visitanos">
+  <div class="wrap visit">
+    <div class="map rv"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="14" fill="none"><path d="M-20 120 L640 90"/><path d="M-20 300 L640 330"/><path d="M150 -20 L190 460"/><path d="M420 -20 L400 460"/></g><g stroke="#fff" stroke-width="5" fill="none" opacity=".7"><path d="M-20 210 L640 205"/><path d="M290 -20 L300 460"/></g><rect x="200" y="120" width="88" height="70" rx="10" fill="#e3d3bf"/><rect x="420" y="220" width="120" height="90" rx="10" fill="#e3d3bf"/><circle cx="335" cy="255" r="40" fill="#f2b8c6" opacity=".45"><animate attributeName="r" values="26;48;26" dur="3s" repeatCount="indefinite"/></circle><circle cx="335" cy="255" r="15" fill="#2a1620"/><text x="335" y="300" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="16" fill="#2a1620">Nácar</text><text x="30" y="80" font-family="Manrope" font-weight="700" font-size="13" fill="#9c8a7a">Av. Tiradentes</text><text x="30" y="290" font-family="Manrope" font-weight="700" font-size="13" fill="#9c8a7a">C/ Fantino Falco</text></svg></div>
+    <div class="info rv"><p class="eye">Visítanos</p><h2 class="h2" style="font-size:clamp(40px,4.2vw,62px)">Te esperamos <em>en Naco</em>.</h2>
+      <dl><dt>Dirección</dt><dd>C/ Fantino Falco 32, Naco</dd><dt>Horario</dt><dd>Lun a sáb · 9 a 7<br>Dom · 10 a 3</dd><dt>WhatsApp</dt><dd>829-989-5998</dd><dt>Parqueo</dt><dd>Gratis, frente al salón</dd></dl>
+      <a class="pill" style="margin-top:30px" href="#reservar">Reservar cita</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Nácar Salón &amp; Spa</span><span>Instagram · WhatsApp · Google</span></div></footer>
+<div class="toast" id="toast"></div>
+<a class="demo-badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%4)*80+'ms';io.observe(el)});
+// service tabs
+$$('#stabs button').forEach(b=>b.addEventListener('click',()=>{const g=+b.dataset.g;$$('#stabs button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.grp').forEach((x,i)=>x.classList.toggle('on',i===g));$$('#svph img').forEach((x,i)=>x.classList.toggle('on',i===g))}));
+// cart
+const cart=new Map();
+function drawCart(){const ul=$('#cart');if(!cart.size){ul.innerHTML='<li style="color:var(--mute)">Aún no has añadido servicios.</li>';return}
+ let t=0;ul.innerHTML=[...cart].map(([n,p])=>{t+=p;return`<li><span>${n}</span><span>RD$${p.toLocaleString('en-US')}</span></li>`}).join('')+`<li class="tot"><span>Total</span><span>RD$${t.toLocaleString('en-US')}</span></li>`;sum()}
+$$('.row').forEach(r=>r.querySelector('.add').addEventListener('click',()=>{const n=r.querySelector('h4').textContent,p=+r.querySelector('b').textContent.replace(/\D/g,'');
+ if(cart.has(n)){cart.delete(n);r.classList.remove('sel');r.querySelector('.add').textContent='+'}else{cart.set(n,p);r.classList.add('sel');r.querySelector('.add').textContent='✓';toast(n+' añadido a tu cita')}drawCart()}));
+// booking
+$$('#pros .pro').forEach(p=>p.addEventListener('click',()=>{$$('#pros .pro').forEach(x=>x.classList.toggle('on',x===p));makeSlots();sum()}));
+const dn=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];let selDay=null,selSlot=null;
+const days=$('#days');for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const b=document.createElement('button');b.className='day';b.dataset.i=i;b.innerHTML=`<small>${i?dn[d.getDay()]:'Hoy'}</small><b>${d.getDate()}</b>`;b.dataset.label=(i?dn[d.getDay()]+' '+d.getDate():'hoy');days.appendChild(b);
+ b.addEventListener('click',()=>{$$('.day').forEach(x=>x.classList.toggle('on',x===b));selDay=b;makeSlots();sum()})}
+function makeSlots(){const s=$('#slots');s.innerHTML='';selSlot=null;const seed=(selDay?+selDay.dataset.i:0)*7+$$('#pros .pro').findIndex(p=>p.classList.contains('on'));
+ ['9:00','10:30','11:15','1:00','2:30','3:45','5:00','6:00'].forEach((h,k)=>{const b=document.createElement('button');b.className='slot'+(((k*5+seed)%4===0)?' x':'');b.textContent=h;s.appendChild(b);
+ b.addEventListener('click',()=>{$$('.slot').forEach(x=>x.classList.toggle('on',x===b));selSlot=b;sum()})})}
+$$('.day')[1].click();
+function sum(){const p=$('#pros .on b').textContent;const n=[...cart.keys()];$('#sumt').innerHTML=selSlot?`<b>${n.length?n.join(', '):'Servicio por elegir'}</b><br>con ${p}, ${selDay.dataset.label} a las ${selSlot.textContent}`:'Elige una hora'}
+$('#conf').addEventListener('click',()=>{if(!selSlot){toast('Elige una hora primero');return}toast('¡Listo! Te confirmamos por WhatsApp');
+ const m=`Hola Nácar, quiero reservar: ${[...cart.keys()].join(', ')||'un servicio'} con ${$('#pros .on b').textContent}, ${selDay.dataset.label} a las ${selSlot.textContent}.`;setTimeout(()=>open('https://wa.me/18299895998?text='+encodeURIComponent(m),'_blank'),700)});
+// before/after
+const ba=$('#ba');function mv(x){const r=ba.getBoundingClientRect();ba.style.setProperty('--x',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')}
+let drag=false;ba.addEventListener('pointerdown',e=>{drag=true;mv(e.clientX)});addEventListener('pointerup',()=>drag=false);ba.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')mv(e.clientX)});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+</script>
+</body>
+</html>
