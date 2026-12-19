@@ -36,12 +36,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .logged .user{display:inline-flex}.logged #btnUser{display:none}
 .hero{padding:26px 0 0}
 .hg{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.hmain{position:relative;border-radius:28px;overflow:hidden;background:#d9d5ca;min-height:560px;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
-.hmain img{position:absolute;right:-40px;bottom:-20px;width:78%;transform:rotate(-14deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.25));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.hmain:hover img{transform:rotate(-8deg) translateY(-10px)}
+.hmain{position:relative;border-radius:28px;overflow:hidden;background:#dc2430;color:#fff;min-height:560px;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
+.hmain img{position:absolute;right:-6%;bottom:-8%;width:74%;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hmain:hover img{transform:scale(1.05) rotate(-3deg)}
 .hmain h1{font-size:clamp(54px,6.4vw,104px);line-height:.86;position:relative;max-width:620px}
-.hmain h1 span{color:var(--hot)}
-.hmain p{position:relative;max-width:330px;font-size:17px;line-height:1.5;color:#3d3c37;margin:18px 0 26px}
+.hmain h1 span{color:var(--ink)}
+.hmain p{position:relative;max-width:330px;font-size:17px;line-height:1.5;color:#ffe1dc;margin:18px 0 26px}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:15px 24px;border-radius:999px;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px);background:var(--hot)}
 .btn.hot{background:var(--hot)}.btn.hot:hover{background:var(--ink)}
@@ -140,7 +140,7 @@ footer{background:var(--ink);color:#9d9c96;padding:40px 0;font-size:14px}footer 
 </div></header>
 <section class="hero" style="padding-top:26px;padding-bottom:0"><div class="wrap">
   <div class="hg">
-    <div class="hmain"><div><h1 class="x">Pisa<br>con <span>estilo.</span></h1><p>Tenis y ropa urbana 100% originales. Compra hoy y recíbelo mañana en tu puerta.</p><a class="btn hot" href="#tienda">Comprar ahora</a></div>
+    <div class="hmain"><div><h1 class="x">Pisa<br>con <span>estilo.</span></h1><p>Tenis y ropa urbana 100% originales. Compra hoy y recíbelo mañana en tu puerta.</p><a class="btn" href="#tienda">Comprar ahora</a></div>
       <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80" alt="Tenis rojo"></div>
     <div class="hside">
       <a class="tile" href="#tienda"><img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=75" alt=""><h3 class="x">Drop de diciembre</h3><span>Nuevos modelos cada viernes →</span></a>
