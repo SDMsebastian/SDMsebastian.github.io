@@ -128,3 +128,10 @@ html:not([data-theme="dark"]) .p-cat{color:#1D4ED8}
 html:not([data-theme="dark"]) .p-tech span{color:#52525B}
 .p-pin.on{position:sticky;z-index:2}
 .portfolio-grid.pinned{scroll-snap-type:none;cursor:default;overflow-x:hidden}
+.p-pin.cmp .portfolio-filters{margin-bottom:22px}
+.p-pin.cmp .p-preview{aspect-ratio:16/10}
+.p-pin.cmp .p-body{padding:16px 22px 20px}
+.p-pin.cmp .p-title{margin:2px 0 6px}
+.p-pin.cmp .p-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+.p-pin.cmp .p-tech{display:none}
+.p-pin.cmp .portfolio-grid{padding-bottom:16px}

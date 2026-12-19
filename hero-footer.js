@@ -128,11 +128,12 @@
   function layout() {
     var want = mqW.matches && !mqR.matches;
     pin.classList.remove('on'); g.classList.remove('pinned'); spacer.style.height = '0px';
+    pin.classList.toggle('cmp', want);
     max = g.scrollWidth - g.clientWidth;
     var h = pin.offsetHeight;
-    on = want && max > 40 && h < innerHeight - 90;
-    if (!on) return;
-    top = Math.max(84, Math.round((innerHeight - h) / 2 + 30));
+    on = want && max > 40 && h < innerHeight - 76;
+    if (!on) { pin.classList.remove('cmp'); max = g.scrollWidth - g.clientWidth; return; }
+    top = Math.max(78, Math.round((innerHeight - h) / 2 + 34));
     pin.style.top = top + 'px'; pin.classList.add('on'); g.classList.add('pinned');
     spacer.style.height = Math.round(max * 1.15) + 'px';
     start = calcStart();
