@@ -88,6 +88,7 @@
     'Fotografía': 'Photography', 'Galería 3D': '3D gallery', 'Filtros': 'Filters', 'Paquetes': 'Packages',
     'Estudio de diseño de marca con portada degradada, casos en carrusel, servicios con precio y formulario para empezar un proyecto.':
       'Brand design studio with a gradient hero, a case carousel, priced services and a form to start a project.',
+    'Estrella que se abre al bajar': 'Star reveal on scroll', 'Cursor animado': 'Animated cursor',
     'Estudios creativos': 'Creative studios', 'Carrusel de casos': 'Case carousel', 'Servicios': 'Services', 'Formulario': 'Form',
     'Reserva por horas': 'Hourly booking', 'Disponibilidad': 'Availability', 'Ticket': 'Ticket',
     'Barbería con comparador antes/después, galería por estilos y planes de membresía mensual o anual.':
