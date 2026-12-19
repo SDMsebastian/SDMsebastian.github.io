@@ -37,7 +37,7 @@ a{color:inherit}
 .shot{position:absolute;left:50%;top:46%;transform-style:preserve-3d;will-change:transform,opacity}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot .n{position:absolute;left:8px;top:6px;font-family:var(--mono);font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
-.word{position:absolute;left:0;right:0;bottom:-2vw;text-align:center;font-weight:900;font-stretch:125%;font-size:15.6vw;line-height:.8;letter-spacing:-.045em;color:var(--amber);will-change:filter,opacity,transform;pointer-events:none}
+.word{position:absolute;left:0;right:0;bottom:-2vw;text-align:center;white-space:nowrap;font-weight:900;font-stretch:125%;font-size:15.6vw;line-height:.8;letter-spacing:-.045em;color:var(--amber);will-change:filter,opacity,transform;pointer-events:none}
 .word sup{font-size:.18em;vertical-align:top;position:relative;top:.4em;letter-spacing:0}
 .hero-meta{position:absolute;left:28px;right:28px;bottom:19vw;display:flex;justify-content:space-between;align-items:end;gap:20px;color:#bdb7ac;pointer-events:none}
 .hero-meta p{max-width:330px;text-transform:uppercase}
@@ -144,7 +144,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--a
 
 footer{padding:60px 0 24px;border-top:1px solid var(--line);overflow:hidden}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--grey)}
-.fword{font-weight:900;font-stretch:125%;font-size:15.6vw;letter-spacing:-.045em;line-height:.8;text-align:center;color:#26241f;margin-top:40px;user-select:none}
+.fword{white-space:nowrap;font-weight:900;font-stretch:125%;font-size:15.6vw;letter-spacing:-.045em;line-height:.8;text-align:center;color:#26241f;margin-top:40px;user-select:none}
 .demo-badge{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--bone);color:var(--night);font:500 12px var(--mono);padding:8px 14px;border-radius:999px;text-decoration:none}
 
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -265,6 +265,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;
 
 <script>
 const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+/* fit wordmarks to width */
+function fitWords(){document.querySelectorAll('.word,.fword').forEach(el=>{el.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(el);const w=r.getBoundingClientRect().width/((parseFloat(getComputedStyle(el).transform.split(',')[0].replace('matrix(',''))||1));
+  const avail=(el.parentElement.clientWidth||innerWidth)-8;el.style.fontSize=(100*avail/w)+'px'});
+  const wd=document.getElementById('word');document.querySelector('.hero-meta').style.bottom=(wd.offsetHeight*0.92)+'px'}
+document.fonts.ready.then(fitWords);addEventListener('resize',fitWords);
 /* ---------- depth field ---------- */
 const SHOTS=[
  ['1520529277867-dbf8c5e0b340',-330,40,230,300,0],['1453413453658-27fec8f43f29',300,-10,330,220,-250],['1506863530036-1efeddceb993',-40,-150,150,200,-500],
