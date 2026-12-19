@@ -130,7 +130,7 @@ footer{background:var(--ink);color:#9d9c96;padding:40px 0;font-size:14px}footer 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#">CALLE<b>8</b></a>
   <nav><a href="#tienda">Tenis</a><a href="#tienda">Ropa</a><a href="#tienda">Gorras</a><a href="#tienda">Ofertas</a></nav>
-  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6f6e68" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Busca Jordan, Nike, hoodie…"></label>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6f6e68" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Busca Nike, Puma, hoodie…"></label>
   <div class="icons">
     <button class="ic" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="n" id="nFav">0</span></button>
     <button class="ic" id="btnUser" aria-label="Iniciar sesión"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
@@ -187,14 +187,14 @@ footer{background:var(--ink);color:#9d9c96;padding:40px 0;font-size:14px}footer 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const U='https://images.unsplash.com/photo-',Q='?auto=format&fit=crop&w=600&q=75';
 const P=[
- {id:1,b:'Nike',n:'Air Max 90 Rojo',p:7800,o:null,t:'t',img:'1542291026-7eec264c27ff',lb:'Top ventas',sz:['38','39','40','41','42','43'],out:['38'],c:['#c8102e','#fff']},
- {id:2,b:'Jordan',n:'Retro 1 Mid',p:9900,o:null,t:'t',img:'1600185365926-3a2ce3cdb9eb',lb:'Nuevo',sz:['39','40','41','42','43','44'],out:['44'],c:['#fff','#111']},
- {id:3,b:'Adidas',n:'Forum Low Blanco',p:6200,o:5300,t:'t o',img:'1595950653106-6c9ebd614d3a',sz:['37','38','39','40','41','42'],out:[],c:['#fff','#1d4ed8']},
- {id:4,b:'New Balance',n:'550 Verde',p:7400,o:null,t:'t',img:'1608231387042-66d1773070a5',sz:['39','40','41','42','43'],out:['40'],c:['#fff','#166534']},
- {id:5,b:'Calle 8',n:'Hoodie Oversize Negro',p:2650,o:null,t:'r',img:'1556821840-3a63f95609a7',lb:'Nuevo',sz:['S','M','L','XL'],out:[],c:['#111','#9ca3af']},
- {id:6,b:'Calle 8',n:'T-shirt Santiago 88',p:1450,o:1150,t:'r o',img:'1521572163474-6864f9cf17ab',sz:['S','M','L','XL','XXL'],out:['S'],c:['#fff','#111']},
- {id:7,b:'New Era',n:'Gorra 59Fifty Negra',p:2200,o:null,t:'g',img:'1588850561407-ed78c282e89b',sz:['7','7⅛','7¼','7⅜'],out:[],c:['#111']},
- {id:8,b:'Puma',n:'Suede Classic',p:5600,o:4480,t:'t o',img:'1608667508764-33cf0726b13a',sz:['38','39','40','41','42'],out:['42'],c:['#7c2d12','#fff']}
+ {id:1,b:'Nike',n:'Free Run Rojo',p:7800,o:null,t:'t',img:'1542291026-7eec264c27ff',lb:'Top ventas',sz:['38','39','40','41','42','43'],out:['38'],c:['#c8102e','#fff']},
+ {id:2,b:'Nike',n:'Air Max Naranja',p:9900,o:null,t:'t',img:'1600185365926-3a2ce3cdb9eb',lb:'Nuevo',sz:['39','40','41','42','43','44'],out:['44'],c:['#fff','#111']},
+ {id:3,b:'Nike',n:'Air Force 1 Pastel',p:6200,o:5300,t:'t o',img:'1595950653106-6c9ebd614d3a',sz:['37','38','39','40','41','42'],out:[],c:['#fff','#1d4ed8']},
+ {id:4,b:'Puma',n:'Court Blanco',p:5400,o:null,t:'t',img:'1608231387042-66d1773070a5',sz:['39','40','41','42','43'],out:['40'],c:['#fff','#111']},
+ {id:5,b:'Calle 8',n:'Hoodie Oversize Gris',p:2650,o:null,t:'r',img:'1556821840-3a63f95609a7',lb:'Nuevo',sz:['S','M','L','XL'],out:[],c:['#9ca3af','#111']},
+ {id:6,b:'Calle 8',n:'T-shirt Básica Blanca',p:1450,o:1150,t:'r o',img:'1521572163474-6864f9cf17ab',sz:['S','M','L','XL','XXL'],out:['S'],c:['#fff','#111']},
+ {id:7,b:'Calle 8',n:'Gorra Trucker Blanca',p:2200,o:null,t:'g',img:'1588850561407-ed78c282e89b',sz:['Única'],out:[],c:['#fff']},
+ {id:8,b:'Puma',n:'RS-X Coral',p:5600,o:4480,t:'t o',img:'1608667508764-33cf0726b13a',sz:['38','39','40','41','42'],out:['42'],c:['#f9a8a0','#fff']}
 ];
 const fav=new Set(),cart=new Map();let F='all';
 const rd=n=>'RD$'+n.toLocaleString('en-US');
