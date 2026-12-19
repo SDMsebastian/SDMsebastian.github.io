@@ -86,6 +86,9 @@
     'Estudio de fotografía con galería 3D al hacer scroll, trabajos por categoría, paquetes con precio y reserva de sesión.':
       'Photography studio with a 3D scroll gallery, work by category, priced packages and session booking.',
     'Fotografía': 'Photography', 'Galería 3D': '3D gallery', 'Filtros': 'Filters', 'Paquetes': 'Packages',
+    'Estudio de diseño de marca con portada degradada, casos en carrusel, servicios con precio y formulario para empezar un proyecto.':
+      'Brand design studio with a gradient hero, a case carousel, priced services and a form to start a project.',
+    'Estudios creativos': 'Creative studios', 'Carrusel de casos': 'Case carousel', 'Servicios': 'Services', 'Formulario': 'Form',
     'Reserva por horas': 'Hourly booking', 'Disponibilidad': 'Availability', 'Ticket': 'Ticket',
     'Barbería con comparador antes/después, galería por estilos y planes de membresía mensual o anual.':
       'Barbershop with a before/after slider, a gallery by style and monthly or yearly memberships.',
