@@ -1,6 +1,6 @@
 /* SDM Web Studio — portada y pie de página: mosaico de proyectos y letras gigantes */
 (function () {
-  var imgs = ['terraza-bar', 'fuoco', 'barberia', 'hotel', 'bruma', 'tienda-central', 'gimnasio-3d', 'aura', 'facturacion', 'landing', 'cantina-roja', 'restaurante'];
+  var imgs = ['terraza-bar', 'fuoco', 'barberia', 'hotel', 'molienda', 'tienda-central', 'gimnasio-3d', 'aura', 'facturacion', 'landing', 'cantina-roja', 'restaurante'];
   var wall = document.getElementById('hfWall');
   if (wall) {
     for (var c = 0; c < 4; c++) {

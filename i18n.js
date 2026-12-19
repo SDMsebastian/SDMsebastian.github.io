@@ -80,6 +80,9 @@
     'Tarjeta de lealtad': 'Loyalty card',
     'Café para trabajar: puestos libres en vivo y reserva de mesa o sala de reuniones por horas.':
       'Work-friendly café: live seat availability and hourly desk or meeting-room booking.',
+    'Café y brunch en la Zona Colonial: menú por categorías, pedido para recoger, horario en vivo y reserva de mesa.':
+      'Coffee and brunch in the Colonial Zone: menu by category, order for pickup, live hours and table booking.',
+    'Menú con pedido': 'Menu with ordering',
     'Reserva por horas': 'Hourly booking', 'Disponibilidad': 'Availability', 'Ticket': 'Ticket',
     'Barbería con comparador antes/después, galería por estilos y planes de membresía mensual o anual.':
       'Barbershop with a before/after slider, a gallery by style and monthly or yearly memberships.',
