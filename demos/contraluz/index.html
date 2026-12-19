@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contraluz Estudio · Fotografía de retrato, bodas y marcas en Santo Domingo (demo)</title>
+<meta name="description" content="Demo de SDM Web Studio: página para estudio de fotografía con galería filtrable, paquetes con precio y reserva de sesión.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#121110;--night-2:#1b1a18;--bone:#ecE9e2;--amber:#f2a516;--amber-d:#c97f00;--grey:#8b867d;--line:rgba(236,233,226,.14);
+  --sans:'Archivo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;mix-blend-mode:difference;color:#fff}
+.brand{font-weight:900;font-stretch:125%;letter-spacing:-.02em;text-decoration:none;font-size:18px}
+.brand sup{font-size:.5em;font-weight:500}
+.nav nav{display:flex;gap:26px}
+.nav nav a{text-decoration:none;font-family:var(--mono);font-size:12.5px}
+.layer{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;color:var(--bone);transition:opacity .3s}
+
+/* depth hero */
+.depth{height:420vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;perspective-origin:50% 45%}
+.field{position:absolute;inset:0;transform-style:preserve-3d}
+.shot{position:absolute;left:50%;top:46%;transform-style:preserve-3d;will-change:transform,opacity}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .n{position:absolute;left:8px;top:6px;font-family:var(--mono);font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
+.word{position:absolute;left:0;right:0;bottom:-2vw;text-align:center;font-weight:900;font-stretch:125%;font-size:15.6vw;line-height:.8;letter-spacing:-.045em;color:var(--amber);will-change:filter,opacity,transform;pointer-events:none}
+.word sup{font-size:.18em;vertical-align:top;position:relative;top:.4em;letter-spacing:0}
+.hero-meta{position:absolute;left:28px;right:28px;bottom:19vw;display:flex;justify-content:space-between;align-items:end;gap:20px;color:#bdb7ac;pointer-events:none}
+.hero-meta p{max-width:330px;text-transform:uppercase}
+.hero-meta .r{text-align:right;text-transform:uppercase}
+.hint{position:absolute;right:28px;top:50%;color:#bdb7ac}
+
+/* manifesto */
+.light{background:var(--bone);color:var(--night)}
+.sec-head{display:flex;justify-content:space-between;padding:120px 0 70px;color:#5d5850}
+.manifesto h2{font-size:clamp(44px,7.2vw,118px);font-weight:800;line-height:.98;letter-spacing:-.035em;max-width:16ch}
+.manifesto h2 em{font-style:normal;color:var(--amber-d)}
+.manifesto .cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:80px 0 130px;align-items:start}
+.manifesto p{font-size:20px;max-width:44ch;color:#3c3832}
+.disc{list-style:none;border-top:1.5px solid var(--night)}
+.disc li{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid #cfcac0;font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.02em}
+.disc li span{font-family:var(--mono);font-size:13px;font-weight:400;color:#6b665d;letter-spacing:0}
+
+/* work */
+.work{padding-bottom:130px}
+.work .sec-head{color:var(--grey)}
+.work-top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.work h2{font-size:clamp(48px,7vw,110px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);color:var(--bone);padding:10px 16px;border-radius:999px;font-family:var(--mono);font-size:12.5px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{position:relative;cursor:pointer;background:none;border:0;color:inherit;text-align:left;padding:0}
+.card .ph{overflow:hidden;background:var(--night-2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.25)}
+.card:hover img{transform:scale(1.04);filter:none}
+.card .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.card .meta span{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--grey);padding-top:5px}
+.card.hide{display:none}
+.c1{grid-column:span 7}.c1 .ph{aspect-ratio:4/3}
+.c2{grid-column:span 5}.c2 .ph{aspect-ratio:4/5}
+.c3{grid-column:span 4}.c3 .ph{aspect-ratio:3/4}
+.c4{grid-column:span 8}.c4 .ph{aspect-ratio:16/10}
+
+/* packages */
+.pk{padding:0 0 130px}
+.pk h2{font-size:clamp(44px,6vw,96px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:50px}
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.pkg{padding:34px 30px 34px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.pkg+.pkg{padding-left:30px}
+.pkg:last-child{border-right:0}
+.pkg h3{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pkg .price{font-size:52px;font-weight:900;font-stretch:110%;letter-spacing:-.03em;line-height:1}
+.pkg .price small{font-size:15px;font-weight:500;color:var(--grey);letter-spacing:0;font-stretch:100%}
+.pkg ul{list-style:none;color:#c8c2b7;display:grid;gap:8px;flex:1}
+.pkg li:before{content:"— ";color:var(--amber)}
+.pkg.star{background:linear-gradient(180deg,rgba(242,165,22,.09),transparent 70%)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;font-family:var(--mono);font-size:13px;text-decoration:none;border:1px solid var(--bone);background:none;color:var(--bone);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn.solid{background:var(--amber);border-color:var(--amber);color:var(--night)}
+
+/* process */
+.proc .sec-head{color:#5d5850}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-bottom:130px}
+.step{border-top:1.5px solid var(--night);padding-top:18px}
+.step b{display:block;font-size:64px;font-weight:900;font-stretch:125%;line-height:1;letter-spacing:-.04em;color:var(--amber-d)}
+.step h3{font-size:26px;font-weight:800;margin:14px 0 8px;letter-spacing:-.02em}
+.step p{color:#4a463f}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;padding:0 0 130px;align-items:end}
+.stats h3{font-size:clamp(30px,3.4vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.stats div b{display:block;font-size:clamp(54px,6vw,92px);font-weight:900;font-stretch:115%;letter-spacing:-.04em;line-height:1}
+.stats div span{color:#5d5850}
+
+/* voices */
+.voices{padding:130px 0}
+.voice{display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:start;min-height:220px}
+.voice blockquote{font-size:clamp(30px,3.6vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.voice blockquote:before{content:"“";color:var(--amber)}
+.voice cite{font-style:normal;color:var(--grey)}
+.vnav{display:flex;gap:10px;margin-top:30px}
+.vnav button{background:none;border:1px solid var(--line);color:var(--bone);width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:18px}
+
+/* booking */
+.book{padding:130px 0;border-top:1px solid var(--line)}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.book h2{font-size:clamp(52px,7.5vw,124px);font-weight:900;font-stretch:115%;letter-spacing:-.045em;line-height:.9}
+.book h2 em{font-style:normal;color:var(--amber)}
+.contact{margin-top:40px;display:grid;gap:6px;color:#c8c2b7}
+form{display:grid;gap:22px}
+.field-l{display:grid;gap:8px;font-family:var(--mono);font-size:12px;color:var(--grey);text-transform:uppercase}
+input,select,textarea{background:none;border:0;border-bottom:1px solid #4a4741;color:var(--bone);font:500 20px var(--sans);padding:8px 0;border-radius:0}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--amber)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:none;border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:10px 16px;font:600 15px var(--sans);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--bone);color:var(--night)}
+.sum{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.sum b{font-size:32px;font-weight:900;font-stretch:110%}
+.ok{display:none;border:1px solid var(--amber);padding:34px;border-radius:4px}
+.ok.show{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.ok h3{font-size:42px;font-weight:900;font-stretch:115%;letter-spacing:-.03em;margin:10px 0}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,9,.94);display:none;place-items:center;padding:4vw}
+.lb.open{display:grid}
+.lb img{max-height:80vh;max-width:90vw;object-fit:contain}
+.lb p{margin-top:14px;text-align:center}
+.lb button{position:absolute;top:20px;right:24px;background:none;border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:10px 16px;font-family:var(--mono);cursor:pointer}
+
+footer{padding:60px 0 24px;border-top:1px solid var(--line);overflow:hidden}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--grey)}
+.fword{font-weight:900;font-stretch:125%;font-size:15.6vw;letter-spacing:-.045em;line-height:.8;text-align:center;color:#26241f;margin-top:40px;user-select:none}
+.demo-badge{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--bone);color:var(--night);font:500 12px var(--mono);padding:8px 14px;border-radius:999px;text-decoration:none}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav nav{display:none}
+  .manifesto .cols,.voice,.book .wrap{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:1fr 1fr}
+  .c1,.c2,.c3,.c4{grid-column:span 1}
+  .c1 .ph,.c2 .ph,.c3 .ph,.c4 .ph{aspect-ratio:3/4}
+  .pk-grid{grid-template-columns:1fr}
+  .pkg,.pkg+.pkg{padding:30px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats h3{grid-column:1/-1}
+  .hero-meta{bottom:24vw;flex-direction:column;align-items:flex-start}
+  .hero-meta .r{text-align:left}
+  .hint{display:none}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .layer{display:none}
+  .demo-badge{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav"><a class="brand" href="#">CONTRALUZ<sup>®</sup></a><nav><a href="#trabajo">Trabajo</a><a href="#paquetes">Paquetes</a><a href="#proceso">Proceso</a><a href="#reservar">Reservar</a></nav></header>
+<div class="layer mono" id="layer" aria-hidden="true">CAPA 01 / 05</div>
+
+<section class="depth" id="top">
+  <div class="stage">
+    <div class="field" id="field"></div>
+    <div class="word" id="word" aria-label="Contraluz Estudio">CONTRALUZ<sup>®</sup></div>
+    <div class="hero-meta mono"><p>Contraluz es un estudio de retrato, bodas y fotografía de marca. Esperamos a que aparezca la luz… y lo verdadero.</p><div class="r">Santo Domingo, RD · © 2026<br>18.4861 N / 69.9312 W</div></div>
+    <div class="hint mono" aria-hidden="true">(BAJA)</div>
+  </div>
+</section>
+
+<section class="light manifesto"><div class="wrap">
+  <div class="sec-head mono"><span>(A)</span><span>MANIFIESTO</span><span>DESDE 2016</span></div>
+  <h2 class="rv">Cualquiera toma una foto. Nosotros esperamos a que llegue la <em>luz.</em></h2>
+  <div class="cols">
+    <p class="rv">Trabajamos despacio, con luz natural y con personas que tienen algo que contar. Una sesión con nosotros es una conversación: primero te conocemos, después buscamos el lugar y la hora en que la luz te favorece, y al final entregamos solo las fotos que aguantan impresas en grande.</p>
+    <ul class="disc rv"><li>Retratos <span>personas · familias · perfiles</span></li><li>Bodas <span>civil · iglesia · destino</span></li><li>Marcas <span>producto · campañas · menú</span></li><li>Eventos <span>lanzamientos · cumpleaños</span></li></ul>
+  </div>
+</div></section>
+
+<section class="work" id="trabajo"><div class="wrap">
+  <div class="sec-head mono"><span>(B)</span><span>TRABAJO SELECCIONADO</span><span id="count">10 PROYECTOS</span></div>
+  <div class="work-top"><h2 class="rv">Trabajo<br>reciente</h2>
+    <div class="filters" id="filters"><button aria-pressed="true" data-f="all">Todo</button><button aria-pressed="false" data-f="retratos">Retratos</button><button aria-pressed="false" data-f="bodas">Bodas</button><button aria-pressed="false" data-f="marcas">Marcas</button><button aria-pressed="false" data-f="eventos">Eventos</button></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="pk" id="paquetes"><div class="wrap">
+  <div class="sec-head mono" style="color:var(--grey)"><span>(C)</span><span>PAQUETES</span><span>PRECIOS EN RD$</span></div>
+  <h2 class="rv">Elige tu sesión</h2>
+  <div class="pk-grid">
+    <div class="pkg rv"><span class="mono" style="color:var(--grey)">RETRATO</span><h3>Sesión de retrato</h3><div class="price">RD$6,500 <small>/ sesión</small></div><ul><li>1 hora en estudio o exteriores</li><li>2 cambios de ropa</li><li>15 fotos editadas en alta</li><li>Entrega en 5 días</li></ul><a href="#reservar" class="btn" data-pick="Sesión de retrato">Reservar retrato</a></div>
+    <div class="pkg star rv"><span class="mono" style="color:var(--amber)">MÁS PEDIDO · MARCAS</span><h3>Foto de marca</h3><div class="price">RD$12,000 <small>/ medio día</small></div><ul><li>Producto, equipo y local</li><li>Fondo y luces de estudio</li><li>40 fotos listas para redes y web</li><li>Recortes para Instagram y menú</li></ul><a href="#reservar" class="btn solid" data-pick="Foto de marca">Reservar marca</a></div>
+    <div class="pkg rv"><span class="mono" style="color:var(--grey)">BODAS</span><h3>Boda completa</h3><div class="price">RD$45,000 <small>desde</small></div><ul><li>Preparativos, ceremonia y fiesta</li><li>2 fotógrafos</li><li>Galería en línea para invitados</li><li>Álbum impreso 30×30</li></ul><a href="#reservar" class="btn" data-pick="Boda completa">Reservar boda</a></div>
+  </div>
+</div></section>
+
+<section class="light proc" id="proceso"><div class="wrap">
+  <div class="sec-head mono"><span>(D)</span><span>PROCESO</span><span>CUATRO PASOS</span></div>
+  <div class="steps">
+    <div class="step rv"><b>01</b><h3>Conversación</h3><p>Una llamada o café para entender qué quieres contar y para qué vas a usar las fotos.</p></div>
+    <div class="step rv"><b>02</b><h3>Lugar y luz</h3><p>Elegimos la locación y la hora: la Zona Colonial al atardecer, la playa temprano o el estudio.</p></div>
+    <div class="step rv"><b>03</b><h3>La sesión</h3><p>Sin prisa y sin poses forzadas. Te guiamos para que te veas como eres.</p></div>
+    <div class="step rv"><b>04</b><h3>Edición y entrega</h3><p>Color, retoque y una galería privada para descargar. Impresiones si las quieres.</p></div>
+  </div>
+  <div class="stats">
+    <h3 class="rv">Fundado en 2016 por Camila Reyes. Pequeño a propósito.</h3>
+    <div class="rv"><b>10</b><span>años de oficio</span></div>
+    <div class="rv"><b>480+</b><span>sesiones</span></div>
+    <div class="rv"><b>96</b><span>bodas</span></div>
+  </div>
+</div></section>
+
+<section class="voices"><div class="wrap">
+  <div class="sec-head mono" style="color:var(--grey);padding-top:0"><span>(E)</span><span>LO QUE DICEN</span><span id="vn">01 / 03</span></div>
+  <div class="voice"><cite class="mono" id="vc"></cite><div><blockquote id="vq"></blockquote><div class="vnav"><button id="vp" aria-label="Anterior">←</button><button id="vx" aria-label="Siguiente">→</button></div></div></div>
+</div></section>
+
+<section class="book" id="reservar"><div class="wrap">
+  <div>
+    <div class="mono" style="color:var(--grey);margin-bottom:24px">(F) RESERVA</div>
+    <h2>Hagamos algo <em>que dure.</em></h2>
+    <div class="contact mono"><span>Calle Arzobispo Meriño 158, Zona Colonial</span><span>hola@contraluz.do · 809-555-0177</span><span>Instagram · TikTok · Behance</span></div>
+  </div>
+  <div>
+    <form id="bf">
+      <label class="field-l">Paquete<div class="chips" id="pkgs"></div></label>
+      <div class="two"><label class="field-l">Nombre<input id="bn" required placeholder="Tu nombre"></label><label class="field-l">WhatsApp<input id="bt" required placeholder="829-000-0000" inputmode="tel"></label></div>
+      <div class="two"><label class="field-l">Fecha<input id="bd" type="date" required></label><label class="field-l">Horario<select id="bh"><option>Mañana · luz suave</option><option>Mediodía · estudio</option><option>Atardecer · hora dorada</option></select></label></div>
+      <label class="field-l">Cuéntanos la idea<input id="bi" placeholder="Retratos para mi marca personal…"></label>
+      <div class="sum"><span class="mono" style="color:var(--grey)">TOTAL ESTIMADO</span><b id="bp">RD$6,500</b></div>
+      <button class="btn solid" type="submit">Reservar fecha</button>
+    </form>
+    <div class="ok" id="ok" role="status"><span class="mono" style="color:var(--amber)">FECHA APARTADA</span><h3 id="okn"></h3><p id="oki" style="color:#c8c2b7"></p><p class="mono" id="okc" style="margin-top:18px;color:var(--grey)"></p><button class="btn" id="okb" style="margin-top:24px">Reservar otra</button></div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap mono"><span>© 2026 Contraluz Estudio · Negocio de demostración</span><span>Fotos: Unsplash · Página hecha por <a href="https://sdmwebstudio.com">SDM Web Studio</a></span><a href="#top">Volver arriba ↑</a></div>
+  <div class="fword" aria-hidden="true">CONTRALUZ</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button id="lbx">CERRAR ×</button><div><img id="lbi" alt=""><p class="mono" id="lbt"></p></div></div>
+<a class="demo-badge" href="https://sdmwebstudio.com">Demo por SDM Web Studio</a>
+
+<script>
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+/* ---------- depth field ---------- */
+const SHOTS=[
+ ['1520529277867-dbf8c5e0b340',-330,40,230,300,0],['1453413453658-27fec8f43f29',300,-10,330,220,-250],['1506863530036-1efeddceb993',-40,-150,150,200,-500],
+ ['1520854221256-17451cc331bf',140,120,170,230,-700],['1555655139-6098ba690004',-420,-40,280,360,-950],['1493515322954-4fa727e97985',360,90,260,180,-1150],
+ ['1587397845856-e6cf49176c70',-120,110,160,210,-1400],['1606216794079-73f85bbd57d5',200,-140,220,290,-1650],['1695049999693-bf4f95cfae6e',-280,-160,190,250,-1900],
+ ['1508186225823-0963cf9ab0de',60,20,260,340,-2150],['1517328894681-0f5dfabd463c',-380,130,300,200,-2400],['1496203695688-3b8985780d6a',330,-80,200,270,-2650]
+];
+const field=document.getElementById('field');
+const shots=SHOTS.map(([id,x,y,w,h,z],i)=>{const d=document.createElement('div');d.className='shot';d.style.width=w+'px';d.style.height=h+'px';
+  d.innerHTML=`<img src="${U(id,700)}" alt="" ${i>5?'loading="lazy"':''}><span class="n">(${String(i+1).padStart(2,'0')})</span>`;field.appendChild(d);return {d,x,y,z}});
+const word=document.getElementById('word'),layer=document.getElementById('layer'),depth=document.querySelector('.depth');
+const TRAVEL=3000;let ticking=false;
+function frame(){ticking=false;const r=depth.getBoundingClientRect();const total=depth.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/total));
+  const sx=Math.min(1,innerWidth/1300);
+  shots.forEach(s=>{const z=s.z+p*TRAVEL;const o=z>650?Math.max(0,1-(z-650)/250):Math.min(1,(z+2900)/500);
+    s.d.style.transform=`translate(-50%,-50%) translate3d(${s.x*sx}px,${s.y*Math.max(.7,sx)}px,${z}px) scale(${Math.max(.55,sx)})`;s.d.style.opacity=o;s.d.style.visibility=o<=0.01?'hidden':'visible'});
+  word.style.filter=`blur(${Math.min(14,p*40)}px)`;word.style.opacity=1-Math.min(.75,p*2);word.style.transform=`scale(${1+p*.12})`;
+  const L=Math.min(5,1+Math.floor(p*5));layer.textContent=`CAPA ${String(L).padStart(2,'0')} / 05`;layer.style.opacity=r.bottom>innerHeight*.5?1:0}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+/* ---------- work grid ---------- */
+const WORK=[
+ ['Malecón al amanecer','retratos',2026,'1520529277867-dbf8c5e0b340','c1'],['Sí, en Altos de Chavón','bodas',2026,'1520854221256-17451cc331bf','c2'],
+ ['Perfume Ámbar','marcas',2025,'1695049999693-bf4f95cfae6e','c3'],['Noche en El Conde','eventos',2025,'1517328894681-0f5dfabd463c','c4'],
+ ['Retrato en blanco y negro','retratos',2025,'1506863530036-1efeddceb993','c2'],['Boda en la playa','bodas',2025,'1606216794074-735e91aa2c92','c1'],
+ ['Reloj de autor','marcas',2024,'1634206641983-4ab6984adbab','c4'],['Manos que se buscan','bodas',2024,'1621801306185-8c0ccf9c8eb8','c3'],
+ ['Mirada','retratos',2024,'1555655139-6098ba690004','c3'],['Lanzamiento en la ciudad','eventos',2024,'1493515322954-4fa727e97985','c4']];
+const grid=document.getElementById('grid');
+grid.innerHTML=WORK.map(([t,c,y,id,k],i)=>`<button class="card ${k} rv" data-c="${c}" data-i="${i}"><div class="ph"><img src="${U(id,1100)}" alt="${t}" loading="lazy"></div><div class="meta">${t}<span>${c.toUpperCase()} · ${y}</span></div></button>`).join('');
+document.getElementById('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+  [...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;
+  grid.querySelectorAll('.card').forEach(c=>{const on=f==='all'||c.dataset.c===f;c.classList.toggle('hide',!on);if(on){n++;c.classList.add('in')}});
+  document.getElementById('count').textContent=`${n} PROYECTO${n===1?'':'S'}`};
+const lb=document.getElementById('lb');
+grid.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const w=WORK[+c.dataset.i];document.getElementById('lbi').src=U(w[3],1800);document.getElementById('lbi').alt=w[0];document.getElementById('lbt').textContent=`${w[0]} — ${w[1].toUpperCase()} · ${w[2]}`;lb.classList.add('open');document.getElementById('lbx').focus()};
+const closeLb=()=>lb.classList.remove('open');document.getElementById('lbx').onclick=closeLb;lb.onclick=e=>{if(e.target===lb)closeLb()};addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+/* ---------- voices ---------- */
+const V=[['Nunca me había visto así en una foto: tranquila y segura. Ahora las uso en todo, desde LinkedIn hasta mi tarjeta.','Laura Méndez · Abogada'],['Nos entregaron las fotos de la boda en una semana y lloramos viendo la galería. Cada invitado encontró las suyas.','Ana y Carlos · Boda en Altos de Chavón'],['Las fotos de producto duplicaron los mensajes de nuestra tienda en Instagram. Se ven de revista.','Rafael Gómez · Ámbar Perfumería']];
+let vi=0;function showV(){document.getElementById('vq').textContent=V[vi][0];document.getElementById('vc').textContent=V[vi][1];document.getElementById('vn').textContent=`${String(vi+1).padStart(2,'0')} / 03`}
+document.getElementById('vp').onclick=()=>{vi=(vi+2)%3;showV()};document.getElementById('vx').onclick=()=>{vi=(vi+1)%3;showV()};showV();
+/* ---------- booking ---------- */
+const P={'Sesión de retrato':6500,'Foto de marca':12000,'Boda completa':45000,'Evento (por hora)':5000};let pick='Sesión de retrato';
+const pk=document.getElementById('pkgs');pk.innerHTML=Object.keys(P).map(k=>`<button type="button" aria-pressed="${k===pick}">${k}</button>`).join('');
+function setPick(k){pick=k;[...pk.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));document.getElementById('bp').textContent='RD$'+P[k].toLocaleString('en-US')+(k==='Boda completa'?' +':'')}
+pk.onclick=e=>{const b=e.target.closest('button');if(b)setPick(b.textContent)};
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>setPick(a.dataset.pick)));
+const bd=document.getElementById('bd');const d=new Date();d.setDate(d.getDate()+7);bd.value=d.toISOString().slice(0,10);bd.min=new Date().toISOString().slice(0,10);
+document.getElementById('bf').onsubmit=e=>{e.preventDefault();const day=new Date(bd.value+'T12:00').toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('okn').textContent='Gracias, '+document.getElementById('bn').value.split(' ')[0]+'.';
+  document.getElementById('oki').textContent=`${pick} · ${day} · ${document.getElementById('bh').value}. Te escribimos por WhatsApp para confirmar los detalles y el depósito.`;
+  document.getElementById('okc').textContent='CÓDIGO CTZ-'+Math.floor(1000+Math.random()*9000);document.getElementById('bf').style.display='none';document.getElementById('ok').classList.add('show')};
+document.getElementById('okb').onclick=()=>{document.getElementById('ok').classList.remove('show');document.getElementById('bf').style.display=''};
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
