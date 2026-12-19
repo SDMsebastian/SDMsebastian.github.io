@@ -92,6 +92,9 @@
     'Estudios creativos': 'Creative studios', 'Carrusel de casos': 'Case carousel', 'Servicios': 'Services', 'Formulario': 'Form',
     'Café con cuatro sucursales: fichas que cambian la bebida y el color de la portada, menú con filtros y pedido para recoger sin fila.': 'Coffee bar with four locations: tiles that swap the drink and hero color, a filterable menu and skip-the-line pickup orders.',
     'Portada interactiva': 'Interactive hero', 'Pedir antes': 'Order ahead', 'Sucursales': 'Locations',
+    'Salón y spa con servicios y precios que se suman a la cita, reserva por estilista, día y hora, y antes y después.': 'Salon and spa with priced services that add up into the booking, booking by stylist, day and time, and a before-and-after slider.',
+    'Centro médico con citas en tres pasos, seguros aceptados con su cobertura, médicos, horario y emergencias.': 'Medical center with three-step appointments, accepted insurers and their coverage, doctors, hours and emergencies.',
+    'Antes y después': 'Before and after', 'Precios': 'Prices', 'Citas en línea': 'Online appointments', 'Seguros': 'Insurance', 'Especialidades': 'Specialties',
     'Reserva por horas': 'Hourly booking', 'Disponibilidad': 'Availability', 'Ticket': 'Ticket',
     'Barbería con comparador antes/después, galería por estilos y planes de membresía mensual o anual.':
       'Barbershop with a before/after slider, a gallery by style and monthly or yearly memberships.',
