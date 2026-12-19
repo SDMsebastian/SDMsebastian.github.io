@@ -95,6 +95,12 @@
     'Salón y spa con servicios y precios que se suman a la cita, reserva por estilista, día y hora, y antes y después.': 'Salon and spa with priced services that add up into the booking, booking by stylist, day and time, and a before-and-after slider.',
     'Centro médico con citas en tres pasos, seguros aceptados con su cobertura, médicos, horario y emergencias.': 'Medical center with three-step appointments, accepted insurers and their coverage, doctors, hours and emergencies.',
     'Antes y después': 'Before and after', 'Precios': 'Prices', 'Citas en línea': 'Online appointments', 'Seguros': 'Insurance', 'Especialidades': 'Specialties',
+    'Barbería con servicios y precios que se suman a la cita, reserva por barbero, día y hora, galería de trabajos y membresía.': 'Barbershop with priced services that add up into the booking, booking by barber, day and time, a work gallery and a membership.',
+    'Hotel boutique frente al mar: buscador de fechas, habitaciones con el total de la estadía y ventajas de reservar directo.': 'Beachfront boutique hotel: date search, rooms with the full stay total and the perks of booking direct.',
+    'Rooftop con cuenta regresiva del evento, carta de cócteles, plan de la semana y plano para elegir tu mesa.': 'Rooftop bar with an event countdown, cocktail menu, weekly lineup and a floor plan to pick your table.',
+    'Cocina dominicana con plato del día, menú por categorías, pedido para llevar o delivery por WhatsApp y reserva de mesa.': 'Dominican kitchen with a dish of the day, menu by category, pickup or delivery orders via WhatsApp and table booking.',
+    'Tienda de tenis y ropa con filtros, tallas, favoritos, inicio de sesión con Google y carrito con envío gratis.': 'Sneaker and apparel store with filters, sizes, favorites, Google sign-in and a cart with free shipping.',
+    'Membresía': 'Membership', 'Reserva directa': 'Direct booking', 'Pedidos': 'Orders', 'Inicio de sesión': 'Sign-in', 'Filtros': 'Filters',
     'Reserva por horas': 'Hourly booking', 'Disponibilidad': 'Availability', 'Ticket': 'Ticket',
     'Barbería con comparador antes/después, galería por estilos y planes de membresía mensual o anual.':
       'Barbershop with a before/after slider, a gallery by style and monthly or yearly memberships.',
