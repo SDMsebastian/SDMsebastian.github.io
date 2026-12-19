@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molienda Café · Café y brunch en la Zona Colonial (demo)</title>
+<meta name="description" content="Demo de SDM Web Studio: página para cafetería con menú por categorías, pedido para recoger y reserva de mesa.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#22150f; --wine:#5b1d24; --wine-2:#7a2a31; --oat:#f1e8da; --paper:#faf6ef; --brass:#c79a55; --ink:#22150f; --muted:#7a6a5d;
+  --display:'Anton',Impact,sans-serif; --body:'DM Sans',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+.it{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font:700 15px var(--body);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wine{background:var(--wine);color:var(--oat)}
+.btn-wine:hover{background:var(--wine-2)}
+.btn-oat{background:var(--oat);color:var(--espresso)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* top bar */
+.topbar{background:var(--espresso);color:#d9cbb8;font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.topbar b{color:var(--oat);font-weight:500}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e6dccb}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--display);font-size:30px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--wine);display:grid;place-items:center}
+.logo i:after{content:"";width:9px;height:15px;border-radius:50%;border:2.5px solid var(--oat);border-left-color:transparent;transform:rotate(25deg)}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.8}
+.nav ul a:hover{opacity:1}
+.nav .btn{padding:12px 22px;font-size:13px}
+.cart-pill{position:relative;margin-right:10px;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;font:700 13px var(--body);cursor:pointer}
+.cart-pill span{background:var(--wine);color:var(--oat);border-radius:999px;padding:1px 8px;margin-left:6px}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 112px);display:grid;align-items:end;color:var(--oat);overflow:hidden;background:var(--espresso)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,21,15,.15) 20%,rgba(34,21,15,.82) 88%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(64px,11.5vw,184px);max-width:12ch}
+.hero h1 .it{font-size:.62em;display:block;margin-top:.08em}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero p{max-width:440px;font-size:19px;color:#eadfcd}
+.stamp{position:absolute;right:6%;top:12%;z-index:2;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;animation:spin 22s linear infinite}
+.stamp svg{width:100%;height:100%}
+.stamp b{position:absolute;font-family:var(--display);font-size:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* story */
+section{padding:120px 0}
+.story .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.story h2{font-size:clamp(46px,6vw,88px)}
+.story p{color:var(--muted);margin-top:24px;max-width:52ch}
+.story .pic{position:relative}
+.story .pic img{border-radius:220px 220px 18px 18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.story .pic .tag{position:absolute;left:-30px;bottom:40px;background:var(--wine);color:var(--oat);padding:18px 22px;border-radius:14px;font-size:14px;max-width:210px;box-shadow:0 20px 40px -20px rgba(34,21,15,.6)}
+.story .pic .tag b{font-family:var(--display);font-size:34px;font-weight:400;display:block;line-height:1}
+.facts{display:flex;gap:28px 40px;margin-top:36px;flex-wrap:wrap}
+.facts div{border-top:1.5px solid var(--ink);padding-top:12px}
+.facts b{font-family:var(--display);font-size:42px;font-weight:400;display:block;line-height:1}
+.facts span{font-size:14px;color:var(--muted)}
+
+/* strip */
+.strip{padding:0;overflow:hidden;background:var(--espresso)}
+.strip-track{display:flex;gap:14px;padding:14px 0;width:max-content;animation:slide 48s linear infinite}
+.strip img{height:300px;width:420px;object-fit:cover;border-radius:12px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.strip:hover .strip-track{animation-play-state:paused}
+
+/* menu */
+.menu{background:var(--oat)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.menu h2{font-size:clamp(46px,6vw,88px)}
+.tabs{display:flex;gap:8px;background:var(--paper);padding:6px;border-radius:999px}
+.tabs button{border:0;background:none;padding:11px 22px;border-radius:999px;font:700 14px var(--body);cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--espresso);color:var(--oat)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.item{background:var(--paper);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .5s}
+.item:hover img{transform:scale(1.04)}
+.item .ph{overflow:hidden}
+.item .bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.item h3{font-size:30px}
+.item p{color:var(--muted);font-size:15px;margin:6px 0 18px;flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:var(--display);font-size:26px;color:var(--wine)}
+.add{border:0;background:var(--espresso);color:var(--oat);width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer;transition:transform .2s,background .2s}
+.add:hover{background:var(--wine);transform:rotate(90deg)}
+.add.ok{background:#2f6b3a}
+
+/* gallery */
+.gal h2{font-size:clamp(42px,5.4vw,80px);max-width:14ch;margin-bottom:44px}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.mosaic .t{grid-row:span 2}
+.mosaic .w{grid-column:span 2}
+
+/* visit */
+.visit{background:var(--wine);color:var(--oat)}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.visit h2{font-size:clamp(46px,6vw,92px)}
+.hours{margin-top:34px;display:grid;gap:12px;max-width:440px}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,232,218,.25);padding-bottom:10px}
+.hours .now{color:var(--brass);font-weight:700}
+.map{border-radius:20px;overflow:hidden;aspect-ratio:1/1;background:#4a171d;position:relative}
+.map svg{width:100%;height:100%}
+.pin{position:absolute;left:52%;top:47%;transform:translate(-50%,-100%);background:var(--oat);color:var(--espresso);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 14px 30px -10px #000}
+.pin:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--oat);border-bottom:0}
+
+/* quote */
+.quote{text-align:center}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.6vw,64px);line-height:1.15;max-width:20ch;margin:0 auto}
+.quote cite{display:block;margin-top:26px;font-style:normal;font-size:15px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:30px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#d6c8b3;cursor:pointer}
+.dots button[aria-current=true]{background:var(--wine);width:28px;border-radius:6px}
+
+/* reserve */
+.reserve{background:var(--espresso);color:var(--oat);position:relative;overflow:hidden}
+.reserve .bg{position:absolute;inset:0;opacity:.28}
+.reserve .bg img{width:100%;height:100%;object-fit:cover}
+.reserve .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.reserve h2{font-size:clamp(52px,7vw,110px)}
+form.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:32px;display:grid;gap:16px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:grid;gap:6px}
+input,select{font:500 16px var(--body);padding:13px 14px;border-radius:10px;border:1.5px solid #ddd0bd;background:#fff;color:var(--ink)}
+.people{display:flex;gap:8px}
+.people button{flex:1;padding:12px 0;border-radius:10px;border:1.5px solid #ddd0bd;background:#fff;font:700 15px var(--body);cursor:pointer}
+.people button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--oat)}
+.ticket{display:none;background:var(--paper);color:var(--ink);border-radius:22px;padding:34px;text-align:center}
+.ticket.show{display:block;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.ticket h3{font-size:44px;margin:12px 0}
+.ticket .code{font-family:var(--display);font-size:30px;color:var(--wine);letter-spacing:.08em}
+
+/* cart drawer */
+.drawer{visibility:hidden;position:fixed;right:20px;bottom:20px;z-index:60;width:min(380px,calc(100vw - 40px));background:var(--paper);border-radius:20px;box-shadow:0 30px 60px -20px rgba(34,21,15,.5);padding:22px;transform:translateY(calc(100% + 60px));transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.drawer.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.drawer h3{font-size:28px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3 button{background:none;border:0;font-size:26px;cursor:pointer}
+.lines{margin:14px 0;display:grid;gap:10px;max-height:220px;overflow:auto}
+.line{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid #ccbca6;background:#fff;cursor:pointer;font-weight:700}
+.total{display:flex;justify-content:space-between;font-weight:700;border-top:1.5px solid var(--ink);padding-top:12px;margin-bottom:14px}
+.empty{color:var(--muted);font-size:15px;margin:14px 0}
+
+footer{background:#170e0a;color:#bfae98;padding:70px 0 30px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:var(--oat);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+.big-foot{font-family:var(--display);font-size:clamp(80px,17vw,260px);line-height:.85;color:#2c1c15;text-align:center;margin-top:50px;letter-spacing:.01em;user-select:none}
+.legal{max-width:1240px;margin:20px auto 0;padding:0 28px;display:flex;justify-content:space-between;font-size:13px;color:#8c7a66;flex-wrap:wrap;gap:10px}
+.demo-badge{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--espresso);color:var(--oat);font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none;opacity:.9}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .story .wrap,.visit .wrap,.reserve .wrap{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:1fr 1fr}
+  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .stamp{width:110px;height:110px;top:6%}
+  section{padding:84px 0}
+  .story .pic .tag{left:12px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .f2{grid-template-columns:1fr}
+  .strip img{height:200px;width:280px}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .topbar .addr{display:none}
+  .nav .btn{display:none}
+  .stamp,.demo-badge{display:none}
+  .facts b{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>Lun–Vie <b>7:00 AM – 8:00 PM</b> · Sáb–Dom <b>8:00 AM – 7:00 PM</b></span><span class="addr">Calle El Conde 214, Zona Colonial, Santo Domingo</span></div></div>
+
+<header class="nav"><div class="wrap">
+  <a href="#" class="logo"><i></i>Molienda</a>
+  <ul><li><a href="#historia">Historia</a></li><li><a href="#menu">Menú</a></li><li><a href="#visitanos">Visítanos</a></li><li><a href="#reservar">Reservar</a></li></ul>
+  <div><button class="cart-pill" id="cartBtn" aria-label="Ver pedido">Pedido<span id="cartCount">0</span></button><a href="#reservar" class="btn btn-wine">Reservar mesa</a></div>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=2000&q=75" alt="Interior de la cafetería con clientes y luz natural">
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><text font-family="DM Sans" font-weight="700" font-size="12.5" letter-spacing="3.2" fill="#f1e8da"><textPath href="#c">TOSTADO EN CASA · CAFÉ DOMINICANO · </textPath></text></svg><b>☕</b></div>
+  <div class="wrap">
+    <h1>Café que despierta<span class="it">y un brunch sin prisa</span></h1>
+    <div class="hero-row">
+      <p>Café de Jarabacoa tostado aquí mismo, brunch todo el día y dulces hechos cada mañana en la Zona Colonial.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#reservar" class="btn btn-oat">Reserva tu mesa</a><a href="#menu" class="btn btn-line">Ver el menú</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="historia"><div class="wrap">
+  <div class="rv">
+    <h2>Una historia detrás de <span class="it">cada taza</span></h2>
+    <p>Empezamos con una tostadora pequeña y un sueño grande: servir el café de nuestras montañas como se merece. Hoy somos el lugar del barrio para el cortadito de la mañana, el brunch del domingo y la conversación que se alarga.</p>
+    <div class="facts"><div><b>100%</b><span>café dominicano</span></div><div><b>Diario</b><span>pan y dulces del día</span></div><div><b>Wi-Fi</b><span>y enchufes en cada mesa</span></div></div>
+  </div>
+  <div class="pic rv"><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=1100&q=75" alt="Mesa de madera bajo bombillas colgantes" loading="lazy"><div class="tag"><b>Tostado aquí</b>Cada semana, en lotes pequeños, para que siempre esté fresco.</div></div>
+</div></section>
+
+<section class="strip" aria-label="Fotos del café"><div class="strip-track" id="strip"></div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+  <div class="menu-head rv"><h2>De nuestro <span class="it">menú</span></h2>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cafe">Café</button><button role="tab" aria-selected="false" data-tab="brunch">Brunch</button><button role="tab" aria-selected="false" data-tab="dulces">Dulces</button></div></div>
+  <div class="grid" id="grid"></div>
+  <p style="margin-top:28px;color:var(--muted);font-size:15px">Agrega lo que quieras y pídelo para recoger: te lo tenemos listo en 15 minutos.</p>
+</div></section>
+
+<section class="gal"><div class="wrap">
+  <h2 class="rv">El tipo de lugar donde te quedas <span class="it">un ratito más</span></h2>
+  <div class="mosaic rv">
+    <img class="t" src="https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?auto=format&fit=crop&w=800&q=70" alt="Salón con mesas y sillas" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1763647872237-c76e660cf38b?auto=format&fit=crop&w=700&q=70" alt="Café con arte latte y croissants" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1595913042842-0d0c5f687c78?auto=format&fit=crop&w=700&q=70" alt="Mesa de madera junto a la ventana" loading="lazy">
+    <img class="t" src="https://images.unsplash.com/photo-1565299543923-37dd37887442?auto=format&fit=crop&w=800&q=70" alt="Sirope sobre panqueques" loading="lazy">
+    <img class="w" src="https://images.unsplash.com/photo-1544031064-9de80864ade5?auto=format&fit=crop&w=1200&q=70" alt="Mesas de madera en un salón claro" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1667132096158-d0cb5118d171?auto=format&fit=crop&w=700&q=70" alt="Mesa con lámpara junto a la ventana" loading="lazy">
+  </div>
+</div></section>
+
+<section class="visit" id="visitanos"><div class="wrap">
+  <div class="rv">
+    <h2>Ven por un café. <span class="it" style="color:#e7c48d">Quédate un rato.</span></h2>
+    <div class="hours" id="hours"></div>
+    <p style="margin-top:26px;color:#e6d6c2">Calle El Conde 214, Zona Colonial, Santo Domingo · A dos cuadras del Parque Colón</p>
+    <a class="btn btn-oat" style="margin-top:26px" href="https://www.google.com/maps/search/?api=1&query=Calle+El+Conde+Zona+Colonial+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <div class="map rv" aria-label="Mapa ilustrado de la Zona Colonial">
+    <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#4a171d"/>
+      <g stroke="#6b2a31" stroke-width="14" fill="none"><path d="M0 120H400M0 250H400M0 330H400M90 0V400M210 0V400M320 0V400"/></g>
+      <g stroke="#7d353c" stroke-width="5" fill="none"><path d="M0 60H400M0 185H400M150 0V400M265 0V400"/></g>
+      <path d="M0 185H400" stroke="#c79a55" stroke-width="7"/>
+      <rect x="225" y="200" width="70" height="40" rx="6" fill="#5f6b3a"/><text x="260" y="224" font-family="DM Sans" font-size="11" fill="#f1e8da" text-anchor="middle">Parque Colón</text>
+      <text x="40" y="178" font-family="DM Sans" font-weight="700" font-size="12" fill="#e7c48d">CALLE EL CONDE</text>
+    </svg>
+    <div class="pin">Molienda Café</div>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap">
+  <blockquote id="q">“El cortadito de aquí me arruinó todos los demás cafés.”</blockquote>
+  <cite id="qc">Mariela R. · Viene todas las mañanas</cite>
+  <div class="dots" id="dots"></div>
+</div></section>
+
+<section class="reserve" id="reservar">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1583354608715-177553a4035e?auto=format&fit=crop&w=1600&q=60" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="rv"><p style="letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:#e7c48d">Guarda tu puesto</p><h2>Tu mesa te <span class="it" style="color:#e7c48d">está esperando</span></h2><p style="margin-top:20px;color:#d9cbb8;max-width:44ch">Reserva en segundos. Los domingos de brunch se llenan rápido.</p></div>
+    <div>
+      <form class="card" id="resForm">
+        <div class="f2"><label>Nombre<input id="rName" required placeholder="Tu nombre"></label><label>Teléfono<input id="rTel" required placeholder="809-000-0000" inputmode="tel"></label></div>
+        <div class="f2"><label>Día<input id="rDate" type="date" required></label><label>Hora<select id="rTime"></select></label></div>
+        <label>Personas<div class="people" id="people"></div></label>
+        <button class="btn btn-wine" type="submit" style="justify-content:center">Confirmar reserva</button>
+      </form>
+      <div class="ticket" id="ticket" role="status"><p style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Reserva confirmada</p><h3 id="tName">¡Te esperamos!</h3><p id="tInfo"></p><p class="code" id="tCode" style="margin-top:16px"></p><button class="btn btn-line" style="margin-top:20px" id="again">Hacer otra reserva</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#" style="color:var(--oat)"><i></i>Molienda</a><p style="margin-top:14px;max-width:30ch">Café dominicano tostado en casa, brunch y dulces del día en la Zona Colonial.</p></div>
+    <div><h4>Visítanos</h4><ul><li>Calle El Conde 214</li><li>Zona Colonial, Santo Domingo</li><li>809-555-0142</li></ul></div>
+    <div><h4>Horario</h4><ul><li>Lun–Vie 7:00 AM – 8:00 PM</li><li>Sáb–Dom 8:00 AM – 7:00 PM</li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
+  </div>
+  <div class="big-foot" aria-hidden="true">MOLIENDA</div>
+  <div class="legal"><span>© 2026 Molienda Café · Negocio de demostración</span><span>Fotos: Unsplash · Página hecha por <a href="https://sdmwebstudio.com" style="color:var(--oat)">SDM Web Studio</a></span></div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Tu pedido">
+  <h3>Tu pedido <button id="closeCart" aria-label="Cerrar">×</button></h3>
+  <div id="lines" class="lines"></div>
+  <div class="total"><span>Total</span><span id="total">RD$0</span></div>
+  <button class="btn btn-wine" id="checkout" style="width:100%;justify-content:center">Pedir para recoger</button>
+</aside>
+
+<a class="demo-badge" href="https://sdmwebstudio.com">Demo por SDM Web Studio</a>
+
+<script>
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+// strip
+const stripIds=['1515823662972-da6a2e4d3002','1613187869034-fa8e42b2ab1c','1721277000438-488066df7ac8','1528207776546-365bb710ee93','1579341560277-4dfaddaf6e98','1612366747681-e4ca6992b1e9','1627743914480-5c0a391767f0','1681218079567-35aef7c8e7e4'];
+document.getElementById('strip').innerHTML=[...stripIds,...stripIds].map((id,i)=>`<img src="${U(id,700)}" alt="" loading="${i<4?'eager':'lazy'}">`).join('');
+// menu
+const MENU={
+ cafe:[['Cortadito de la casa','Espresso con un toque de leche cremosa.',130,'1613187869034-fa8e42b2ab1c'],['Capuchino','Doble espresso, leche vaporizada y espuma sedosa.',190,'1763647872237-c76e660cf38b'],['Café de Jarabacoa','Colado del día, tueste medio, notas de cacao.',150,'1515823662972-da6a2e4d3002']],
+ brunch:[['Panqueques con frutos rojos','Torre de panqueques, frutos rojos y sirope.',495,'1612182062633-9ff3b3598e96'],['Tostada de aguacate','Pan de masa madre, aguacate, tomate y semillas.',420,'1612366747681-e4ca6992b1e9'],['Mangú del domingo','Con los tres golpes y cebolla encurtida.',450,'1565299543923-37dd37887442']],
+ dulces:[['Croissant de mantequilla','Hojaldrado, recién horneado cada mañana.',150,'1681072368184-a5a906887cf2'],['Cheesecake de fresa','Horneado, con compota de fresas de Constanza.',260,'1600326145552-327f74b9c189'],['Bizcocho de la casa','El de las celebraciones, por porción.',220,'1587339144367-f1cacbecac82']]
+};
+const cart={};const grid=document.getElementById('grid');
+const fmt=n=>'RD$'+n.toLocaleString('es-DO');
+function renderMenu(tab){grid.innerHTML=MENU[tab].map(([n,d,p,id])=>`<article class="item"><div class="ph"><img src="${U(id)}" alt="${n}" loading="lazy"></div><div class="bd"><h3>${n}</h3><p>${d}</p><div class="row"><span class="price">${fmt(p)}</span><button class="add" data-n="${n}" data-p="${p}" aria-label="Agregar ${n}">+</button></div></div></article>`).join('')}
+renderMenu('cafe');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderMenu(b.dataset.tab)});
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;cart[n]=cart[n]||{p:+b.dataset.p,q:0};cart[n].q++;b.classList.add('ok');b.textContent='✓';setTimeout(()=>{b.classList.remove('ok');b.textContent='+'},900);renderCart(true)});
+const drawer=document.getElementById('drawer');
+function renderCart(open){const ks=Object.keys(cart).filter(k=>cart[k].q>0);let t=0,c=0;
+ document.getElementById('lines').innerHTML=ks.length?ks.map(k=>{t+=cart[k].p*cart[k].q;c+=cart[k].q;return `<div class="line"><span>${k}</span><span class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar">−</button>${cart[k].q}<button data-k="${k}" data-d="1" aria-label="Agregar">+</button></span></div>`}).join(''):'<p class="empty">Aún no has agregado nada.</p>';
+ document.getElementById('total').textContent=fmt(t);document.getElementById('cartCount').textContent=c;if(open)drawer.classList.add('open')}
+document.getElementById('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.k].q+=+b.dataset.d;renderCart()});
+document.getElementById('cartBtn').onclick=()=>{renderCart();drawer.classList.toggle('open')};
+document.getElementById('closeCart').onclick=()=>drawer.classList.remove('open');
+document.getElementById('checkout').onclick=()=>{const c=+document.getElementById('cartCount').textContent;if(!c)return;
+ document.getElementById('lines').innerHTML='<p class="empty" style="color:#2f6b3a;font-weight:700">✓ ¡Pedido recibido! Estará listo para recoger en 15 minutos.</p>';for(const k in cart)cart[k].q=0;document.getElementById('cartCount').textContent=0;document.getElementById('total').textContent=fmt(0)};
+// hours
+const H=[['Lunes a viernes','7:00 AM – 8:00 PM',[1,2,3,4,5],7,20],['Sábado y domingo','8:00 AM – 7:00 PM',[0,6],8,19]];
+const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+document.getElementById('hours').innerHTML=H.map(([l,t,days,o,c])=>{const today=days.includes(d);const open=today&&h>=o&&h<c;return `<div class="${today?'now':''}"><span>${l}${today?(open?' · Abierto ahora':' · Cerrado ahora'):''}</span><span>${t}</span></div>`}).join('');
+// quotes
+const Q=[['“El cortadito de aquí me arruinó todos los demás cafés.”','Mariela R. · Viene todas las mañanas'],['“Vine a trabajar una hora y me quedé toda la tarde.”','José A. · Diseñador'],['“Los panqueques del domingo ya son tradición en mi casa.”','Familia Peña · Clientes desde el primer día']];
+let qi=0;const dots=document.getElementById('dots');dots.innerHTML=Q.map((_,i)=>`<button aria-label="Opinión ${i+1}" aria-current="${i===0}"></button>`).join('');
+function showQ(i){qi=i;document.getElementById('q').textContent=Q[i][0];document.getElementById('qc').textContent=Q[i][1];[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i))}
+[...dots.children].forEach((b,i)=>b.onclick=()=>showQ(i));setInterval(()=>showQ((qi+1)%Q.length),6000);
+// reservation
+const ppl=document.getElementById('people');let nP=2;ppl.innerHTML=[1,2,3,4,'5+'].map(n=>`<button type="button" aria-pressed="${n===2}">${n}</button>`).join('');
+ppl.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...ppl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));nP=b.textContent};
+const dt=document.getElementById('rDate');const tm=new Date();tm.setDate(tm.getDate()+1);dt.value=tm.toISOString().slice(0,10);dt.min=new Date().toISOString().slice(0,10);
+document.getElementById('rTime').innerHTML=['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','3:00 PM','5:00 PM','6:00 PM'].map(t=>`<option>${t}</option>`).join('');
+document.getElementById('resForm').onsubmit=e=>{e.preventDefault();const f=document.getElementById('resForm'),t=document.getElementById('ticket');
+ const day=new Date(dt.value+'T12:00').toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('tName').textContent='¡Te esperamos, '+document.getElementById('rName').value.split(' ')[0]+'!';
+ document.getElementById('tInfo').textContent=`Mesa para ${nP} · ${day} a las ${document.getElementById('rTime').value}`;
+ document.getElementById('tCode').textContent='MOL-'+Math.floor(1000+Math.random()*9000);f.style.display='none';t.classList.add('show')};
+document.getElementById('again').onclick=()=>{document.getElementById('ticket').classList.remove('show');document.getElementById('resForm').style.display=''};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
