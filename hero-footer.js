@@ -112,3 +112,67 @@
   new MutationObserver(update).observe(g, { childList: true });
   update();
 })();
+
+/* portafolio: al bajar con el scroll, la galería se desliza hacia los lados (pantallas grandes) */
+(function () {
+  var g = document.getElementById('portfolioGrid');
+  var filters = document.querySelector('#portafolio .portfolio-filters');
+  var rail = document.querySelector('#portafolio .p-rail');
+  if (!g || !filters || !rail) return;
+  var pin = document.createElement('div'); pin.className = 'p-pin';
+  filters.parentNode.insertBefore(pin, filters); pin.appendChild(filters); pin.appendChild(rail);
+  var spacer = document.createElement('div'); spacer.className = 'p-spacer'; pin.after(spacer);
+  var mqW = matchMedia('(min-width: 900px)'), mqR = matchMedia('(prefers-reduced-motion: reduce)');
+  var on = false, max = 0, top = 0, start = 0, cur = 0, target = 0, raf = 0;
+  function docTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function layout() {
+    var want = mqW.matches && !mqR.matches;
+    pin.classList.remove('on'); g.classList.remove('pinned'); spacer.style.height = '0px';
+    max = g.scrollWidth - g.clientWidth;
+    var h = pin.offsetHeight;
+    on = want && max > 40 && h < innerHeight - 90;
+    if (!on) return;
+    top = Math.max(84, Math.round((innerHeight - h) / 2 + 30));
+    pin.style.top = top + 'px'; pin.classList.add('on'); g.classList.add('pinned');
+    spacer.style.height = Math.round(max * 1.15) + 'px';
+    start = calcStart();
+    frame(true);
+  }
+  function calcStart() { return docTop(spacer) - pin.offsetHeight - top; }
+  function prog() { start = calcStart(); return Math.min(1, Math.max(0, (scrollY - start) / (max * 1.15))); }
+  function frame(jump) {
+    if (!on) return;
+    target = prog() * max;
+    if (jump === true) { cur = target; g.scrollLeft = cur; return; }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    raf = 0; cur += (target - cur) * 0.18;
+    if (Math.abs(target - cur) < 0.5) cur = target;
+    g.scrollLeft = cur;
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  }
+  addEventListener('scroll', frame, { passive: true });
+  addEventListener('resize', function () { clearTimeout(layout.t); layout.t = setTimeout(layout, 150); });
+  mqW.addEventListener && mqW.addEventListener('change', layout);
+  // en modo deslizar, las flechas mueven la página para que todo quede sincronizado
+  function card() { var c = g.querySelector('.p-card'); return c ? c.getBoundingClientRect().width + 22 : 300; }
+  ['pPrev', 'pNext'].forEach(function (id, k) {
+    var b = document.getElementById(id); if (!b) return;
+    b.addEventListener('click', function (e) {
+      if (!on) return; e.stopImmediatePropagation();
+      var to = Math.min(max, Math.max(0, target + (k ? 1 : -1) * card()));
+      scrollTo({ top: start + (to / max) * max * 1.15, behavior: 'smooth' });
+    }, true);
+  });
+  g.addEventListener('pointerdown', function (e) { if (on && e.pointerType === 'mouse') e.stopImmediatePropagation(); }, true);
+  // al cambiar de filtro, recalcula y vuelve al inicio de la galería si ya estabas dentro
+  new MutationObserver(function () {
+    var inside = on && scrollY > start;
+    layout();
+    if (on && inside) scrollTo({ top: start, behavior: 'auto' });
+  }).observe(g, { childList: true });
+  addEventListener('load', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  layout();
+})();

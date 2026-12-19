@@ -126,3 +126,5 @@ body,.glass-card,.navbar{transition:background-color .35s,color .35s,border-colo
 html:not([data-theme="dark"]) .p-cat{color:#1D4ED8}
 .btn-whatsapp{background:#15803D}
 html:not([data-theme="dark"]) .p-tech span{color:#52525B}
+.p-pin.on{position:sticky;z-index:2}
+.portfolio-grid.pinned{scroll-snap-type:none;cursor:default;overflow-x:hidden}

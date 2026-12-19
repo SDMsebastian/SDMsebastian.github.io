@@ -90,6 +90,8 @@
       'Brand design studio with a gradient hero, a case carousel, priced services and a form to start a project.',
     'Estrella que se abre al bajar': 'Star reveal on scroll', 'Cursor animado': 'Animated cursor',
     'Estudios creativos': 'Creative studios', 'Carrusel de casos': 'Case carousel', 'Servicios': 'Services', 'Formulario': 'Form',
+    'Café con cuatro sucursales: fichas que cambian la bebida y el color de la portada, menú con filtros y pedido para recoger sin fila.': 'Coffee bar with four locations: tiles that swap the drink and hero color, a filterable menu and skip-the-line pickup orders.',
+    'Portada interactiva': 'Interactive hero', 'Pedir antes': 'Order ahead', 'Sucursales': 'Locations',
     'Reserva por horas': 'Hourly booking', 'Disponibilidad': 'Availability', 'Ticket': 'Ticket',
     'Barbería con comparador antes/después, galería por estilos y planes de membresía mensual o anual.':
       'Barbershop with a before/after slider, a gallery by style and monthly or yearly memberships.',
