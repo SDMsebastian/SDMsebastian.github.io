@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutas del Caribe · Transporte turístico y empresarial en RD (demo)</title>
+<meta name="description" content="Rutas del Caribe: transporte turístico, empresarial y al aeropuerto desde Santo Domingo. Tarifas claras, reserva y pago en línea, servicio 24/7.">
+<meta name="robots" content="noindex">
+<meta name="darkreader-lock">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F4D; --navy2:#122B66; --royal:#1D4FBF; --sky:#E8F0FF;
+  --sun:#F7C41F; --sun2:#FFD94D; --red:#E2342D; --ink:#0B1530; --mut:#5A6785;
+  --line:#D9E2F3; --paper:#FFFFFF; --r:18px;
+  --disp:"Archivo",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.disp{font-family:var(--disp);font-stretch:72%;font-weight:850;line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(11,31,77,.92);backdrop-filter:blur(10px);box-shadow:0 6px 30px rgba(0,0,0,.18)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-family:var(--disp);font-stretch:75%;font-weight:900;font-size:21px;line-height:.9;letter-spacing:.01em}
+.brand b small{display:block;font-size:11px;font-weight:600;font-stretch:100%;letter-spacing:.16em;color:var(--sun);margin-top:3px}
+.nav nav{margin-left:auto;display:flex;gap:26px}
+.nav nav a{color:#DCE5FA;text-decoration:none;font-weight:600;font-size:15px}
+.nav nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:var(--sun);color:var(--navy);box-shadow:0 8px 24px rgba(247,196,31,.35)}
+.btn-sun:hover{background:var(--sun2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn svg{width:18px;height:18px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 40%,#163683 0%,var(--navy) 55%,#071538 100%);color:#fff;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:relative;z-index:3;padding-top:clamp(120px,18vh,180px);padding-bottom:60px;pointer-events:none}
+.hero-copy > *{max-width:560px}
+.hero-copy > *{pointer-events:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#DCE5FA;margin-bottom:22px}
+.kicker i{width:9px;height:9px;border-radius:50%;background:#3BD16F;box-shadow:0 0 0 0 rgba(59,209,111,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(59,209,111,0)}100%{box-shadow:0 0 0 0 rgba(59,209,111,0)}}
+.hero h1{font-size:clamp(52px,7.4vw,112px)}
+.hero h1 .y{color:var(--sun)}
+.hero p.lead{font-size:clamp(17px,1.4vw,20px);color:#CBD7F3;max-width:440px;margin:24px 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.route-card{position:absolute;z-index:4;right:clamp(16px,4vw,56px);bottom:clamp(20px,5vh,48px);width:min(340px,88vw);background:rgba(255,255,255,.97);color:var(--ink);border-radius:var(--r);padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
+.route-card .rc-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);font-weight:600}
+.route-card h3{font-family:var(--disp);font-stretch:80%;font-weight:800;font-size:26px;line-height:1;margin:8px 0 6px}
+.route-card .rc-meta{display:flex;gap:16px;font-size:14px;color:var(--mut)}
+.route-card .rc-price{display:flex;align-items:end;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.route-card .rc-price b{font-family:var(--disp);font-stretch:80%;font-size:34px;font-weight:850;line-height:1}
+.route-card .rc-price small{display:block;font-size:12px;color:var(--mut)}
+.route-card .btn{padding:11px 18px;font-size:14px}
+.chips{position:absolute;inset:0;z-index:2;pointer-events:none}
+.chip{position:absolute;transform:translate(-50%,-130%);pointer-events:auto;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:6px 12px 6px 10px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px;transition:background .2s,color .2s,transform .2s}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.chip.on{background:var(--sun);color:var(--navy);transform:translate(-50%,-130%) scale(1.08)}
+.chip.on::before{background:var(--navy)}
+.chip.hub{background:var(--red);color:#fff;transform:translate(-50%,35%)}
+.chip.hub::before{background:#fff}
+.scroll-hint{position:absolute;left:50%;bottom:18px;z-index:3;transform:translateX(-50%);font-size:13px;color:#9FB2DD;display:none}
+
+/* trust band */
+.band{background:var(--sun);color:var(--navy)}
+.band .wrap{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700;flex-wrap:wrap}
+.band span{display:flex;align-items:center;gap:10px}
+.band svg{width:22px;height:22px}
+
+/* sections */
+section{padding:clamp(80px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:56px}
+.head h2{font-size:clamp(44px,5.6vw,84px);color:var(--navy)}
+.head p{color:var(--mut);font-size:18px;max-width:460px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;perspective:1200px}
+.card3d{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);color:#fff;min-height:440px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;box-shadow:0 18px 40px rgba(11,31,77,.18)}
+.card3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(-1px) scale(1.12);transition:transform .6s}
+.card3d::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,77,0) 25%,rgba(11,31,77,.92) 78%)}
+.card3d .in{position:absolute;inset:auto 0 0 0;z-index:2;padding:24px;transform:translateZ(50px)}
+.card3d .tag{position:absolute;top:18px;left:18px;z-index:2;background:var(--sun);color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;transform:translateZ(40px)}
+.card3d h3{font-family:var(--disp);font-stretch:75%;font-weight:850;font-size:34px;line-height:.95;text-transform:uppercase}
+.card3d p{font-size:15px;color:#D6E0F7;margin:10px 0 14px}
+.card3d ul{list-style:none;display:grid;gap:6px;font-size:14px}
+.card3d li{display:flex;gap:8px;align-items:center}
+.card3d li::before{content:"";width:6px;height:6px;background:var(--sun);border-radius:2px;transform:rotate(45deg)}
+.card3d:hover{box-shadow:0 30px 60px rgba(11,31,77,.32)}
+.card3d:hover img{transform:translateZ(-1px) scale(1.18)}
+
+/* destinations */
+.dest{background:var(--sky)}
+.dest-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column}
+.dcard .ph{aspect-ratio:4/3;overflow:hidden}
+.dcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.dcard:hover .ph img{transform:scale(1.07)}
+.dcard .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dcard h3{font-family:var(--disp);font-stretch:80%;font-weight:800;font-size:26px;color:var(--navy);line-height:1}
+.dcard .meta{font-size:14px;color:var(--mut)}
+.dcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.dcard .row b{font-family:var(--disp);font-stretch:80%;font-size:24px;color:var(--navy)}
+.dcard .row b small{font-family:var(--body);font-size:12px;color:var(--mut);font-weight:500;display:block}
+.dcard button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.dcard button:hover{background:var(--royal)}
+
+/* pricing */
+.price-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--sky);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.price-note{font-size:14px;color:var(--mut)}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.ptable th,.ptable td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--line)}
+.ptable thead th{background:var(--navy);color:#fff;font-weight:700;font-size:15px;vertical-align:bottom}
+.ptable thead th small{display:block;color:#AFC0E6;font-weight:500;font-size:13px}
+.ptable thead th.v{text-align:center}
+.ptable tbody tr:last-child td{border-bottom:0}
+.ptable tbody tr:hover td{background:#F7F9FE}
+.ptable td.r b{display:block;font-weight:700}
+.ptable td.r span{font-size:14px;color:var(--mut)}
+.ptable td.p{text-align:center}
+.pbtn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;min-width:110px;font-family:var(--disp);font-stretch:85%;font-weight:800;font-size:20px;color:var(--navy);transition:all .2s}
+.pbtn small[hidden]{display:none}
+.pbtn small{display:block;font-family:var(--body);font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.pbtn:hover{background:var(--sun);border-color:var(--sun)}
+.pbtn:hover small{color:var(--navy)}
+.incl{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--mut)}
+.incl span{display:flex;gap:8px;align-items:center}
+.incl svg{width:18px;height:18px;color:var(--royal)}
+
+/* booking */
+.book{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.book .head h2{color:#fff}
+.book .head p{color:#B9C8EC}
+.bk{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:start}
+.panel{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.steps{display:flex;gap:6px;margin-bottom:28px}
+.steps li{list-style:none;flex:1;font-size:13px;font-weight:700;color:var(--mut)}
+.steps li i{display:block;height:5px;border-radius:9px;background:var(--line);margin-bottom:8px;transition:background .4s}
+.steps li.done i,.steps li.cur i{background:var(--sun)}
+.steps li.cur{color:var(--navy)}
+.stage{display:none}
+.stage.on{display:block;animation:in .45s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.stage h3{font-family:var(--disp);font-stretch:80%;font-weight:850;font-size:30px;color:var(--navy);margin-bottom:18px;text-transform:uppercase;line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:14px;font-weight:700;color:var(--navy)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 4px rgba(29,79,191,.12)}
+.fld .hint{font-size:13px;color:var(--mut)}
+.fld.err input,.fld.err select{border-color:var(--red)}
+.fld .em{font-size:13px;color:var(--red);display:none}
+.fld.err .em{display:block}
+.opts{display:grid;gap:10px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c2{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt label{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;height:100%;transition:border-color .2s,background .2s}
+.opt label b{font-weight:700;color:var(--navy)}
+.opt label span{font-size:13px;color:var(--mut)}
+.opt label em{font-style:normal;font-family:var(--disp);font-stretch:85%;font-weight:800;font-size:20px;color:var(--navy);margin-top:4px}
+.opt input:checked + label{border-color:var(--navy);background:#F3F6FD;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt input:focus-visible + label{outline:3px solid var(--sun);outline-offset:2px}
+.opt input:disabled + label{opacity:.45;cursor:not-allowed}
+.nav-b{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+.link{background:none;border:0;color:var(--mut);font-weight:700}
+.card-fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:16px}
+.card-fields .fld:first-child{grid-column:1/-1}
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:#FFF7D6;border-radius:12px;padding:12px 14px;font-size:14px;color:#6B5300;margin-top:16px}
+.paybox{margin-top:16px;border:1.5px dashed var(--line);border-radius:14px;padding:16px;font-size:15px;color:var(--mut)}
+.sum{position:sticky;top:96px;background:#fff;color:var(--ink);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.sum h4{font-family:var(--disp);font-stretch:80%;font-weight:850;font-size:24px;color:var(--navy);text-transform:uppercase}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.sum dt{color:var(--mut)}
+.sum dd{text-align:right;font-weight:600}
+.sum .tot{border-top:1.5px dashed var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:end}
+.sum .tot b{font-family:var(--disp);font-stretch:80%;font-weight:900;font-size:40px;line-height:1;color:var(--navy)}
+.sum .tot small{display:block;font-size:13px;color:var(--mut)}
+.sum .due{font-size:14px;color:var(--royal);font-weight:700}
+.ok{text-align:center;padding:10px 0}
+.ok .tick{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.ok .tick svg{width:42px;height:42px;stroke:var(--navy);stroke-width:3;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok .code{display:inline-block;font-family:var(--disp);font-stretch:85%;font-weight:850;font-size:28px;letter-spacing:.04em;background:var(--sky);color:var(--navy);border-radius:12px;padding:8px 16px;margin:12px 0 18px}
+.ok p{color:var(--mut);max-width:440px;margin:0 auto}
+.ok .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.spin{width:18px;height:18px;border:2.5px solid rgba(11,31,77,.25);border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.how div{border-top:3px solid var(--navy);padding-top:20px}
+.how b{font-family:var(--disp);font-stretch:75%;font-weight:900;font-size:64px;line-height:.8;color:var(--sun);-webkit-text-stroke:1.5px var(--navy)}
+.how h3{font-size:21px;color:var(--navy);margin:14px 0 6px}
+.how p{color:var(--mut)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.faq h2{font-size:clamp(44px,5vw,76px);color:var(--navy)}
+details{border-bottom:1.5px solid var(--line);padding:20px 0}
+summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;color:var(--navy);display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px;max-width:620px}
+
+/* footer */
+footer{background:#071538;color:#B9C8EC;padding:72px 0 40px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.ft h4{color:#fff;font-size:15px;margin-bottom:14px}
+.ft a{display:block;text-decoration:none;margin-bottom:8px}
+.ft a:hover{color:#fff}
+.big-wa{font-family:var(--disp);font-stretch:75%;font-weight:900;font-size:clamp(40px,5vw,64px);color:var(--sun);text-decoration:none;line-height:1}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.1);margin-top:56px;padding-top:24px;font-size:14px}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.wa-fab svg{width:30px;height:30px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .dest-rail{grid-template-columns:repeat(2,1fr)}
+  .bk{grid-template-columns:1fr}
+  .sum{position:static}
+  .head{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:760px){
+  .nav nav,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open nav{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--navy);padding:20px 6vw 28px;gap:18px}
+  .hero{min-height:auto;padding-bottom:0}
+  .hero-copy{padding-top:110px}
+  #map{position:relative;height:56svh;margin-top:10px}
+  .hero .mapbox{position:relative}
+  .route-card{position:relative;right:auto;bottom:auto;margin:-40px auto 28px;width:92vw}
+  .svc,.dest-rail,.how,.ft,.faq{grid-template-columns:1fr}
+  .card3d{min-height:380px}
+  .ptable thead{display:none}
+  .ptable,.ptable tbody,.ptable tr,.ptable td{display:block;width:100%}
+  .ptable tr{border-bottom:1px solid var(--line);padding:14px 16px}
+  .ptable td{border:0;padding:4px 0}
+  .ptable td.p{display:inline-block;width:auto;margin:8px 6px 0 0}
+  .opts.c3{grid-template-columns:1fr}
+  .grid2,.card-fields{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rutas del Caribe, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M9 29V13c0-2 1.5-3.5 3.5-3.5H21c5 0 8 2.6 8 6.4 0 3.2-2 5.3-5 6l5.5 7.1h-5.3l-4.9-6.6H14V29z" fill="#0B1F4D"/><path d="M14 13.4h6.5c2.4 0 3.8 1 3.8 2.8s-1.4 2.9-3.8 2.9H14z" fill="#fff"/><path d="M6 25.5c6-7 16-11 28-11.5-9 2.5-17 6.5-22 13z" fill="#E2342D"/></svg>
+      <b>Rutas del Caribe<small>TRANSPORTE TURÍSTICO RD</small></b>
+    </a>
+    <nav id="menu">
+      <a href="#servicios">Servicios</a><a href="#destinos">Destinos</a><a href="#tarifas">Tarifas</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-sun" href="#reservar">Reservar viaje</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0" aria-label="Inicio">
+  <div class="mapbox">
+    <canvas id="map" aria-label="Mapa 3D de República Dominicana con las rutas desde Santo Domingo" role="img"></canvas>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="wrap hero-copy">
+    <span class="kicker"><i></i>Disponibles 24/7 en todo el país</span>
+    <h1 class="disp">Te llevamos a cualquier rincón de <span class="y">RD</span></h1>
+    <p class="lead">Transporte turístico, empresarial y al aeropuerto desde Santo Domingo. Eliges la ruta, ves el precio y reservas aquí mismo.</p>
+    <div class="cta">
+      <a class="btn btn-sun" href="#tarifas">Ver tarifas y reservar</a>
+      <a class="btn btn-ghost" href="https://wa.me/18296482121" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Escríbenos</a>
+    </div>
+  </div>
+  <aside class="route-card" id="routeCard" aria-live="polite">
+    <div class="rc-top"><span id="rcFrom">Desde Santo Domingo</span><span id="rcVeh">Van Toyota Hiace</span></div>
+    <h3 id="rcName">Punta Cana</h3>
+    <div class="rc-meta"><span id="rcTime">2 h 30 min</span><span id="rcKm">200 km</span></div>
+    <div class="rc-price"><div><small>Desde, por vehículo</small><b id="rcPrice">US$210</b></div><a class="btn btn-navy" href="#reservar" id="rcBook">Reservar</a></div>
+  </aside>
+</section>
+
+<div class="band" role="list">
+  <div class="wrap">
+    <span role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Seguridad</span>
+    <span role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 8v4l3 2"/></svg>Horario 24/7</span>
+    <span role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11l3 3 7-7M4 4h16v16H4z"/></svg>Confianza</span>
+    <span role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg>Viajes en familia</span>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="disp">Un servicio para cada viaje</h2>
+      <p>Desde un traslado al aeropuerto hasta una semana recorriendo el país con tu grupo. Tú pones el plan, nosotros el chofer y el vehículo.</p>
+    </div>
+    <div class="svc">
+      <article class="card3d rv" data-tilt>
+        <img src="https://images.unsplash.com/photo-1729530687669-9cc04a5e6f63?w=900&q=75&auto=format&fit=crop" alt="Playa de arena blanca con palmeras vista desde el aire" loading="lazy">
+        <span class="tag">Más pedido</span>
+        <div class="in"><h3>Turístico</h3><p>Excursiones y traslados a playas, montañas y ciudades.</p>
+          <ul><li>Punta Cana, Samaná, Jarabacoa</li><li>Paradas para fotos y comida</li><li>Itinerario a tu medida</li></ul></div>
+      </article>
+      <article class="card3d rv" data-tilt>
+        <img src="https://images.unsplash.com/photo-1730800328198-f9efbf9db53f?w=900&q=75&auto=format&fit=crop" alt="Chofer de traje abriendo la puerta de una van ejecutiva" loading="lazy">
+        <div class="in"><h3>Empresarial</h3><p>Transporte para equipos, eventos y clientes de tu empresa.</p>
+          <ul><li>Servicio por día o por mes</li><li>Facturación con NCF</li><li>Choferes fijos para tu equipo</li></ul></div>
+      </article>
+      <article class="card3d rv" data-tilt>
+        <img src="https://images.unsplash.com/photo-1772468237159-674f05233185?w=900&q=75&auto=format&fit=crop" alt="Chofer subiendo el equipaje de una viajera al vehículo" loading="lazy">
+        <div class="in"><h3>Personal y aeropuerto</h3><p>Te esperamos en la salida con tu nombre, aunque el vuelo llegue tarde.</p>
+          <ul><li>Las Américas, Punta Cana, Cibao</li><li>Seguimos tu vuelo</li><li>Ayuda con el equipaje</li></ul></div>
+      </article>
+      <article class="card3d rv" data-tilt>
+        <img src="https://images.unsplash.com/photo-1746822685144-006d0c39fc34?w=900&q=75&auto=format&fit=crop" alt="Calle de la Zona Colonial de Santo Domingo con su campanario" loading="lazy">
+        <span class="tag">¿Primera vez en RD?</span>
+        <div class="in"><h3>Asesoría para extranjeros</h3><p>Te orientamos desde que aterrizas: rutas, zonas y lugares seguros.</p>
+          <ul><li>Plan de viaje antes de llegar</li><li>Recomendaciones locales</li><li>Acompañamiento en tus traslados</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dest" id="destinos">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="disp">Destinos que más pedimos</h2>
+      <p>Salimos desde Santo Domingo o desde tu hotel. Los tiempos son aproximados y dependen del tráfico.</p>
+    </div>
+    <div class="dest-rail" id="destRail"></div>
+  </div>
+</section>
+
+<section id="tarifas">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="disp">Tarifas claras, sin sorpresas</h2>
+      <p>El precio es por vehículo completo, no por persona. Toca un precio para reservar ese viaje.</p>
+    </div>
+    <div class="price-tools">
+      <div class="seg" role="group" aria-label="Moneda">
+        <button type="button" data-cur="USD" aria-pressed="true">US$</button>
+        <button type="button" data-cur="DOP" aria-pressed="false">RD$</button>
+      </div>
+      <div class="seg" role="group" aria-label="Tipo de viaje">
+        <button type="button" data-trip="ida" aria-pressed="true">Solo ida</button>
+        <button type="button" data-trip="iv" aria-pressed="false">Ida y vuelta</button>
+      </div>
+    </div>
+    <div class="rv" style="overflow-x:auto">
+      <table class="ptable">
+        <thead><tr><th>Ruta</th><th class="v">SUV ejecutiva<small>Hasta 4 personas</small></th><th class="v">Van Toyota Hiace<small>Hasta 12 personas</small></th><th class="v">Minibús<small>Hasta 25 personas</small></th></tr></thead>
+        <tbody id="ptBody"></tbody>
+      </table>
+    </div>
+    <div class="incl">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Combustible y peajes</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Aire acondicionado</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Agua a bordo</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Espera de 60 min en aeropuerto</span>
+    </div>
+    <p class="price-note" style="margin-top:14px" id="rateNote">Tasa de referencia: US$1 = RD$63.</p>
+  </div>
+</section>
+
+<section class="book" id="reservar">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="disp">Reserva y paga en 3 pasos</h2>
+      <p>Al terminar recibes tu código de reserva y la confirmación por WhatsApp. Puedes pagar completo, dejar un depósito o pagarle al chofer.</p>
+    </div>
+    <div class="bk">
+      <form class="panel" id="bkForm" novalidate>
+        <ol class="steps" aria-label="Progreso de la reserva">
+          <li class="cur"><i></i>1. Viaje</li><li><i></i>2. Datos</li><li><i></i>3. Pago</li>
+        </ol>
+
+        <div class="stage on" data-s="1">
+          <h3>¿A dónde vas?</h3>
+          <div class="grid2">
+            <div class="fld full"><label for="fRoute">Ruta o servicio</label><select id="fRoute"></select></div>
+          </div>
+          <p style="font-weight:700;color:var(--navy);margin:20px 0 10px;font-size:14px">Vehículo</p>
+          <div class="opts c3" id="vehOpts"></div>
+          <p style="font-weight:700;color:var(--navy);margin:20px 0 10px;font-size:14px">Tipo de viaje</p>
+          <div class="opts c2">
+            <div class="opt"><input type="radio" name="trip" id="t1" value="ida" checked><label for="t1"><b>Solo ida</b><span>Te dejamos en tu destino</span></label></div>
+            <div class="opt"><input type="radio" name="trip" id="t2" value="iv"><label for="t2"><b>Ida y vuelta</b><span>Te buscamos el día que digas</span></label></div>
+          </div>
+          <div class="nav-b"><span></span><button type="button" class="btn btn-sun" data-next>Continuar</button></div>
+        </div>
+
+        <div class="stage" data-s="2">
+          <h3>Datos del viaje</h3>
+          <div class="grid2">
+            <div class="fld"><label for="fDate">Fecha</label><input type="date" id="fDate" required><span class="em">Elige una fecha a partir de mañana.</span></div>
+            <div class="fld"><label for="fTime">Hora de recogida</label><input type="time" id="fTime" value="09:00" required><span class="em">Indica la hora.</span></div>
+            <div class="fld"><label for="fPax">Personas</label><input type="number" id="fPax" min="1" max="25" value="2" required><span class="em" id="paxErr">Ese vehículo no tiene espacio para tantas personas.</span></div>
+            <div class="fld"><label for="fFlight">Número de vuelo <span style="font-weight:500;color:var(--mut)">(opcional)</span></label><input id="fFlight" placeholder="Ej. B6 509"></div>
+            <div class="fld full"><label for="fPick">Dónde te recogemos</label><input id="fPick" placeholder="Hotel, dirección o aeropuerto" required><span class="em">Dinos dónde te buscamos.</span></div>
+            <div class="fld"><label for="fName">Nombre completo</label><input id="fName" autocomplete="name" required><span class="em">Escribe tu nombre.</span></div>
+            <div class="fld"><label for="fPhone">WhatsApp</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+1 809 000 0000" required><span class="em">Escribe un número válido.</span></div>
+            <div class="fld full"><label for="fNote">Algo más que debamos saber <span style="font-weight:500;color:var(--mut)">(opcional)</span></label><textarea id="fNote" rows="2" placeholder="Silla para niño, paradas, equipaje extra…"></textarea></div>
+          </div>
+          <div class="nav-b"><button type="button" class="link" data-back>← Volver</button><button type="button" class="btn btn-sun" data-next>Ir al pago</button></div>
+        </div>
+
+        <div class="stage" data-s="3">
+          <h3>¿Cómo quieres pagar?</h3>
+          <div class="opts c2" id="payOpts">
+            <div class="opt"><input type="radio" name="pay" id="p1" value="card" checked><label for="p1"><b>Tarjeta</b><span>Visa, Mastercard o Amex</span></label></div>
+            <div class="opt"><input type="radio" name="pay" id="p2" value="transfer"><label for="p2"><b>Transferencia</b><span>Banco Popular, BHD o Banreservas</span></label></div>
+            <div class="opt"><input type="radio" name="pay" id="p3" value="paypal"><label for="p3"><b>PayPal</b><span>Con tu cuenta o tarjeta</span></label></div>
+            <div class="opt"><input type="radio" name="pay" id="p4" value="cash"><label for="p4"><b>Al chofer</b><span>Efectivo el día del viaje</span></label></div>
+          </div>
+          <div id="amtBox">
+            <p style="font-weight:700;color:var(--navy);margin:20px 0 10px;font-size:14px">Monto a pagar ahora</p>
+            <div class="opts c2">
+              <div class="opt"><input type="radio" name="amt" id="a1" value="full" checked><label for="a1"><b>Total</b><em id="amtFull">US$210</em></label></div>
+              <div class="opt"><input type="radio" name="amt" id="a2" value="dep"><label for="a2"><b>Depósito del 30%</b><em id="amtDep">US$63</em><span>El resto se paga al chofer</span></label></div>
+            </div>
+          </div>
+          <div id="payCard">
+            <div class="card-fields">
+              <div class="fld"><label for="cNum">Número de tarjeta</label><input id="cNum" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19"><span class="em">Revisa el número.</span></div>
+              <div class="fld"><label for="cExp">Vence</label><input id="cExp" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5"><span class="em">Fecha no válida.</span></div>
+              <div class="fld"><label for="cCvc">CVC</label><input id="cCvc" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4"><span class="em">Revisa el CVC.</span></div>
+            </div>
+          </div>
+          <div class="paybox" id="payOther" hidden></div>
+          <div class="demo-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Página de muestra: no se cobra nada ni se guardan datos. Al activarla, los pagos pasan por la pasarela del banco.</span></div>
+          <div class="nav-b"><button type="button" class="link" data-back>← Volver</button><button type="submit" class="btn btn-sun" id="payBtn">Pagar US$210</button></div>
+        </div>
+
+        <div class="stage" data-s="4">
+          <div class="ok">
+            <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3 style="margin-bottom:0">¡Viaje reservado!</h3>
+            <div class="code" id="okCode">RDC-0000</div>
+            <p id="okText">Te escribimos por WhatsApp para confirmar al chofer y el vehículo.</p>
+            <div class="cta">
+              <a class="btn btn-navy" id="okWa" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a>
+              <button type="button" class="btn" style="background:var(--sky);color:var(--navy)" id="again">Hacer otra reserva</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="sum" aria-label="Resumen de la reserva">
+        <h4>Tu viaje</h4>
+        <dl>
+          <dt>Ruta</dt><dd id="sRoute">—</dd>
+          <dt>Vehículo</dt><dd id="sVeh">—</dd>
+          <dt>Viaje</dt><dd id="sTrip">—</dd>
+          <dt>Fecha</dt><dd id="sDate">Por elegir</dd>
+          <dt>Personas</dt><dd id="sPax">2</dd>
+        </dl>
+        <div class="tot"><div><small>Total del vehículo</small><b id="sTotal">US$0</b></div><span class="due" id="sDue"></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><h2 class="disp">Así funciona</h2><p>Sin llamadas largas ni cotizaciones que tardan un día.</p></div>
+    <div class="how">
+      <div class="rv"><b>1</b><h3>Eliges ruta y vehículo</h3><p>Ves el precio total antes de dar ningún dato.</p></div>
+      <div class="rv"><b>2</b><h3>Reservas y pagas</h3><p>Con tarjeta, transferencia, PayPal o al chofer el mismo día.</p></div>
+      <div class="rv"><b>3</b><h3>Te recogemos a tiempo</h3><p>El día antes recibes por WhatsApp el nombre del chofer y la placa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="background:var(--sky)">
+  <div class="wrap faq">
+    <h2 class="disp rv">Preguntas frecuentes</h2>
+    <div class="rv">
+      <details open><summary>¿El precio es por persona?</summary><p>No. El precio es por el vehículo completo, para todas las personas que quepan en él.</p></details>
+      <details><summary>¿Qué pasa si mi vuelo se retrasa?</summary><p>Seguimos tu vuelo con el número que nos das. Si se retrasa, el chofer te espera sin costo extra.</p></details>
+      <details><summary>¿Puedo cancelar o cambiar la fecha?</summary><p>Sí. Puedes cambiar la fecha sin costo hasta 24 horas antes. Si cancelas con más de 48 horas, te devolvemos el depósito.</p></details>
+      <details><summary>¿Hacen viajes que no están en la lista?</summary><p>Sí, vamos a todo el país. Escríbenos por WhatsApp con la ruta y te mandamos el precio en minutos.</p></details>
+      <details><summary>¿Dan factura con comprobante fiscal?</summary><p>Sí. Para empresas emitimos factura con NCF. Indícalo en la nota de la reserva.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <p style="margin-bottom:12px">Reservas y cotizaciones, a cualquier hora:</p>
+        <a class="big-wa" href="https://wa.me/18296482121" target="_blank" rel="noopener">829-648-2121</a>
+        <p style="margin-top:14px">Santo Domingo, República Dominicana</p>
+      </div>
+      <div><h4>Servicios</h4><a href="#servicios">Turístico</a><a href="#servicios">Empresarial</a><a href="#servicios">Aeropuerto</a><a href="#servicios">Asesoría para extranjeros</a></div>
+      <div><h4>Síguenos</h4><a href="https://www.instagram.com/rutasdelcaribe_rd" target="_blank" rel="noopener">Instagram @rutasdelcaribe_rd</a><a href="#tarifas">Tarifas</a><a href="#reservar">Reservar</a></div>
+    </div>
+    <div class="copy"><span>© 2026 Rutas del Caribe · Seguridad, confianza y familia</span><span>Página de muestra hecha por <a href="https://sdmwebstudio.com" style="color:var(--sun)">SDM Web Studio</a></span></div>
+  </div>
+</footer>
+<a class="wa-fab" href="https://wa.me/18296482121" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+
+<script>
+/* ---------- data ---------- */
+const RATE=63;
+const VEH=[{n:'SUV ejecutiva',pax:4},{n:'Van Toyota Hiace',pax:12},{n:'Minibús',pax:25}];
+const ROUTES=[
+ {id:'aero',name:'Aeropuerto Las Américas',sub:'↔ Santo Domingo',time:'35 min',km:30,p:[45,65,120],dest:'aero'},
+ {id:'puj',name:'Punta Cana y Bávaro',sub:'Desde Santo Domingo',time:'2 h 30 min',km:200,p:[150,210,360],dest:'puj'},
+ {id:'sam',name:'Samaná y Las Terrenas',sub:'Desde Santo Domingo',time:'2 h 30 min',km:180,p:[170,230,390],dest:'sam'},
+ {id:'jar',name:'Jarabacoa',sub:'Desde Santo Domingo',time:'2 h 15 min',km:155,p:[160,220,370],dest:'jar'},
+ {id:'bay',name:'Bayahíbe y La Romana',sub:'Desde Santo Domingo',time:'1 h 45 min',km:125,p:[120,170,300],dest:'bay'},
+ {id:'pop',name:'Puerto Plata',sub:'Desde Santo Domingo',time:'3 h 30 min',km:230,p:[210,280,470],dest:'pop'},
+ {id:'sc',name:'San Cristóbal',sub:'Desde Santo Domingo',time:'45 min',km:30,p:[60,85,150],dest:'sc'},
+ {id:'col',name:'Tour por la Zona Colonial',sub:'4 horas con chofer',time:'4 h',km:0,p:[80,120,210],dest:'sd'},
+ {id:'emp',name:'Servicio empresarial',sub:'Por día, 10 horas',time:'10 h',km:0,p:[170,230,380],dest:'sd'}
+];
+const DEST=[
+ {r:'puj',img:'1697302611781-5166533305da',alt:'Costa turquesa con palmeras en el este del país'},
+ {r:'sam',img:'1602534679984-48cf4544fa23',alt:'Bahía de Samaná con botes y colinas verdes'},
+ {r:'jar',img:'1681224764050-dd32864f91f3',alt:'Montañas verdes de Jarabacoa con neblina'},
+ {r:'bay',img:'1591837861976-12d5da292d4f',alt:'Playa de aguas claras con botes de pesca'}
+];
+const state={route:'puj',veh:1,trip:'ida',cur:'USD',pay:'card',amt:'full'};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const R=id=>ROUTES.find(r=>r.id===id);
+const fmt=(usd,cur=state.cur)=>cur==='USD'?'US$'+Math.round(usd).toLocaleString('en-US'):'RD$'+(Math.round(usd*RATE/50)*50).toLocaleString('en-US');
+const total=()=>R(state.route).p[state.veh]*(state.trip==='iv'?1.8:1);
+
+/* ---------- pricing table ---------- */
+function renderTable(){
+  const mult=state.tableTrip==='iv'?1.8:1;
+  $('#ptBody').innerHTML=ROUTES.map(r=>`<tr><td class="r"><b>${r.name}</b><span>${r.sub} · ${r.time}</span></td>${r.p.map((p,i)=>`<td class="p"><button type="button" class="pbtn" data-r="${r.id}" data-v="${i}" aria-label="Reservar ${r.name} en ${VEH[i].n} por ${fmt(p*mult)}"><small class="vn" hidden>${VEH[i].n}</small>${fmt(p*mult)}</button></td>`).join('')}</tr>`).join('');
+  if(matchMedia('(max-width:760px)').matches) $$('.pbtn small.vn').forEach(s=>s.hidden=false);
+}
+state.tableTrip='ida';
+$$('[data-cur]').forEach(b=>b.onclick=()=>{state.cur=b.dataset.cur;$$('[data-cur]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTable();renderDest();sync();});
+$$('[data-trip]').forEach(b=>b.onclick=()=>{state.tableTrip=b.dataset.trip;$$('[data-trip]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTable();});
+$('#ptBody').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(!b)return;state.route=b.dataset.r;state.veh=+b.dataset.v;state.trip=state.tableTrip;$('#t'+(state.trip==='iv'?2:1)).checked=true;goStage(1);sync();$('#reservar').scrollIntoView({behavior:'smooth'});});
+
+/* ---------- destinations ---------- */
+function renderDest(){
+  $('#destRail').innerHTML=DEST.map(d=>{const r=R(d.r);return `<article class="dcard rv vis"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-${d.img}?w=700&q=72&auto=format&fit=crop" alt="${d.alt}"></div><div class="tx"><h3>${r.name}</h3><span class="meta">${r.time} desde Santo Domingo · ${r.km} km</span><div class="row"><b><small>Desde</small>${fmt(r.p[0])}</b><button type="button" data-go="${r.id}">Ver ruta</button></div></div></article>`}).join('');
+}
+$('#destRail').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;state.route=b.dataset.go;sync();window.selectRoute&&window.selectRoute(state.route);$('#top').scrollIntoView({behavior:'smooth'});});
+
+/* ---------- booking ---------- */
+$('#fRoute').innerHTML=ROUTES.map(r=>`<option value="${r.id}">${r.name} — ${r.sub}</option>`).join('');
+function renderVeh(){
+  const r=R(state.route), pax=+$('#fPax').value||1;
+  $('#vehOpts').innerHTML=VEH.map((v,i)=>`<div class="opt"><input type="radio" name="veh" id="v${i}" value="${i}" ${i===state.veh?'checked':''}><label for="v${i}"><b>${v.n}</b><span>Hasta ${v.pax} personas</span><em>${fmt(r.p[i]*(state.trip==='iv'?1.8:1))}</em></label></div>`).join('');
+}
+$('#vehOpts').addEventListener('change',e=>{state.veh=+e.target.value;sync();});
+$('#fRoute').onchange=e=>{state.route=e.target.value;sync();window.selectRoute&&window.selectRoute(state.route,true);};
+$$('input[name=trip]').forEach(i=>i.onchange=()=>{state.trip=i.value;sync();});
+$$('input[name=amt]').forEach(i=>i.onchange=()=>{state.amt=i.value;sync();});
+$$('input[name=pay]').forEach(i=>i.onchange=()=>{state.pay=i.value;sync();});
+$('#fPax').oninput=sync; $('#fDate').onchange=sync;
+
+const dmin=new Date();dmin.setDate(dmin.getDate()+1);$('#fDate').min=dmin.toISOString().slice(0,10);
+
+function sync(){
+  const r=R(state.route),t=total();
+  $('#fRoute').value=state.route;renderVeh();
+  $('#sRoute').textContent=r.name;$('#sVeh').textContent=VEH[state.veh].n;$('#sTrip').textContent=state.trip==='iv'?'Ida y vuelta':'Solo ida';
+  const d=$('#fDate').value;$('#sDate').textContent=d?new Date(d+'T12:00').toLocaleDateString('es-DO',{weekday:'short',day:'numeric',month:'short'}):'Por elegir';
+  $('#sPax').textContent=$('#fPax').value||'—';
+  $('#sTotal').textContent=fmt(t);
+  $('#amtFull').textContent=fmt(t);$('#amtDep').textContent=fmt(t*.3);
+  const cash=state.pay==='cash';
+  $('#amtBox').hidden=cash;
+  const now=cash?0:(state.amt==='dep'?t*.3:t);
+  $('#sDue').textContent=cash?'Pagas al chofer':(state.amt==='dep'?'Hoy: '+fmt(t*.3):'Pagas hoy el total');
+  $('#payCard').hidden=state.pay!=='card';
+  const o=$('#payOther');o.hidden=state.pay==='card';
+  o.innerHTML=state.pay==='transfer'?'Al confirmar te enviamos por WhatsApp los datos de la cuenta. Tu reserva queda apartada 12 horas mientras llega el comprobante.':state.pay==='paypal'?'Al confirmar se abre PayPal para completar el pago de <b>'+fmt(now)+'</b>.':'Confirmamos tu reserva sin pago. Le pagas <b>'+fmt(t)+'</b> en efectivo al chofer al empezar el viaje.';
+  $('#payBtn').textContent=state.pay==='card'?'Pagar '+fmt(now):state.pay==='paypal'?'Continuar con PayPal':'Confirmar reserva';
+  updateCard&&updateCard();
+}
+let stage=1;
+function goStage(n){stage=n;$$('.stage').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$$('.steps li').forEach((l,i)=>{l.classList.toggle('done',i+1<n);l.classList.toggle('cur',i+1===n)});}
+function check(ids){let ok=true;ids.forEach(([id,fn])=>{const el=$('#'+id),f=el.closest('.fld'),good=fn(el.value.trim());f.classList.toggle('err',!good);if(!good&&ok){el.focus();ok=false}});return ok;}
+$$('[data-next]').forEach(b=>b.onclick=()=>{
+  if(stage===2){
+    const cap=VEH[state.veh].pax;
+    if(!check([['fDate',v=>v&&v>=$('#fDate').min],['fTime',v=>!!v],['fPax',v=>+v>=1&&+v<=cap],['fPick',v=>v.length>2],['fName',v=>v.length>2],['fPhone',v=>v.replace(/\D/g,'').length>=10]])){
+      $('#paxErr').textContent=`El ${VEH[state.veh].n.toLowerCase()} lleva hasta ${cap} personas. Cambia de vehículo en el paso 1.`;return;}
+  }
+  goStage(stage+1);$('#bkForm').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$$('[data-back]').forEach(b=>b.onclick=()=>goStage(stage-1));
+$('#cNum').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()};
+$('#cExp').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v};
+$('#cCvc').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
+var updateCard=null;
+$('#bkForm').onsubmit=e=>{
+  e.preventDefault();
+  if(state.pay==='card'&&!check([['cNum',v=>v.replace(/\D/g,'').length>=15],['cExp',v=>/^(0[1-9]|1[0-2])\/\d\d$/.test(v)],['cCvc',v=>v.length>=3]]))return;
+  const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Procesando';
+  setTimeout(()=>{
+    b.disabled=false;
+    const code='RDC-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    const r=R(state.route),t=total();
+    $('#okCode').textContent=code;
+    const paid=state.pay==='cash'?'Pago al chofer':state.pay==='transfer'?'Transferencia pendiente':(state.amt==='dep'?'Depósito '+fmt(t*.3):'Pagado '+fmt(t));
+    $('#okText').textContent=`${r.name}, ${$('#sDate').textContent} a las ${$('#fTime').value}. ${paid}. Te escribimos por WhatsApp con el nombre del chofer y la placa.`;
+    const msg=`Hola Rutas del Caribe, acabo de reservar.\nCódigo: ${code}\nRuta: ${r.name} (${state.trip==='iv'?'ida y vuelta':'solo ida'})\nVehículo: ${VEH[state.veh].n}\nFecha: ${$('#fDate').value} ${$('#fTime').value}\nPersonas: ${$('#fPax').value}\nRecogida: ${$('#fPick').value}\nNombre: ${$('#fName').value}\nPago: ${paid}`;
+    $('#okWa').href='https://wa.me/18296482121?text='+encodeURIComponent(msg);
+    $$('#payCard input').forEach(i=>i.value='');
+    goStage(4);
+  },1400);
+};
+$('#again').onclick=()=>{$('#bkForm').reset();state.pay='card';state.amt='full';state.trip='ida';goStage(1);sync();};
+
+/* ---------- nav, reveal, tilt ---------- */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+$('#burger').onclick=()=>{const o=nav.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  $$('[data-tilt]').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
+    c.addEventListener('pointerleave',()=>c.style.transform='');
+  });
+}
+renderTable();renderDest();sync();
+</script>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.getElementById('map');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(32,1,.1,200);
+
+/* projection lon/lat -> world */
+const K=4.3;
+const P=(lon,lat)=>new THREE.Vector2((lon+70.15)*K,(lat-18.75)*K*1.05);
+const W=(lon,lat,y=0)=>{const v=P(lon,lat);return new THREE.Vector3(v.x,y,-v.y)};
+
+/* Dominican Republic outline (simplified) */
+const coast=[[-71.66,19.87],[-71.40,19.88],[-71.10,19.90],[-70.95,19.86],[-70.70,19.80],[-70.48,19.77],[-70.25,19.68],[-70.05,19.66],[-69.88,19.64],[-69.76,19.47],[-69.62,19.36],[-69.40,19.34],[-69.20,19.33],[-69.13,19.27],[-69.28,19.19],[-69.50,19.14],[-69.70,19.12],[-69.62,19.06],[-69.42,19.03],[-69.18,18.98],[-68.95,18.93],[-68.75,18.80],[-68.52,18.70],[-68.36,18.60],[-68.38,18.48],[-68.46,18.36],[-68.58,18.22],[-68.75,18.18],[-68.88,18.33],[-69.02,18.40],[-69.30,18.44],[-69.62,18.45],[-69.90,18.46],[-70.08,18.30],[-70.30,18.22],[-70.52,18.20],[-70.70,18.28],[-70.85,18.27],[-71.02,18.15],[-71.12,17.95],[-71.28,17.72],[-71.42,17.60],[-71.58,17.70],[-71.73,18.02],[-71.76,18.30],[-71.92,18.58],[-71.72,18.80],[-71.74,19.10],[-71.64,19.45],[-71.66,19.87]];
+const shape=new THREE.Shape(coast.map(([a,b])=>P(a,b)));
+const geo=new THREE.ExtrudeGeometry(shape,{depth:.42,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:3,curveSegments:2});
+geo.rotateX(-Math.PI/2);
+const island=new THREE.Mesh(geo,[new THREE.MeshStandardMaterial({color:0xF4EFE3,roughness:.85}),new THREE.MeshStandardMaterial({color:0x1D4FBF,roughness:.6})]);
+scene.add(island);
+const TOP=.5;
+
+/* mountains: Cordillera Central + Septentrional */
+const mMat=new THREE.MeshStandardMaterial({color:0x9ED3A2,roughness:.9,flatShading:true});
+const mts=[[-70.95,19.05,.75],[-70.75,19.0,.95],[-70.55,18.95,.7],[-71.15,19.15,.6],[-70.9,18.8,.55],[-70.6,19.2,.5],[-70.35,18.9,.45],[-71.3,18.95,.5],[-70.5,19.55,.4],[-70.25,19.5,.35],[-71.2,18.3,.4],[-71.45,18.25,.35],[-69.4,19.2,.25],[-70.0,18.75,.3]];
+mts.forEach(([a,b,h])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(.42*h+.18,h,6),mMat);c.position.copy(W(a,b,TOP+h/2-.02));c.rotation.y=a*7;scene.add(c)});
+/* little palms on the east coast */
+const trunk=new THREE.MeshStandardMaterial({color:0x8a6a45}),leaf=new THREE.MeshStandardMaterial({color:0x2E9E5B,flatShading:true});
+[[-68.5,18.62],[-68.62,18.55],[-68.45,18.45],[-69.35,19.22],[-68.9,18.45],[-70.6,19.7]].forEach(([a,b])=>{const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.015,.025,.28,5),trunk);t.position.y=.14;g.add(t);const l=new THREE.Mesh(new THREE.ConeGeometry(.14,.08,6),leaf);l.position.y=.3;g.add(l);g.position.copy(W(a,b,TOP));scene.add(g)});
+
+/* sea */
+const seaMat=new THREE.ShaderMaterial({transparent:true,uniforms:{t:{value:0}},
+ vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float t;varying vec2 vU;void main(){vec2 p=(vU-.5)*60.;float d=length(p-vec2(-1.,0.));float ring=smoothstep(.06,0.,abs(fract(d*.55-t*.12)-.5)-.44);float g=smoothstep(.04,0.,abs(fract(p.x*.5)-.5)-.47)+smoothstep(.04,0.,abs(fract(p.y*.5)-.5)-.47);float fade=smoothstep(28.,6.,d);vec3 c=vec3(.31,.50,.95);gl_FragColor=vec4(c,(ring*.10+g*.035)*fade);}`});
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(60,60),seaMat);sea.rotation.x=-Math.PI/2;sea.position.y=-.02;scene.add(sea);
+
+/* places */
+const PL={sd:[-69.93,18.48,'Santo Domingo'],aero:[-69.67,18.43,'Aeropuerto'],puj:[-68.40,18.58,'Punta Cana'],sam:[-69.45,19.25,'Samaná'],jar:[-70.64,19.12,'Jarabacoa'],bay:[-68.84,18.38,'Bayahíbe'],pop:[-70.69,19.76,'Puerto Plata'],sc:[-70.11,18.42,'San Cristóbal']};
+const hub=W(PL.sd[0],PL.sd[1],TOP);
+const pinMat=new THREE.MeshStandardMaterial({color:0xF7C41F,emissive:0x7a5a00,emissiveIntensity:.4});
+const pins={};
+for(const k in PL){if(k==='sd')continue;const g=new THREE.Group();const s=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.35,6),new THREE.MeshStandardMaterial({color:0x0B1F4D}));s.position.y=.175;g.add(s);const h=new THREE.Mesh(new THREE.SphereGeometry(.075,18,12),pinMat.clone());h.position.y=.38;g.add(h);g.position.copy(W(PL[k][0],PL[k][1],TOP));scene.add(g);pins[k]=g;}
+/* hub */
+const hubG=new THREE.Group();hubG.position.copy(hub);scene.add(hubG);
+const hubPin=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.08,24),new THREE.MeshStandardMaterial({color:0xE2342D}));hubPin.position.y=.04;hubG.add(hubPin);
+const rings=[0,1,2].map(i=>{const r=new THREE.Mesh(new THREE.RingGeometry(.12,.15,40),new THREE.MeshBasicMaterial({color:0xE2342D,transparent:true,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=.01;hubG.add(r);return r});
+
+/* routes */
+const routeMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},a:{value:0}},
+ vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float t,a;varying vec2 vU;void main(){float dash=step(.45,fract(vU.x*14.-t*1.4));vec3 c=mix(vec3(.97,.77,.12),vec3(1.,.9,.45),dash);float al=mix(.4,1.,a)*mix(.45,1.,dash);gl_FragColor=vec4(c,al);}`});
+const curves={},tubes={};
+for(const k in PL){if(k==='sd')continue;const e=W(PL[k][0],PL[k][1],TOP+.05);const s=hub.clone().setY(TOP+.05);const d=s.distanceTo(e);const m=s.clone().lerp(e,.5);m.y+=.35+d*.22;const c=new THREE.QuadraticBezierCurve3(s,m,e);curves[k]=c;const tb=new THREE.Mesh(new THREE.TubeGeometry(c,80,.04,8),routeMat());scene.add(tb);tubes[k]=tb;}
+
+/* van */
+const van=new THREE.Group();
+const body=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.2),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}));body.position.y=.14;van.add(body);
+const nose=new THREE.Mesh(new THREE.BoxGeometry(.1,.12,.2),body.material);nose.position.set(.25,.1,0);van.add(nose);
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(.43,.04,.205),new THREE.MeshStandardMaterial({color:0xF7C41F}));stripe.position.y=.12;van.add(stripe);
+const glass=new THREE.Mesh(new THREE.BoxGeometry(.3,.06,.205),new THREE.MeshStandardMaterial({color:0x0B1F4D,roughness:.2}));glass.position.set(.02,.19,0);van.add(glass);
+const wMat=new THREE.MeshStandardMaterial({color:0x111111});
+[[-.12,.1],[-.12,-.1],[.18,.1],[.18,-.1]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.03,12),wMat);w.rotation.x=Math.PI/2;w.position.set(x,.045,z);van.add(w)});
+van.scale.setScalar(.9);scene.add(van);
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0xdfe9ff,0x0B1F4D,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-6,12,8);scene.add(sun);
+
+/* chips */
+const chipsEl=document.getElementById('chips');const chips={};
+for(const k in PL){const b=document.createElement('button');b.type='button';b.className='chip'+(k==='sd'?' hub':'');b.textContent=PL[k][2];if(k!=='sd')b.onclick=()=>selectRoute(k==='aero'?'aero':k);chipsEl.appendChild(b);chips[k]=b;}
+
+/* selection */
+const ROUTES=[{id:'aero',d:'aero'},{id:'puj',d:'puj'},{id:'sam',d:'sam'},{id:'jar',d:'jar'},{id:'bay',d:'bay'},{id:'pop',d:'pop'},{id:'sc',d:'sc'}];
+let active='puj',vanT=0;
+const fmtUSD=v=>'US$'+v;
+function selectRoute(id,quiet){
+  const d=(ROUTES.find(r=>r.id===id)||{}).d; if(!d)return; active=d; vanT=0; window.__active=id;
+  for(const k in chips)chips[k].classList.toggle('on',k===d);
+  const btns=document.querySelectorAll('.pbtn[data-r="'+id+'"]');
+  const rt=window.__routes?window.__routes(id):null;
+  if(rt){document.getElementById('rcName').textContent=rt.name;document.getElementById('rcTime').textContent=rt.time;document.getElementById('rcKm').textContent=rt.km+' km';document.getElementById('rcPrice').textContent=rt.price;}
+}
+window.selectRoute=selectRoute;
+
+/* layout */
+let off=0;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const mob=w<760;off=mob?0:(w>1200?4.6:3.8);world.scale.setScalar(mob?1:.82);camera.fov=mob?40:30;camera.updateProjectionMatrix();}
+const world=new THREE.Group();while(scene.children.length){world.add(scene.children[0])}scene.add(world);
+addEventListener('resize',resize);resize();
+
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+const v=new THREE.Vector3();
+let visible=true;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(canvas);
+const clock=new THREE.Clock();
+function frame(){
+  requestAnimationFrame(frame);
+  if(!visible)return;
+  const t=reduce?2:clock.getElapsedTime();
+  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  const sp=Math.min(scrollY/innerHeight,1);
+  const ang=-.35+mx*.35+sp*.5+(reduce?0:Math.sin(t*.12)*.06);
+  const mob=canvas.clientWidth<760;const dist=(mob?20:25)-sp*3, hgt=(mob?15:15.5)+my*2-sp*2.5;
+  const tx=-off, tz=1.2;
+  camera.position.set(tx+Math.sin(ang)*dist,hgt,tz+Math.cos(ang)*dist);
+  camera.lookAt(tx,0,tz);
+  // the map sits right of the copy: shift scene
+  scene.position.x=0;
+  seaMat.uniforms.t.value=t;
+  for(const k in tubes){const u=tubes[k].material.uniforms;u.t.value=t;u.a.value+=((k===active?1:0)-u.a.value)*.08;}
+  for(const k in pins){const s=pins[k].children[1];const on=k===active;s.scale.setScalar(1+(on?.35+Math.sin(t*4)*.12:0));}
+  rings.forEach((r,i)=>{const p=((t*.6+i/3)%1);r.scale.setScalar(1+p*4);r.material.opacity=(1-p)*.7});
+  // van on active route (there and back)
+  vanT+=reduce?0:.0035;const ph=vanT%2, u=ph<1?ph:2-ph;
+  const c=curves[active];const e=easeIO(u);const p=c.getPointAt(e);const q=c.getPointAt(Math.min(.999,Math.max(.001,e+(ph<1?.01:-.01))));
+  van.position.copy(p);van.lookAt(q.x,p.y,q.z);van.rotateY(-Math.PI/2);
+  renderer.render(scene,camera);
+  // chips follow pins
+  const W2=canvas.clientWidth,H2=canvas.clientHeight;
+  for(const k in chips){const g=k==='sd'?hubG:pins[k];g.getWorldPosition(v);v.y+=k==='sd'?.2:.45;v.project(camera);chips[k].style.left=((v.x+1)/2*W2)+'px';chips[k].style.top=((1-v.y)/2*H2)+'px';chips[k].style.display=v.z<1?'':'none';}
+}
+function easeIO(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+// shift whole world instead of camera target so copy column stays clear
+frame();
+selectRoute('puj');
+</script>
+<script>
+document.getElementById('rcBook').onclick=()=>{state.route=window.__active||'puj';state.veh=1;sync();};
+window.__routes=id=>{const r=ROUTES.find(x=>x.id===id);return r&&{name:r.name,time:r.time,km:r.km,price:fmt(r.p[1])}};
+</script>
+</body>
+</html>
