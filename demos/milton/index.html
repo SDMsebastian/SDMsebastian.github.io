@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1}
 /* AC unit with cool air */
 .unit{position:relative;justify-self:end;width:min(520px,100%)}
 .unit .ph{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4);aspect-ratio:4/5;position:relative}
-.unit .ph img{width:100%;height:100%;object-fit:cover}
+.unit .ph img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
 .unit .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,61,0) 50%,rgba(6,26,61,.65))}
 .air{position:absolute;left:8%;right:8%;top:30%;height:50%;z-index:2;pointer-events:none}
 .air path{fill:none;stroke:rgba(221,242,255,.8);stroke-width:3;stroke-linecap:round;stroke-dasharray:60 240;animation:flow 2.6s linear infinite}
@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
 /* EFFECT 5 · gift */
 .gift-sec{text-align:center}
 .gift-sec h2{font-size:clamp(40px,5vw,68px);color:var(--deep)}
-.gift-sec>.wrap>p{color:var(--mut);margin:14px auto 40px;max-width:460px}
+.gift-sec>.wrap>p{color:var(--mut);margin:14px auto 70px;max-width:460px}
 .gift{position:relative;width:200px;height:200px;margin:0 auto;border:0;background:none;display:block}
 .gift .box{position:absolute;left:20px;right:20px;bottom:0;height:120px;background:var(--red);border-radius:10px}
 .gift .lid{position:absolute;left:8px;right:8px;top:52px;height:38px;background:#F23A40;border-radius:10px;transition:transform .7s cubic-bezier(.34,1.56,.64,1);z-index:2}
@@ -146,8 +146,8 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
 .gift .bow::after{right:0;transform:scaleX(-1) rotate(-20deg)}
 .gift:not(.open){animation:shake 3s infinite}
 @keyframes shake{0%,86%,100%{transform:none}89%{transform:rotate(-5deg)}93%{transform:rotate(5deg)}96%{transform:rotate(-3deg)}}
-.gift.open .lid{transform:translate(70px,-90px) rotate(28deg)}
-.prize{max-width:420px;margin:-40px auto 0;position:relative;z-index:0;background:#fff;border:2px dashed var(--ice);border-radius:22px;padding:30px 24px 24px;transform:translateY(30px) scale(.9);opacity:0;transition:all .7s .25s cubic-bezier(.16,1,.3,1)}
+.gift.open .lid{transform:translate(90px,-30px) rotate(32deg)}
+.prize{max-width:420px;margin:28px auto 0;position:relative;z-index:0;background:#fff;border:2px dashed var(--ice);border-radius:22px;padding:30px 24px 24px;transform:translateY(30px) scale(.9);opacity:0;transition:all .7s .25s cubic-bezier(.16,1,.3,1)}
 .prize.show{transform:none;opacity:1}
 .prize .code{font-family:var(--disp);font-weight:800;font-size:40px;color:var(--red);letter-spacing:.04em}
 .prize p{color:var(--mut);font-size:15px;margin:6px 0 16px}
@@ -380,8 +380,8 @@ function calc(){
  const sizes=[9000,12000,18000,24000,36000,48000,60000];const pick=sizes.find(s=>s>=btu)||60000;
  const big=$('#btu');const from=+big.dataset.v||pick;big.dataset.v=pick;
  const t0=performance.now();(function an(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);big.firstChild.nodeValue=Math.round(from+(pick-from)*e).toLocaleString('en-US');if(k<1&&!reduce)requestAnimationFrame(an);else big.firstChild.nodeValue=pick.toLocaleString('en-US')})(t0);
- const ton=(pick/12000).toLocaleString('es-DO',{maximumFractionDigits:1});
- $('#btuTxt').textContent=pick>=36000?`Para este espacio va un equipo de ${pick.toLocaleString('en-US')} BTU (${ton} toneladas). En espacios grandes a veces conviene poner dos splits; te lo decimos en la visita.`:`Un split de ${pick.toLocaleString('en-US')} BTU (${ton} ${ton==='1'?'tonelada':'toneladas'}) enfría bien este cuarto. Si es inverter, ahorras luz.`;
+ const ton=pick===9000?'¾':(pick/12000).toLocaleString('es-DO',{maximumFractionDigits:1});
+ $('#btuTxt').textContent=pick>=36000?`Para este espacio va un equipo de ${pick.toLocaleString('en-US')} BTU (${ton} toneladas). En espacios grandes a veces conviene poner dos splits; te lo decimos en la visita.`:`Un split de ${pick.toLocaleString('en-US')} BTU (${ton} ${ton==='1'||ton==='¾'?'tonelada':'toneladas'}) enfría bien este cuarto. Si es inverter, ahorras luz.`;
  $('#btuWa').href=WA+encodeURIComponent(`Hola Milton, quiero cotizar la instalación de un split de ${pick.toLocaleString('en-US')} BTU para un espacio de ${m2} m².`);
 }
 calc();
