@@ -247,10 +247,14 @@ footer{background:#071538;color:#B9C8EC;padding:72px 0 40px}
 }
 @media (max-width:760px){
   .hero-copy > h1{max-width:none}
+  .chip{font-size:11px;padding:4px 9px 4px 8px}
   .nav nav,.nav .btn{display:none}
   .burger{display:block}
   .nav.open nav{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--navy);padding:20px 6vw 28px;gap:18px}
-  .hero{min-height:auto;padding-bottom:0}
+  .hero{min-height:auto;padding-bottom:0;display:flex;flex-direction:column}
+  .hero-copy{order:1;padding-bottom:0}
+  .hero .mapbox{order:2}
+  .route-card{order:3}
   .hero-copy{padding-top:110px}
   #map{position:relative;height:56svh;margin-top:10px}
   .hero .mapbox{position:relative}
@@ -747,7 +751,7 @@ window.selectRoute=selectRoute;
 /* layout */
 let off=0;
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-  const mob=w<760;off=mob?0:(w>1200?4.6:3.8);world.scale.setScalar(mob?1:.82);camera.fov=mob?40:30;camera.updateProjectionMatrix();}
+  const mob=w<760;off=mob?0:(w>1200?4.6:3.8);world.scale.setScalar(mob?.8:.82);camera.fov=mob?40:30;camera.updateProjectionMatrix();}
 const world=new THREE.Group();while(scene.children.length){world.add(scene.children[0])}scene.add(world);
 addEventListener('resize',resize);resize();
 
