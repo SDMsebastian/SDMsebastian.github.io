@@ -16,7 +16,9 @@ function openNow(){
  const nx=H[d].find(([a])=>t<a);return{open:false,next:nx?'hoy a las '+fmt(nx[0]):'mañana a las '+fmt(H[(d+1)%7][0][0])};
 }
 function fmt(x){const hh=Math.floor(x),mm=Math.round((x-hh)*60);const ap=hh>=12&&hh<24?'pm':'am';const h12=hh%12===0?12:hh%12;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
-$$('.open-badge').forEach(el=>{const s=openNow();el.classList.toggle('closed',!s.open);el.lastChild.textContent=s.open?'Abierto hasta las '+s.until:'Abrimos '+s.next});
+$$('.open-badge').forEach(el=>{const s=openNow();el.classList.toggle('closed',!s.open);const en=document.documentElement.lang==='en';el.lastChild.textContent=s.open?(en?'Open until ':'Abierto hasta las ')+s.until:(en?'Opens '+s.next.replace('hoy a las','today at').replace('mañana a las','tomorrow at'):'Abrimos '+s.next)});
+/* theme */
+const tb=$('#themeBtn');if(tb)tb.onclick=()=>{const r=document.documentElement,n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('p84theme',n)}catch(e){}};
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px'});
 window.__reveal=()=>$$('.rv:not(.vis)').forEach(el=>io.observe(el));window.__reveal();

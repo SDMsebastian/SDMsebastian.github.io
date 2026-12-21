@@ -99,3 +99,42 @@ window.BRUNCH=[
  ['Cachapa con queso','Maíz, leche, huevo, queso de hoja y mantequilla']
 ];
 window.HOURS={0:[[9.5,24]],1:[[11.5,24]],2:[[11.5,24]],3:[[11.5,24]],4:[[11.5,24]],5:[[11.5,26]],6:[[11.5,26]]};
+/* English translations (descriptions and categories; dish names stay as on the menu) */
+window.EN_TXT={
+'Entradas':'Starters','Carnes y grill':'Meats & grill','Arroces':'Rice dishes','Pastas':'Pasta','Sushi y bowls':'Sushi & bowls','Ensaladas y guarniciones':'Salads & sides','Postres':'Desserts',
+'Cócteles de autor':'Signature cocktails','Clásicos':'Classics','Cervezas':'Beers','Botellas':'Bottles','Sin alcohol':'Non-alcoholic',
+'Garbanzo con aceite de oliva, ajo rostizado y paprika':'Chickpeas with olive oil, roasted garlic and paprika',
+'Spicy tuna sobre cama de arroz crocante, puerro y sésamo':'Spicy tuna on crispy rice, leek and sesame',
+'De pollo, con salsa pomodoro y queso fundido':'Chicken, with pomodoro sauce and melted cheese',
+'Con salsa de ajo':'With garlic sauce','Carne angus, queso y bacon':'Angus beef, cheese and bacon',
+'Camarones en crema':'Shrimp in cream sauce','Pollo y queso derretido':'Chicken and melted cheese',
+'Rúcula, alcaparras y parmesano':'Arugula, capers and parmesan','Salsa asiática, puerro y ajonjolí':'Asian sauce, leek and sesame',
+'Cream cheese, tocineta y chorizo':'Cream cheese, bacon and chorizo','Con jamón ibérico, aceitunas, maníes y aceite de trufa':'With Iberian ham, olives, peanuts and truffle oil',
+'Aguacate, soya, sésamo y puerro fino':'Avocado, soy, sesame and thin leek','Queso fundido, crema de aguacate, pico de gallo y spicy mayo':'Melted cheese, avocado cream, pico de gallo and spicy mayo',
+'Mix de col, salsa de ajo y spicy mayo':'Cabbage slaw, garlic sauce and spicy mayo','Queso fundido y pimientos asados':'Melted cheese and roasted peppers',
+'Queso gratinado, crema de leche y chorizo':'Gratin cheese, cream and chorizo','Puré de berenjena en crema y chips crujientes':'Creamy eggplant purée with crispy chips',
+'Sobre papas salteadas, chorizo y chimichurri':'On sautéed potatoes, chorizo and chimichurri','Pico de gallo, spicy mayo y salsa de ajo':'Pico de gallo, spicy mayo and garlic sauce',
+'Ajillo con camarones, calamar, almejitas y bastones de mero':'Garlic shrimp, squid, clams and grouper sticks',
+'Con acompañante a elegir':'With a side of your choice','Pechuga empanizada y gratinada con queso y pomodoro':'Breaded chicken breast with cheese and pomodoro',
+'Rellena de jamón cocido y queso mozzarella':'Stuffed with ham and mozzarella','Picanha, churrasco, pechuga, salchichas, papas fritas y tostones':'Picanha, skirt steak, chicken, sausages, fries and tostones',
+'Filete en salsa asiática':'Fillet glazed in Asian sauce','Costillas de cerdo al grill con salsa BBQ':'Grilled pork ribs with BBQ sauce',
+'Chicharrón, vegetales, huevo pochado y sésamo':'Pork crackling, vegetables, poached egg and sesame',
+'Arroz mantecado cremoso, parmesano y camarones':'Creamy buttered rice, parmesan and shrimp','Arroz cremoso con pesto, parmesano y salmón':'Creamy pesto rice, parmesan and salmon',
+'Arroz mantecado cremoso, parmesano y churrasco':'Creamy buttered rice, parmesan and skirt steak','Mix de vegetales, chicharrón y parmesano':'Vegetables, pork crackling and parmesan',
+'Lomo salteado con sésamo y vegetales, parmesano':'Sautéed beef with sesame and vegetables, parmesan','Arroz mantecado cremoso, hongos y parmesano':'Creamy buttered rice, mushrooms and parmesan',
+'La lasaña de la casa':'House lasagna','Al pulpo, pomodoro o blanca, con camarones o pulpo':'Octopus, pomodoro or white sauce, with shrimp or octopus',
+'Crema de leche, parmesano, rúcula y almendra':'Cream, parmesan, arugula and almonds','Tocineta, crema de leche, ajo y parmesano':'Bacon, cream, garlic and parmesan',
+'A la crema, pomodoro, pesto y crema o aurora':'Cream, pomodoro, pesto cream or aurora sauce',
+'Atún, kanikama, plátano maduro y aguacate':'Tuna, kanikama, sweet plantain and avocado','Camarones, queso crema, aguacate y pepino':'Shrimp, cream cheese, avocado and cucumber',
+'Plátano maduro, aguacate y pollo':'Sweet plantain, avocado and chicken','Salmón, kanikama, queso crema y zanahoria':'Salmon, kanikama, cream cheese and carrot',
+'Kanikama, zanahoria, pepino y aguacate':'Kanikama, carrot, cucumber and avocado','Arroz, atún fresco, aguacate, pepino y tomate':'Rice, fresh tuna, avocado, cucumber and tomato',
+'Arroz, salmón, aguacate, pepino y tomate':'Rice, salmon, avocado, cucumber and tomato','Lechuga, rúcula, pollo y plátano maduro':'Lettuce, arugula, chicken and sweet plantain',
+'Mozzarella, tomate, pesto y albahaca':'Mozzarella, tomato, pesto and basil','Almendra, toffee y crumble de almendras':'Almond, toffee and almond crumble',
+'Helado de la casa, crumble de almendras y dulce de leche':'House ice cream, almond crumble and dulce de leche',
+'Pancakes con syrup y pollo crocante':'Pancakes with syrup and crispy chicken','Pancakes con syrup, bacon y huevo revuelto':'Pancakes with syrup, bacon and scrambled eggs',
+'Pancakes con syrup, extra bacon y queso frito':'Pancakes with syrup, extra bacon and fried cheese','Chispas de chocolate o dulce de leche, azúcar glass y crumble de almendra':'Chocolate chips or dulce de leche, powdered sugar and almond crumble',
+'Pan de la casa, queso munster, cheddar, mozzarella y bacon':'House bread, munster, cheddar, mozzarella and bacon','Huevos, chorizo, cebolla, rúcula, tomate cherry, pimiento y pan':'Eggs, chorizo, onion, arugula, cherry tomatoes, peppers and bread',
+'Mangú de plátano verde, salami, queso frito, huevo y cebolla avinagrada':'Green plantain mangú, salami, fried cheese, egg and pickled onions','Maíz, leche, huevo, queso de hoja y mantequilla':'Corn, milk, egg, white cheese and butter',
+'Frittata u omelette':'Frittata or omelette','Desayuno dominicano':'Dominican breakfast','Cachapa con queso':'Cheese cachapa'
+};
+window.tr=s=>(document.documentElement.lang==='en'&&window.EN_TXT[s])||s;
