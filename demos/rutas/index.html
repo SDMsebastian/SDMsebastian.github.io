@@ -49,13 +49,14 @@ button{font:inherit;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 40%,#163683 0%,var(--navy) 55%,#071538 100%);color:#fff;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-copy{position:relative;z-index:3;padding-top:clamp(120px,18vh,180px);padding-bottom:60px;pointer-events:none}
+.hero-copy{position:relative;z-index:3;padding-top:clamp(108px,15vh,170px);padding-bottom:60px;pointer-events:none}
 .hero-copy > *{max-width:560px}
 .hero-copy > *{pointer-events:auto}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#DCE5FA;margin-bottom:22px}
 .kicker i{width:9px;height:9px;border-radius:50%;background:#3BD16F;box-shadow:0 0 0 0 rgba(59,209,111,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(59,209,111,0)}100%{box-shadow:0 0 0 0 rgba(59,209,111,0)}}
-.hero h1{font-size:clamp(52px,7.4vw,112px)}
+.hero h1{font-size:clamp(50px,min(7vw,12.5vh),118px)}
+.hero-copy > h1{max-width:min(720px,52vw)}
 .hero h1 .y{color:var(--sun)}
 .hero p.lead{font-size:clamp(17px,1.4vw,20px);color:#CBD7F3;max-width:440px;margin:24px 0 32px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -245,6 +246,7 @@ footer{background:#071538;color:#B9C8EC;padding:72px 0 40px}
   .head{grid-template-columns:1fr;gap:14px}
 }
 @media (max-width:760px){
+  .hero-copy > h1{max-width:none}
   .nav nav,.nav .btn{display:none}
   .burger{display:block}
   .nav.open nav{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--navy);padding:20px 6vw 28px;gap:18px}
