@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta visual · Piso 84 (demo)</title>
+<meta name="description" content="La carta de Piso 84 en pantalla completa: entradas, grill, sushi, brunch, postres y cócteles. Arma tu selección y envíala por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D110E">
+<meta name="darkreader-lock">
+<link rel="preload" as="image" href="cut/food_92.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("p84theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="site.css?v=3">
+<style>
+html,body{background:#000}
+body.carta{overflow:hidden;height:100svh;--iv:#F3EBDD;--ch:#D9BE8C}
+body.carta .hdr{background:transparent;border-color:transparent;backdrop-filter:none}
+body.carta .hdr .brand,body.carta .hdr .nav a,body.carta .hdr .open-badge,body.carta .hdr .tg{color:var(--iv)!important}
+body.carta .ftr,body.carta .wa{display:none}
+.deck{position:fixed;inset:0;overflow:hidden;background:#000;color:var(--iv);touch-action:pan-x}
+.sl{position:absolute;inset:0;visibility:hidden}
+.sl.on{visibility:visible}
+.ttl{position:absolute;left:0;right:0;top:44%;transform:translateY(-52%);text-align:center;font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:.78;letter-spacing:-.01em;font-size:clamp(120px,25vw,420px);color:var(--iv);white-space:nowrap;pointer-events:none;will-change:transform}
+.ttl span{display:inline-block;will-change:transform,opacity}
+.ttl small{display:block;font-family:var(--body);font-size:clamp(12px,1vw,14px);letter-spacing:.42em;color:var(--ch);font-weight:600;margin-top:2.2vh;line-height:1}
+.dishwrap{position:absolute;left:50%;top:50%;width:min(74vh,62vw);height:min(74vh,62vw);transform:translate(-50%,-50%);pointer-events:none}
+.dish{position:absolute;inset:0;display:grid;place-items:center;will-change:transform,opacity}
+.dish img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 40px 60px rgba(0,0,0,.85));pointer-events:auto;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.dish.zoom img{cursor:zoom-out}
+.steam{position:absolute;left:50%;top:0;width:60%;height:55%;transform:translate(-50%,-55%);pointer-events:none}
+.ing{position:absolute;left:50%;top:50%;pointer-events:none}
+.ing b{position:absolute;white-space:nowrap;transform:translate(-50%,-50%) scale(.3);opacity:0;font-family:var(--body);font-weight:600;font-size:14px;color:#000;background:var(--ch);border-radius:999px;padding:6px 12px;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.ing.on b{opacity:1}
+.info{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(24px,6vh,64px);width:min(420px,86vw);z-index:5}
+.info .n{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(34px,3.4vw,54px);line-height:.92}
+.info .d{color:#B9B1A3;font-size:15.5px;margin:10px 0 14px;max-width:380px;min-height:2.6em}
+.info .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.info .p{font-family:var(--disp);font-size:30px;color:var(--ch);font-variant-numeric:tabular-nums}
+.add{border:1px solid rgba(243,235,221,.35);background:none;color:var(--iv);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;transition:background .25s,color .25s,border-color .25s}
+.add:hover{background:var(--iv);color:#000}
+.add.ok{background:var(--ch);border-color:var(--ch);color:#000}
+.ghost{border:0;background:none;color:#B9B1A3;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.opts select{background:#111;color:var(--iv);border:1px solid #2a2a2a;border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px}
+.count{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(24px,6vh,64px);display:flex;align-items:center;gap:14px;z-index:5;font-variant-numeric:tabular-nums;color:#B9B1A3;font-size:14px}
+.count button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,235,221,.3);background:none;color:var(--iv);display:grid;place-items:center}
+.count button:hover{border-color:var(--ch);color:var(--ch)}
+.rail{position:fixed;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:0;color:#7d766b;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 0}
+.rail button i{width:22px;height:2px;background:currentColor;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.rail button span{opacity:0;transform:translateX(6px);transition:all .3s}
+.rail:hover button span,.rail button.on span{opacity:1;transform:none}
+.rail button.on{color:var(--ch)}.rail button.on i{width:44px}
+.cartbtn{position:fixed;right:clamp(16px,3vw,40px);top:88px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--iv);color:#000;border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cartbtn b{background:#000;color:var(--iv);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn.bump{animation:bump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#0b0b0b;border-left:1px solid #1f1f1f;z-index:70;transform:translateX(100%);transition:transform .6s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;color:var(--iv)}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid #1f1f1f}
+.drawer h2{font-family:var(--disp);text-transform:uppercase;font-size:34px}
+.drawer .x{width:42px;height:42px;border-radius:50%;border:1px solid #2a2a2a;background:none;color:var(--iv);font-size:22px}
+.lines{flex:1;overflow:auto;padding:8px 26px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0;border-bottom:1px solid #1a1a1a}
+.ln h3{font-family:var(--body);font-size:16px;font-weight:700;letter-spacing:0}
+.ln small{color:#8d857a;font-size:13px;grid-column:1}
+.ln .pr{font-family:var(--disp);font-size:20px;color:var(--ch);text-align:right}
+.q{display:flex;align-items:center;gap:0;border:1px solid #2a2a2a;border-radius:999px;width:max-content}
+.q button{width:34px;height:34px;border:0;background:none;color:var(--iv);font-size:18px}
+.q output{width:26px;text-align:center;font-weight:700}
+.empty{color:#8d857a;padding:40px 0;text-align:center}
+.drawer footer{padding:22px 26px 26px;border-top:1px solid #1f1f1f;display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:end}
+.tot b{font-family:var(--disp);font-size:40px;color:var(--iv)}
+.tot small{color:#8d857a;font-size:13px}
+.drawer .btn{width:100%}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:65;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.intro .lead{position:absolute;left:0;right:0;margin:0 auto;bottom:clamp(28px,7vh,72px);text-align:center;color:#B9B1A3;font-size:15px;width:min(760px,90%)}
+.intro .lead b{color:var(--iv)}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cats button{border:1px solid #2e2e2e;background:none;color:var(--iv);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.cats button:hover{border-color:var(--ch);color:var(--ch)}
+.clist{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(24px,6vh,64px);z-index:5;width:min(460px,88vw)}
+.clist li{list-style:none;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #1d1d1d}
+.clist li b{font-weight:600}
+.clist li span{font-family:var(--disp);font-size:22px;color:var(--ch)}
+.clist li button{width:36px;height:36px;border-radius:50%;border:1px solid #333;background:none;color:var(--iv);font-size:18px}
+.clist li button:hover,.clist li button.ok{background:var(--ch);color:#000;border-color:var(--ch)}
+.sweet .ttl,.drinks .ttl{top:34%}
+.drinks .dishwrap{left:68%;width:min(70vh,50vw);height:min(70vh,50vw)}
+.drip{position:absolute;left:0;top:64px;width:100%;height:58%;pointer-events:none}
+.glass{position:absolute;right:5vw;bottom:10vh;width:min(120px,18vw)}
+.hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;color:#6f685e;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.pn{position:absolute;inset:auto auto 0 0}
+@media (max-width:760px){
+ .dishwrap{width:84vw;height:84vw;top:47%}
+ .ttl{top:20%}
+ .sweet .ttl,.drinks .ttl{top:22%}
+ .drinks .dishwrap{left:50%;width:70vw;height:70vw;top:44%}
+ .info{bottom:20px}
+ .info .d{display:none}
+ .count{bottom:auto;top:calc(47% + 42vw - 20px);right:16px}
+ .count button{width:42px;height:42px}
+ .rail{flex-direction:row;top:84px;left:16px;right:auto;transform:none;gap:6px}
+ .rail button span{display:none}
+ .rail button i{width:14px}
+ .rail button.on i{width:28px}
+ .glass{right:6vw;bottom:auto;top:16vh;width:80px}
+ .hint{display:none}
+ .cartbtn{top:84px;right:12px;padding:9px 14px}
+ body.carta .hdr .tools-h{margin-right:0}
+}
+@media (prefers-reduced-motion:reduce){.drawer,.ing b{transition:none}}
+</style></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="hdr always">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Piso 84, inicio"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="#C9A35F" stroke-width="1.5"/><circle cx="30" cy="30" r="23.5" fill="none" stroke="#C9A35F" stroke-width=".6" stroke-dasharray="1.5 2.5"/><text x="30" y="36" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-weight="700" font-size="17" fill="currentColor" letter-spacing=".5">PISO84</text></svg><span>Tapas<br>Rooftop Bar</span></a>
+  <nav class="nav" aria-label="Principal"><a href="index.html">Inicio</a><a href="carta.html" aria-current=page>Carta visual</a><a href="menu.html">Menú</a><a href="bebidas.html">Bebidas</a><a href="brunch.html">Brunch</a></nav>
+  <span class="open-badge"><i></i><span>Horario</span></span>
+  <div class="tools-h"><a class="tg" href="en/carta.html" hreflang="en" lang="en" aria-label="English version">EN</a><button class="tg" type="button" id="themeBtn" aria-label="Cambiar a modo claro u oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+  <a class="btn btn-gold" href="reservas.html">Reservar mesa</a>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+</header>
+<main id="main" class="deck" aria-label="Carta visual de Piso 84">
+<div id="slides"></div>
+<nav class="rail" id="rail" aria-label="Categorías de la carta"></nav>
+<button class="cartbtn" id="cartbtn" type="button" aria-haspopup="dialog"><span id="cartlbl">Tu selección</span><b id="cartn">0</b></button>
+<p class="hint" id="hint">Desliza, usa la rueda o las flechas del teclado</p>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+ <header><h2 id="dtitle">Tu selección</h2><button class="x" id="dx" type="button" aria-label="Cerrar">×</button></header>
+ <div class="lines" id="lines"></div>
+ <footer><div class="tot"><div><small id="totlbl">Total estimado</small><b id="tot">RD$0</b></div><small id="taxlbl">Sin impuestos</small></div><a class="btn btn-gold" id="send" target="_blank" rel="noopener" href="#">Enviar a Piso 84 por WhatsApp</a></footer>
+</aside>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="g">
+   <div><a class="big" href="reservas.html">Te guardamos<br>un lugar</a><p style="color:var(--mut);max-width:320px">Av. Rómulo Betancourt #65, Plaza Mariano Escoto, nivel 2. Santo Domingo.</p></div>
+   <div><h4>HORARIO</h4><table><tr><td>Lun a jue</td><td>11:30 am – 12 am</td></tr><tr><td>Vie y sáb</td><td>11:30 am – 2 am</td></tr><tr><td>Domingo</td><td>9:30 am – 12 am</td></tr></table></div>
+   <div><h4>CONTACTO</h4><a href="https://wa.me/18299391914" target="_blank" rel="noopener">829-939-1914</a><a href="mailto:piso84@yahoo.com">piso84@yahoo.com</a><a href="https://goo.gl/maps/yr9yCEBTXKMuP8A5A" target="_blank" rel="noopener">Cómo llegar</a></div>
+   <div><h4>SÍGUENOS</h4><a href="https://www.instagram.com/piso84lounge" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piso84lounge" target="_blank" rel="noopener">Facebook</a><a href="https://reservaya.com.do/restaurant/piso-84" target="_blank" rel="noopener">Reserva Ya</a></div>
+  </div>
+  <div class="cp"><span>© 2026 Piso 84 Tapas Rooftop Bar</span><span>Página de muestra hecha por <a href="https://sdmwebstudio.com" style="display:inline;color:var(--gold2)">SDM Web Studio</a></span></div>
+ </div>
+</footer>
+<a class="wa" href="https://wa.me/18299391914?text=Hola%20Piso%2084%2C%20quiero%20hacer%20una%20reserva" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+<script src="data.js?v=3"></script>
+<script src="site.js?v=3"></script>
+<script>
+document.body.classList.add('carta');
+(()=>{
+const EN=document.documentElement.lang==='en';
+const T=(es,en)=>EN?en:es;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const find=n=>{for(const c of MENU)for(const it of c.items)if(it[0]===n)return it;return null};
+const SIDES=['Tostones','Puré de yuca','Puré de papa','Puré de yautía','Papas fritas','Arroz frito'];
+const SIDES_EN={'Tostones':'Tostones','Puré de yuca':'Cassava purée','Puré de papa':'Mashed potatoes','Puré de yautía':'Yautía purée','Papas fritas':'Fries','Arroz frito':'Fried rice'};
+const DONE=['Rojo','Medio','Tres cuartos','Bien cocido'],DONE_EN=['Rare','Medium','Medium well','Well done'];
+const D=(name,img,o={})=>{const it=find(name)||[name,o.desc||'',o.price??null];return{name,desc:o.desc||it[1],price:o.price!==undefined?o.price:it[2],img,hot:o.hot,opts:o.opts||[],var:o.var}};
+const SL=[
+ {k:'intro',t:'La carta',en:'The menu'},
+ {k:'dish',t:'Entradas',en:'Starters',items:[D('Croquetas de jamón ibérico','food_91',{desc:'Croquetas cremosas de jamón ibérico'}),D('Pork belly dumplings','food_86',{hot:1}),D('Tacos de camarones','food_93'),D('Hummus','food_15'),D('Tabla de quesos','food_59')]},
+ {k:'dish',t:'Grill',en:'Grill',items:[D('Medallones de tenderloin 10 oz','food_92',{hot:1,opts:['side','done']}),D('Churrasco 8 oz','food_56',{hot:1,opts:['side','done']}),D('Salmón glaseado','food_85',{hot:1})]},
+ {k:'dish',t:'Arroz & sushi',en:'Rice & sushi',items:[D('Arroz chaufa','food_84',{hot:1,desc:'Chicharrón, vegetales, huevo y sésamo',price:1000,var:[['Pollo',1000],['Camarones',1250],['Churrasco',1300]]}),D('Piso 84 Roll','food_57')]},
+ {k:'dish',t:'Brunch',en:'Brunch',items:[D('Pancake Classic','brunch_34',{desc:'Pancakes con syrup, bacon y huevo revuelto',price:null}),D('Pancake Sweet','brunch_33',{desc:'Chispas de chocolate o dulce de leche, azúcar glass y crumble de almendra',price:null}),D('Grilled sandwich','brunch_31',{hot:1,desc:'Pan de la casa, queso munster, cheddar, mozzarella y bacon',price:null})]},
+ {k:'sweet',t:'Postres',en:'Desserts'},
+ {k:'drinks',t:'Cócteles',en:'Cocktails'}
+];
+const COCK=[['Pinky 84',550],['Gin 84',500],['Spritz del Piso',480],['Love 84',435],['Punta Cana Fashioned',480],['Lychee de Coco',450]];
+const money=n=>n==null?T('Precio en el local','Price at the restaurant'):'RD$'+Math.round(n).toLocaleString('en-US');
+const W='https://wa.me/18299391914?text=';
+/* ---------- build slides ---------- */
+const host=document.getElementById('slides');
+const split=s=>[...s].map(ch=>ch===' '?'<span>&nbsp;</span>':`<span>${ch}</span>`).join('');
+SL.forEach((s,i)=>{
+ const el=document.createElement('section');el.className='sl '+s.k;el.dataset.i=i;el.setAttribute('aria-label',T(s.t,s.en));
+ const title=T(s.t,s.en);
+ if(s.k==='intro'){
+  el.innerHTML=`<h1 class="ttl">${split(title)}<small>PISO 84 · TAPAS ROOFTOP BAR</small></h1>
+  <div class="dishwrap"><div class="dish" style="transform:translate(-18%,8%) scale(.72)"><img src="cut/food_92.webp" alt="" draggable="false"></div><div class="dish" style="transform:translate(30%,-6%) scale(.62)"><img src="cut/drink_65.webp" alt="" draggable="false"></div></div>
+  <div class="lead"><b>${T('Siete pasos por nuestra cocina y nuestra barra.','Seven stops through our kitchen and our bar.')}</b> ${T('Elige lo que te provoque y envíanos tu selección.','Pick what you crave and send us your selection.')}<div class="cats">${SL.slice(1).map((c,j)=>`<button type="button" data-go="${j+1}">${T(c.t,c.en)}</button>`).join('')}</div></div>`;
+ }else if(s.k==='dish'){
+  el.innerHTML=`<h2 class="ttl">${split(title)}</h2><div class="dishwrap"><canvas class="steam" width="400" height="300"></canvas><div class="dish"><img alt="" draggable="false"></div><div class="ing"></div></div>
+  <div class="info"><div class="n"></div><p class="d"></p><div class="opts"></div><div class="row"><span class="p"></span><button type="button" class="add">${T('Agregar','Add')}</button><button type="button" class="ghost ingb">${T('Ingredientes','Ingredients')}</button></div></div>
+  <div class="count"><button type="button" class="prev" aria-label="${T('Plato anterior','Previous dish')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><span class="c">01 / 05</span><button type="button" class="next" aria-label="${T('Plato siguiente','Next dish')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+ }else if(s.k==='sweet'){
+  const ds=MENU.find(c=>c.cat==='Postres').items;
+  el.innerHTML=`<svg class="drip" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="choc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1608"/><stop offset="1" stop-color="#4a2611"/></linearGradient></defs><path id="dripPath" fill="url(#choc)" d=""/><path id="dripShine" fill="none" stroke="rgba(255,220,180,.18)" stroke-width="3" d=""/></svg>
+  <h2 class="ttl" style="top:46%">${split(title)}</h2>
+  <ul class="clist">${ds.map(d=>`<li><b>${d[0]}</b><span>RD$${d[2]}</span><button type="button" data-add="${d[0]}|${d[2]}" aria-label="${T('Agregar','Add')} ${d[0]}">+</button></li>`).join('')}</ul>`;
+ }else{
+  el.innerHTML=`<h2 class="ttl">${split(title)}</h2><div class="dishwrap"><div class="dish" style="transform:translate(-14%,4%) scale(.78)"><img src="cut/drink_87.webp" alt="" draggable="false"></div><div class="dish" style="transform:translate(26%,-2%) scale(.66)"><img src="cut/drink_65.webp" alt="" draggable="false"></div></div>
+  <svg class="glass" viewBox="0 0 120 200" aria-hidden="true"><defs><clipPath id="gc"><path d="M14 10h92L66 92v70h24v14H30v-14h24V92z"/></clipPath></defs><g clip-path="url(#gc)"><rect id="fill" x="0" y="200" width="120" height="200" fill="#D9BE8C"/><circle id="b1" cx="50" cy="80" r="2.5" fill="#fff" opacity=".6"/><circle id="b2" cx="70" cy="60" r="2" fill="#fff" opacity=".6"/></g><path d="M14 10h92L66 92v70h24v14H30v-14h24V92z" fill="none" stroke="#F3EBDD" stroke-width="2.5"/></svg>
+  <ul class="clist">${COCK.map(([n,p])=>`<li><b>${n}</b><span>RD$${p}</span><button type="button" data-add="${n}|${p}" aria-label="${T('Agregar','Add')} ${n}">+</button></li>`).join('')}<li style="border:0"><a href="bebidas.html" style="color:#B9B1A3;font-size:14px">${T('Ver todas las bebidas','See all drinks')} →</a></li></ul>`;
+ }
+ host.appendChild(el);
+});
+/* rail */
+const rail=document.getElementById('rail');
+rail.innerHTML=SL.map((s,i)=>`<button type="button" data-go="${i}" aria-label="${T(s.t,s.en)}"><span>${T(s.t,s.en)}</span><i></i></button>`).join('');
+/* ---------- springs ---------- */
+function spring(v=0){return{v,x:v,t:v,k:170,c:22}}
+function step(s,dt){const f=-s.k*(s.x-s.t)-s.c*s.v;s.v+=f*dt;s.x+=s.v*dt;return s.x}
+/* ---------- state ---------- */
+const slides=[...document.querySelectorAll('.sl')];
+let cur=-1,busy=false;const idx=SL.map(()=>0);
+const mouse={x:0,y:0,tx:0,ty:0};
+addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5},{passive:true});
+function reveal(sl,dir){
+ const spans=[...sl.querySelectorAll('.ttl span')];
+ spans.forEach((s,i)=>s.animate([{transform:`translateY(${dir>0?60:-60}%) rotate(${dir>0?6:-6}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:reduce?1:900,delay:reduce?0:i*35,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+ sl.querySelectorAll('.dish').forEach((d,i)=>{const base=d.style.transform||'';d.animate([{transform:`${base} translateY(${dir>0?40:-40}vh) rotate(${dir>0?-25:25}deg)`,opacity:0},{transform:base,opacity:1}],{duration:reduce?1:1100,delay:reduce?0:180+i*120,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'both'})});
+ sl.querySelectorAll('.info,.count,.clist,.lead,.glass').forEach((d,i)=>d.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:reduce?1:800,delay:reduce?0:350+i*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+}
+function go(n,dir){
+ n=Math.max(0,Math.min(SL.length-1,n));if(n===cur||busy)return;dir=dir||(n>cur?1:-1);busy=true;
+ const old=slides[cur];
+ if(old){old.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${dir>0?-6:6}vh) scale(.96)`}],{duration:reduce?1:550,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'}).onfinish=()=>{old.classList.remove('on');old.getAnimations().forEach(a=>a.cancel())}}
+ cur=n;const sl=slides[n];sl.classList.add('on');
+ if(SL[n].k==='dish')showDish(n,0,true);
+ reveal(sl,dir);
+ if(SL[n].k==='drinks')fillGlass();
+ if(SL[n].k==='sweet')dripT0=performance.now();
+ rail.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ history.replaceState(null,'','#'+(SL[n].en.toLowerCase().replace(/\W+/g,'-')));
+ setTimeout(()=>busy=false,reduce?50:750);
+}
+/* ---------- dishes ---------- */
+function showDish(si,d,first){
+ const s=SL[si],sl=slides[si],items=s.items;idx[si]=(d+items.length)%items.length;const it=items[idx[si]];
+ const img=sl.querySelector('.dish img'),box=sl.querySelector('.dish');
+ sl.querySelector('.ing').classList.remove('on');box.classList.remove('zoom');box.style.transformOrigin='';
+ const apply=()=>{img.src='cut/'+it.img+'.webp';img.alt=it.name;
+  sl.querySelector('.n').textContent=it.name;sl.querySelector('.d').textContent=tr(it.desc);
+  const o=sl.querySelector('.opts');let h='';
+  if(it.var)h+=`<select class="vr" aria-label="${T('Proteína','Protein')}">${it.var.map(([v,p])=>`<option value="${p}">${EN?({Pollo:'Chicken',Camarones:'Shrimp',Churrasco:'Skirt steak'})[v]:v} · RD$${p}</option>`).join('')}</select>`;
+  if(it.opts.includes('side'))h+=`<select class="sd" aria-label="${T('Acompañante','Side')}">${SIDES.map(x=>`<option value="${x}">${EN?SIDES_EN[x]:x}</option>`).join('')}</select>`;
+  if(it.opts.includes('done'))h+=`<select class="dn" aria-label="${T('Término','Doneness')}">${DONE.map((x,i)=>`<option value="${x}"${i===1?' selected':''}>${EN?DONE_EN[i]:x}</option>`).join('')}</select>`;
+  o.innerHTML=h;o.style.display=h?'flex':'none';
+  const vr=o.querySelector('.vr');const pr=()=>sl.querySelector('.p').textContent=money(vr?+vr.value:it.price);pr();if(vr)vr.onchange=pr;
+  sl.querySelector('.c').textContent=String(idx[si]+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+  const ab=sl.querySelector('.add');ab.classList.remove('ok');ab.textContent=T('Agregar','Add');
+  sl.querySelector('.steam').style.display=it.hot?'block':'none';
+  // ingredients
+  const parts=tr(it.desc).replace(/^(Con |With )/,'').split(/,| y | and /).map(x=>x.trim()).filter(Boolean).slice(0,6);
+  sl.querySelector('.ing').innerHTML=parts.map(p=>`<b>${p}</b>`).join('');
+  sl.querySelector('.ingb').style.display=parts.length>1?'':'none';
+ };
+ if(first){apply();return}
+ const dir=d>=0?1:-1;
+ box.animate([{transform:'none',opacity:1},{transform:`translateX(${-dir*60}vw) rotate(${-dir*40}deg) scale(.8)`,opacity:0}],{duration:reduce?1:420,easing:'cubic-bezier(.7,0,.84,0)'}).onfinish=()=>{apply();
+  box.animate([{transform:`translateX(${dir*60}vw) rotate(${dir*50}deg) scale(.8)`,opacity:0},{transform:'none',opacity:1}],{duration:reduce?1:900,easing:'cubic-bezier(.34,1.35,.64,1)'})};
+ sl.querySelectorAll('.n,.d,.row,.opts').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:reduce?1:600,delay:reduce?0:380+i*60,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+}
+slides.forEach((sl,si)=>{
+ if(SL[si].k!=='dish')return;
+ sl.querySelector('.next').onclick=()=>showDish(si,idx[si]+1);
+ sl.querySelector('.prev').onclick=()=>showDish(si,idx[si]-1);
+ const box=sl.querySelector('.dish'),img=box.querySelector('img');
+ img.addEventListener('click',e=>{const r=img.getBoundingClientRect();box.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;const z=box.classList.toggle('zoom');box.animate([{transform:z?'scale(1)':'scale(1.7)'},{transform:z?'scale(1.7)':'scale(1)'}],{duration:reduce?1:700,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'forwards'})});
+ sl.querySelector('.ingb').onclick=()=>{const g=sl.querySelector('.ing'),on=g.classList.toggle('on');const bs=[...g.children],R=Math.min(innerWidth*.3,330);
+  bs.forEach((b,i)=>{const a=-Math.PI/2+(i/bs.length)*Math.PI*2;b.style.transitionDelay=(i*50)+'ms';b.style.transform=on?`translate(calc(-50% + ${Math.cos(a)*R}px),calc(-50% + ${Math.sin(a)*R*.75}px)) scale(1)`:'translate(-50%,-50%) scale(.3)'})};
+ sl.querySelector('.add').onclick=e=>{const it=SL[si].items[idx[si]];const o=sl.querySelector('.opts');const vr=o.querySelector('.vr'),sd=o.querySelector('.sd'),dn=o.querySelector('.dn');
+  const note=[vr&&vr.selectedOptions[0].text.split(' · ')[0],sd&&sd.selectedOptions[0].text,dn&&dn.selectedOptions[0].text].filter(Boolean).join(' · ');
+  add(it.name,vr?+vr.value:it.price,note);e.currentTarget.classList.add('ok');e.currentTarget.textContent=T('Agregado ✓','Added ✓');flyFrom(img)};
+});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go)}const a=e.target.closest('[data-add]');if(a){const [n,p]=a.dataset.add.split('|');add(n,+p,'');a.classList.add('ok');a.textContent='✓';setTimeout(()=>{a.classList.remove('ok');a.textContent='+'},1200)}});
+/* ---------- navigation input ---------- */
+let wlock=0;
+addEventListener('wheel',e=>{if(document.getElementById('drawer').classList.contains('on'))return;e.preventDefault();const now=Date.now();if(now-wlock<900||Math.abs(e.deltaY)<18)return;wlock=now;go(cur+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',e=>{if(document.getElementById('drawer').classList.contains('on')){if(e.key==='Escape')closeCart();return}
+ if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='ArrowRight'&&SL[cur].k==='dish')showDish(cur,idx[cur]+1);else if(e.key==='ArrowLeft'&&SL[cur].k==='dish')showDish(cur,idx[cur]-1);
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(SL.length-1)});
+let ts=null;
+const deck=document.querySelector('.deck');
+deck.addEventListener('touchstart',e=>{ts={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+deck.addEventListener('touchmove',e=>{if(ts)e.preventDefault()},{passive:false});
+deck.addEventListener('touchend',e=>{if(!ts)return;const dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y;ts=null;
+ if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx))go(cur+(dy<0?1:-1));else if(Math.abs(dx)>50&&SL[cur].k==='dish')showDish(cur,idx[cur]+(dx<0?1:-1))});
+/* ---------- cart ---------- */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('p84cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('p84cart',JSON.stringify(cart))}catch(e){}};
+function add(name,price,note){const k=name+'|'+note;const f=cart.find(c=>c.k===k);if(f)f.q++;else cart.push({k,name,price,note,q:1});save();renderCart();const b=document.getElementById('cartbtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function renderCart(){
+ const n=cart.reduce((a,c)=>a+c.q,0),tot=cart.reduce((a,c)=>a+(c.price||0)*c.q,0),unk=cart.some(c=>c.price==null);
+ document.getElementById('cartn').textContent=n;
+ document.getElementById('tot').textContent='RD$'+tot.toLocaleString('en-US')+(unk?'+':'');
+ const L=document.getElementById('lines');
+ L.innerHTML=cart.length?cart.map((c,i)=>`<div class="ln"><h3>${c.name}</h3><span class="pr">${c.price==null?'—':'RD$'+(c.price*c.q).toLocaleString('en-US')}</span>${c.note?`<small>${c.note}</small>`:'<small></small>'}<div class="q"><button type="button" data-q="${i}|-1" aria-label="${T('Quitar uno','Remove one')}">−</button><output>${c.q}</output><button type="button" data-q="${i}|1" aria-label="${T('Agregar uno','Add one')}">+</button></div></div>`).join(''):`<p class="empty">${T('Aún no has elegido nada. Toca “Agregar” en los platos que te provoquen.','Nothing here yet. Tap “Add” on the dishes you like.')}</p>`;
+ const msg=T('Hola Piso 84, quiero reservar y dejar esta selección:\n','Hi Piso 84, I would like to book and leave this selection:\n')+cart.map(c=>`• ${c.q} × ${c.name}${c.note?' ('+c.note+')':''}`).join('\n')+`\n${T('Total estimado','Estimated total')}: RD$${tot.toLocaleString('en-US')}${unk?' + brunch':''}`;
+ const s=document.getElementById('send');s.href=W+encodeURIComponent(msg);s.style.pointerEvents=cart.length?'':'none';s.style.opacity=cart.length?1:.4;
+}
+document.getElementById('lines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const [i,d]=b.dataset.q.split('|').map(Number);cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);save();renderCart()});
+const openCart=()=>{document.getElementById('drawer').classList.add('on');document.getElementById('scrim').classList.add('on');document.getElementById('dx').focus()};
+const closeCart=()=>{document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on');document.getElementById('cartbtn').focus()};
+document.getElementById('cartbtn').onclick=openCart;document.getElementById('dx').onclick=closeCart;document.getElementById('scrim').onclick=closeCart;
+function flyFrom(img){if(reduce)return;const r=img.getBoundingClientRect(),b=document.getElementById('cartbtn').getBoundingClientRect();const c=img.cloneNode();c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:contain;z-index:80;pointer-events:none`;document.body.appendChild(c);
+ c.animate([{transform:'none',opacity:1},{transform:`translate(${b.left+b.width/2-r.left-r.width/2}px,${b.top+b.height/2-r.top-r.height/2}px) scale(.06)`,opacity:.4}],{duration:800,easing:'cubic-bezier(.6,0,.3,1)'}).onfinish=()=>c.remove()}
+renderCart();
+/* ---------- glass fill ---------- */
+function fillGlass(){const f=document.getElementById('fill');if(!f)return;f.setAttribute('y',200);const t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/(reduce?1:2200)),e=1-Math.pow(1-k,3);f.setAttribute('y',200-e*130);if(k<1)requestAnimationFrame(a)})(t0)}
+/* ---------- chocolate drip ---------- */
+let dripT0=0;const N=14,DR=Array.from({length:N},(_,i)=>({x:i/(N-1),len:.25+((i*37)%11)/11*.55,w:.028+((i*13)%5)*.006,sp:.6+((i*7)%5)*.12}));
+function drip(t){const p=document.getElementById('dripPath');if(!p)return;const k=Math.min(1,(t-dripT0)/2600);let d='M0 0 L1000 0 L1000 70 ';
+ for(let i=N-1;i>=0;i--){const q=DR[i],x=q.x*1000,w=q.w*1000,L=70+q.len*600*Math.min(1,k*q.sp*1.3)+(reduce?0:Math.sin(t/900+i)*6);
+  d+=`L${x+w} 70 C${x+w} ${L-10} ${x+w*.55} ${L+16} ${x} ${L+16} C${x-w*.55} ${L+16} ${x-w} ${L-10} ${x-w} 70 `}
+ d+='L0 70 Z';p.setAttribute('d',d);document.getElementById('dripShine').setAttribute('d','M0 40 Q500 30 1000 40')}
+/* ---------- steam ---------- */
+const puffs=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),s:.4+Math.random()*.8,o:Math.random()}));
+function steam(c,dt){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+ for(const p of puffs){p.y-=dt*.12*p.s;p.x+=Math.sin(p.y*8+p.o*6)*dt*.03;if(p.y<0){p.y=1;p.x=.3+Math.random()*.4}
+  const a=Math.sin(p.y*Math.PI)*.18,r=20+(1-p.y)*50;const gr=g.createRadialGradient(p.x*c.width,p.y*c.height,0,p.x*c.width,p.y*c.height,r);gr.addColorStop(0,`rgba(255,250,240,${a})`);gr.addColorStop(1,'rgba(255,250,240,0)');g.fillStyle=gr;g.fillRect(p.x*c.width-r,p.y*c.height-r,r*2,r*2)}}
+/* ---------- frame loop: parallax ---------- */
+let last=performance.now();
+(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
+ mouse.x+=(mouse.tx-mouse.x)*.06;mouse.y+=(mouse.ty-mouse.y)*.06;
+ const sl=slides[cur];if(!sl||reduce)return;
+ const ttl=sl.querySelector('.ttl');if(ttl)ttl.style.translate=`${-mouse.x*40}px ${-mouse.y*20}px`;
+ const dw=sl.querySelector('.dishwrap');if(dw)dw.style.translate=`${mouse.x*60}px ${mouse.y*40}px`;
+ sl.querySelectorAll('.dish').forEach((d,i)=>{if(SL[cur].k!=='dish')d.style.rotate=`${mouse.x*(i?-6:6)}deg`});
+ const st=sl.querySelector('.steam');if(st&&st.style.display!=='none')steam(st,dt);
+ if(SL[cur].k==='sweet')drip(t);
+ const b1=document.getElementById('b1');if(b1&&SL[cur].k==='drinks'){b1.setAttribute('cy',150-((t/30)%80));document.getElementById('b2').setAttribute('cy',150-((t/22+40)%80))}
+})(last);
+/* fit giant titles to the screen width */
+function fit(){document.querySelectorAll('.ttl').forEach(t=>{t.style.fontSize='';const max=innerWidth*.94;const w=t.scrollWidth;const fs=parseFloat(getComputedStyle(t).fontSize);let sm=t.querySelector('small');const tw=[...t.querySelectorAll('span')].reduce((a,s)=>a+s.getBoundingClientRect().width,0);if(tw>max)t.style.fontSize=(fs*max/tw)+'px'})}
+fit();addEventListener('resize',fit);document.fonts.ready.then(fit);
+/* start */
+const map=SL.map(s=>s.en.toLowerCase().replace(/\W+/g,'-'));const h=location.hash.slice(1);go(Math.max(0,map.indexOf(h)),1);
+setTimeout(()=>{const hi=document.getElementById('hint');if(hi)hi.animate([{opacity:1},{opacity:0}],{duration:800,fill:'forwards'})},6000);
+})();
+</script>
+</body>
+</html>

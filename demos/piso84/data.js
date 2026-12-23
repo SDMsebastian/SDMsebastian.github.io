@@ -138,3 +138,4 @@ window.EN_TXT={
 'Frittata u omelette':'Frittata or omelette','Desayuno dominicano':'Dominican breakfast','Cachapa con queso':'Cheese cachapa'
 };
 window.tr=s=>(document.documentElement.lang==='en'&&window.EN_TXT[s])||s;
+Object.assign(window.EN_TXT,{'Croquetas cremosas de jamón ibérico':'Creamy Iberian ham croquettes','Chicharrón, vegetales, huevo y sésamo':'Pork crackling, vegetables, egg and sesame'});
