@@ -114,6 +114,50 @@
     // Planes
     'Planes': 'Pricing', 'Precios claros,': 'Clear pricing,', 'sin sorpresas': 'no surprises',
     'Elige el plan que va con tu negocio. Los dos incluyen dominio y hosting gratis.': 'Choose the plan that fits your business. Both include a free domain and hosting.',
+    "Diseñamos, programamos y publicamos tu página. Elige tu punto de partida y, si quieres, súmale un plan mensual.": "We design, build and launch your site. Pick your starting point and add a monthly plan if you like.",
+    "Elige tu punto de partida": "Pick your starting point",
+    "Mantén tu negocio activo": "Keep your business active",
+    "Negocio Digitalizado": "Digital Business",
+    "Para organizar solicitudes, clientes y reservas en un solo lugar.": "To manage requests, customers and bookings in one place.",
+    "Todo lo del Plan Profesional, más:": "Everything in Professional, plus:",
+    "Panel administrativo para tu equipo": "Admin panel for your team",
+    "Registro de clientes": "Customer records",
+    "Gestión de reservas y solicitudes": "Booking and request management",
+    "Notificaciones automáticas": "Automatic notifications",
+    "Capacitación para usar el sistema": "Training on how to use the system",
+    "Requiere el plan mensual Negocio Activo": "Requires the Active Business monthly plan",
+    "Pedir cotización": "Request a quote",
+    "Incluido en Esencial y Profesional": "Included in Essential and Professional",
+    "¿Todavía no necesitas página? Presencia Digital": "Don’t need a website yet? Digital Presence",
+    "WhatsApp Business, perfil de Google, catálogo digital, código QR y enlaces a tus redes. No incluye página web.": "WhatsApp Business, Google profile, digital catalog, QR code and links to your social media. Website not included.",
+    "Te descontamos RD$2,500 si contratas tu página en los 3 meses siguientes.": "Get RD$2,500 off if you order your website within the next 3 months.",
+    "Me interesa": "I’m interested",
+    "Para que tu página siga al día y en línea.": "To keep your site online and up to date.",
+    "Dominio, hosting y certificado SSL incluidos": "Domain, hosting and SSL certificate included",
+    "2 cambios pequeños al mes": "2 small changes per month",
+    "Revisión de enlaces y formularios": "Link and form checks",
+    "Copias de seguridad": "Backups",
+    "Soporte por WhatsApp": "WhatsApp support",
+    "Negocio Activo": "Active Business",
+    "Para que te encuentren en Google y tu información esté siempre correcta.": "To be found on Google with information that is always right.",
+    "Todo lo de Mantenimiento, más:": "Everything in Maintenance, plus:",
+    "4 cambios pequeños al mes en total": "4 small changes per month in total",
+    "Perfil de Google actualizado": "Google profile kept up to date",
+    "Revisión de WhatsApp y enlaces": "WhatsApp and link checks",
+    "Reporte mensual básico": "Basic monthly report",
+    "Redes Sociales": "Social Media",
+    "Para publicar con constancia sin quitarte tiempo.": "To post consistently without taking up your time.",
+    "8 diseños de publicaciones al mes": "8 post designs per month",
+    "Textos listos para publicar": "Captions ready to post",
+    "Calendario de contenido": "Content calendar",
+    "Adaptación a historias": "Story versions",
+    "1 ronda de cambios": "1 round of revisions",
+    "Combo Negocio Activo + Redes Sociales": "Active Business + Social Media bundle",
+    "Los dos planes juntos. Ahorras RD$1,500 cada mes.": "Both plans together. You save RD$1,500 every month.",
+    "Quiero el combo": "I want the bundle",
+    "Los planes mensuales se pagan por adelantado y se cancelan avisando 15 días antes.": "Monthly plans are paid in advance and can be cancelled with 15 days’ notice.",
+    "Un cambio pequeño es un texto, un precio o una foto. Las secciones nuevas se cotizan aparte.": "A small change is a text, a price or a photo. New sections are quoted separately.",
+    "Redes Sociales no incluye grabación, publicidad pagada ni responder mensajes.": "Social Media does not include filming, paid ads or replying to messages.",
     'Plan Esencial': 'Essential Plan', 'Plan Profesional': 'Professional Plan', 'Recomendado': 'Recommended',
     'Para tener presencia profesional en Internet, rápido.': 'A professional online presence, fast.',
     'Para que tu página te traiga clientes, pedidos y reservas.': 'A website that brings you customers, orders and bookings.',
@@ -284,7 +328,10 @@
           if (t) {
             const m = t.match(/^Hola, vi la demo de "(.*)" y me gustaría una página similar para mi negocio\.$/);
             const pm = t.match(/^Hola, me interesa el Plan (Esencial|Profesional) para mi negocio\.$/);
-            if (pm) { u.searchParams.set('text', `Hi! I’m interested in the ${pm[1] === 'Esencial' ? 'Essential' : 'Professional'} Plan for my business.`); v = u.toString(); }
+            const PK = { 'paquete Presencia Digital': 'Digital Presence package', 'paquete Negocio Digitalizado': 'Digital Business package', 'plan mensual Mantenimiento': 'Maintenance monthly plan', 'plan mensual Negocio Activo': 'Active Business monthly plan', 'plan mensual Redes Sociales': 'Social Media monthly plan', 'combo Negocio Activo + Redes Sociales': 'Active Business + Social Media bundle' };
+            const pk = t.match(/^Hola, me interesa el (.*) para mi negocio\.$/);
+            if (pk && PK[pk[1]]) { u.searchParams.set('text', `Hi! I’m interested in the ${PK[pk[1]]} for my business.`); v = u.toString(); }
+            else if (pm) { u.searchParams.set('text', `Hi! I’m interested in the ${pm[1] === 'Esencial' ? 'Essential' : 'Professional'} Plan for my business.`); v = u.toString(); }
             else u.searchParams.set('text', m ? `Hi! I saw the "${m[1]}" demo and I’d like a similar website for my business.` : 'Hi! I’d like a quote for a website for my business.');
             v = u.toString();
           } else {

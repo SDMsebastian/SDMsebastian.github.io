@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("sdm-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="hero-footer.css?v=6">
 </head>
 <body>
@@ -204,9 +204,10 @@
     <div class="section-head center reveal">
       <span class="eyebrow">Planes</span>
       <h2 class="section-title">Precios claros, <span class="accent">sin sorpresas</span></h2>
-      <p class="section-sub">Diseñamos, programamos y publicamos tu página. Los dos planes incluyen dominio y hosting gratis.</p>
+      <p class="section-sub">Diseñamos, programamos y publicamos tu página. Elige tu punto de partida y, si quieres, súmale un plan mensual.</p>
     </div>
-    <div class="plans-grid">
+    <h3 class="plan-step reveal">Elige tu punto de partida</h3>
+    <div class="plans-grid plans-3">
       <article class="plan-card reveal" style="--i:0">
         <div class="plan-head"><h3 class="plan-name">Plan Esencial</h3></div>
         <p class="plan-for">Para tener presencia profesional en Internet, rápido.</p>
@@ -237,18 +238,90 @@
         </ul>
         <a class="btn btn-primary plan-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20Plan%20Profesional%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
       </article>
+      <article class="plan-card reveal" style="--i:2">
+        <div class="plan-head"><h3 class="plan-name">Negocio Digitalizado</h3></div>
+        <p class="plan-for">Para organizar solicitudes, clientes y reservas en un solo lugar.</p>
+        <div class="plan-price"><span class="plan-from">Desde</span><span class="plan-amount">RD$45,000</span><span class="plan-once">pago único</span></div>
+        <ul class="plan-list">
+          <li class="plan-plus">Todo lo del Plan Profesional, más:</li>
+          <li>Panel administrativo para tu equipo</li>
+          <li>Registro de clientes</li>
+          <li>Gestión de reservas y solicitudes</li>
+          <li>Notificaciones automáticas</li>
+          <li>Capacitación para usar el sistema</li>
+          <li>Requiere el plan mensual Negocio Activo</li>
+        </ul>
+        <a class="btn btn-ghost plan-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20paquete%20Negocio%20Digitalizado%20para%20mi%20negocio." target="_blank" rel="noopener">Pedir cotización</a>
+      </article>
     </div>
     <div class="plan-included reveal">
-      <h3>Incluido en los dos planes</h3>
+      <h3>Incluido en Esencial y Profesional</h3>
       <div class="plan-tags"><span>Dominio gratis</span><span>Hosting gratis</span><span>Certificado SSL</span><span>Adaptada a celular</span><span>Carga rápida</span><span>Una ronda de cambios</span></div>
     </div>
-    <div class="plan-care reveal">
-      <div class="plan-care-price"><span class="plan-amount">RD$1,500</span><span class="plan-once">al mes</span></div>
+    <div class="plan-care plan-start reveal">
+      <div class="plan-care-price"><span class="plan-amount">RD$5,500</span><span class="plan-once">pago único</span></div>
       <div class="plan-care-text">
-        <h3>Manejo y mantenimiento</h3>
-        <p>Cambios de precios y promociones, fotos nuevas, copias de seguridad, tu página siempre en línea y soporte por WhatsApp. Dominio, hosting y certificado SSL incluidos.</p>
+        <h3>¿Todavía no necesitas página? Presencia Digital</h3>
+        <p>WhatsApp Business, perfil de Google, catálogo digital, código QR y enlaces a tus redes. No incluye página web.</p>
+        <p class="plan-save">Te descontamos RD$2,500 si contratas tu página en los 3 meses siguientes.</p>
       </div>
+      <a class="btn btn-ghost plan-care-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20paquete%20Presencia%20Digital%20para%20mi%20negocio." target="_blank" rel="noopener">Me interesa</a>
     </div>
+    <h3 class="plan-step reveal" id="planes-mensuales">Mantén tu negocio activo</h3>
+    <div class="plans-grid plans-3">
+      <article class="plan-card reveal" style="--i:0">
+        <div class="plan-head"><h3 class="plan-name">Mantenimiento</h3></div>
+        <p class="plan-for">Para que tu página siga al día y en línea.</p>
+        <div class="plan-price"><span class="plan-amount">RD$1,500</span><span class="plan-once">al mes</span></div>
+        <ul class="plan-list">
+          <li>Dominio, hosting y certificado SSL incluidos</li>
+          <li>2 cambios pequeños al mes</li>
+          <li>Revisión de enlaces y formularios</li>
+          <li>Copias de seguridad</li>
+          <li>Soporte por WhatsApp</li>
+        </ul>
+        <a class="btn btn-ghost plan-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20plan%20mensual%20Mantenimiento%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
+      </article>
+      <article class="plan-card plan-featured reveal" style="--i:1">
+        <div class="plan-head"><h3 class="plan-name">Negocio Activo</h3><span class="plan-badge">Recomendado</span></div>
+        <p class="plan-for">Para que te encuentren en Google y tu información esté siempre correcta.</p>
+        <div class="plan-price"><span class="plan-amount">RD$4,500</span><span class="plan-once">al mes</span></div>
+        <ul class="plan-list">
+          <li class="plan-plus">Todo lo de Mantenimiento, más:</li>
+          <li>4 cambios pequeños al mes en total</li>
+          <li>Perfil de Google actualizado</li>
+          <li>Revisión de WhatsApp y enlaces</li>
+          <li>Reporte mensual básico</li>
+        </ul>
+        <a class="btn btn-primary plan-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20plan%20mensual%20Negocio%20Activo%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
+      </article>
+      <article class="plan-card reveal" style="--i:2">
+        <div class="plan-head"><h3 class="plan-name">Redes Sociales</h3></div>
+        <p class="plan-for">Para publicar con constancia sin quitarte tiempo.</p>
+        <div class="plan-price"><span class="plan-amount">RD$7,500</span><span class="plan-once">al mes</span></div>
+        <ul class="plan-list">
+          <li>8 diseños de publicaciones al mes</li>
+          <li>Textos listos para publicar</li>
+          <li>Calendario de contenido</li>
+          <li>Adaptación a historias</li>
+          <li>1 ronda de cambios</li>
+        </ul>
+        <a class="btn btn-ghost plan-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20plan%20mensual%20Redes%20Sociales%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
+      </article>
+    </div>
+    <div class="plan-care reveal">
+      <div class="plan-care-price"><span class="plan-amount">RD$10,500</span><span class="plan-once">al mes</span></div>
+      <div class="plan-care-text">
+        <h3>Combo Negocio Activo + Redes Sociales</h3>
+        <p>Los dos planes juntos. Ahorras RD$1,500 cada mes.</p>
+      </div>
+      <a class="btn btn-ghost plan-care-btn" href="https://wa.me/18299895998?text=Hola%2C%20me%20interesa%20el%20combo%20Negocio%20Activo%20%2B%20Redes%20Sociales%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el combo</a>
+    </div>
+    <ul class="plan-terms reveal">
+      <li>Los planes mensuales se pagan por adelantado y se cancelan avisando 15 días antes.</li>
+      <li>Un cambio pequeño es un texto, un precio o una foto. Las secciones nuevas se cotizan aparte.</li>
+      <li>Redes Sociales no incluye grabación, publicidad pagada ni responder mensajes.</li>
+    </ul>
     <p class="plan-note reveal">Precios en pesos dominicanos. Si estás fuera de República Dominicana, te cotizamos en dólares.</p>
   </div>
 </section>
@@ -402,7 +475,7 @@
 <a class="wa-float" href="https://wa.me/18299895998?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2z"/><path d="M8.5 8.3c.2-.5.5-.5.7-.5h.5c.2 0 .4 0 .6.4.2.5.7 1.6.7 1.7.1.1.1.3 0 .4-.1.2-.1.3-.3.5s-.3.3-.1.6c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.7 1.6.3.1.5.1.7-.1.2-.3.7-.8.9-1.1.2-.3.4-.2.6-.1l1.7.8c.2.1.4.2.4.4.1.5-.1 1.1-.4 1.5-.4.5-1.3 1-2.3.9-1.9-.2-4.5-1.3-6.1-3-1.4-1.5-2.2-3.1-2.4-3.6-.2-.5-.7-1.7-.1-2.8z" fill="currentColor" stroke="none"/></svg></a>
 
 <script src="script.js?v=12"></script>
-<script src="i18n.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
 <script src="hero-footer.js?v=6"></script>
 </body>
 </html>
