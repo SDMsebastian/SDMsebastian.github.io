@@ -121,6 +121,7 @@
     "Para organizar solicitudes, clientes y reservas en un solo lugar.": "To manage requests, customers and bookings in one place.",
     "Todo lo del Plan Profesional, más:": "Everything in Professional, plus:",
     "Panel administrativo para tu equipo": "Admin panel for your team",
+    "Ver qué incluye": "See what’s included", "Ocultar": "Hide",
     "Ver demo del panel": "See the panel demo",
     "Registro de clientes": "Customer records",
     "Gestión de reservas y solicitudes": "Booking and request management",

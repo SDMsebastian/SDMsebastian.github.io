@@ -203,3 +203,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+/* Planes mensuales: en el celular salen cerrados y se abren al tocarlos */
+document.querySelectorAll('.plans-fold').forEach(function (g) {
+  g.classList.add('can-fold');
+  g.addEventListener('click', function (e) {
+    if (!e.target.closest('.plan-toggle') && (e.target.closest('a') || e.target.closest('.plan-list'))) return;
+    if (!window.matchMedia('(max-width:960px)').matches) return;
+    var c = e.target.closest('.plan-card'); if (!c) return;
+    c.querySelector('.plan-toggle').setAttribute('aria-expanded', c.classList.toggle('open'));
+  });
+});

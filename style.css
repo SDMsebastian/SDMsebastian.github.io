@@ -507,3 +507,15 @@ footer{ padding:64px 0 32px; border-top:1px solid var(--border); }
   .plan-terms{max-width:560px}
 }
 .plan-demo{display:block;width:max-content;color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.plan-toggle{display:none}
+@media (max-width:960px){
+  .can-fold .plan-card{padding:24px;cursor:pointer}
+  .can-fold .plan-for{margin-bottom:16px}
+  .can-fold .plan-price{padding-bottom:0;border-bottom:0}
+  .can-fold .plan-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:10px;padding:0;border:0;background:none;color:var(--primary);font:600 15px var(--font-body);cursor:pointer}
+  .can-fold .plan-toggle::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+  .can-fold .open .plan-toggle::after{transform:translateY(2px) rotate(225deg)}
+  .can-fold .plan-card:not(.open) .pt-less,.can-fold .open .pt-more{display:none}
+  .can-fold .plan-card:not(.open) .plan-list,.can-fold .plan-card:not(.open) .plan-btn{display:none}
+  .can-fold .open .plan-list{margin:12px 0 24px}
+}
