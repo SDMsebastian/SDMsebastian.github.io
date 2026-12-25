@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- DATA: PORTAFOLIO ---------- */
   const projects = [
-    // Los primeros 8 salen al entrar; el resto, con "Ver todos los proyectos".
+    // Los primeros 6 salen al entrar; el resto, con "Ver todos los proyectos".
     { name: 'A&C Aura Cleaning', cat: 'servicios', group: 'empresas', catLabel: 'Servicios de limpieza', tag: 'SERV', featured: 'En línea', demo: 'https://acauracleaning.com', img: 'demos/previews/aura.jpg', desc: 'Plataforma de reservas de limpieza: el cliente reserva online, recibe confirmación por correo y la empresa gestiona todo desde su panel de administración.', tech: ['Reservas online', 'Panel admin', 'Correos automáticos', 'Dominio propio'], grad: 'linear-gradient(135deg,#b45309,#111)' },
     { name: 'Casabe', cat: 'restaurantes', group: 'comida', catLabel: 'Restaurantes', tag: 'REST', demo: 'demos/casabe/', img: 'demos/previews/casabe.jpg', desc: 'Cocina dominicana con plato del día, menú por categorías, pedido para llevar o delivery por WhatsApp y reserva de mesa.', tech: ['Pedidos', 'Menú', 'Reservas'], grad: 'linear-gradient(135deg,#e3a72f,#1d3a2c)' },
     { name: 'Casa Batey', cat: 'hoteles', group: 'viajes', catLabel: 'Hoteles', tag: 'HOTEL', demo: 'demos/batey/', img: 'demos/previews/batey.jpg', desc: 'Hotel boutique frente al mar: buscador de fechas, habitaciones con el total de la estadía y ventajas de reservar directo.', tech: ['Reservas', 'Calculadora', 'Reserva directa'], grad: 'linear-gradient(135deg,#16697a,#0f2e36)' },
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const portfolioGrid = document.getElementById('portfolioGrid');
-  const FIRST = 8;
+  const FIRST = 6;
   const moreBtn = document.getElementById('pMore');
   let showAll = false;
   const renderProjects = (filter = 'all') => {
@@ -142,21 +142,28 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>`;
       portfolioGrid.appendChild(card);
     });
-    portfolioGrid.scrollLeft = 0;
-    portfolioGrid.dispatchEvent(new Event('scroll'));
   };
   renderProjects();
+
+  /* ---------- BANDA: selección que se desliza sola (el movimiento está en hero-footer.js) ---------- */
+  const beltTrack = document.querySelector('#belt .belt-track');
+  if (beltTrack) {
+    const BELT = ['Casabe', 'Piso 27', 'A&C Aura Cleaning', 'Casa Batey', 'Contraluz Estudio', 'Calle 8', 'Navaja Club', 'Colegio Mamey', 'Umbral Inmobiliaria', 'Nácar Salón & Spa'];
+    const cards = BELT.map(n => projects.find(p => p.name === n)).filter(Boolean).map(p => {
+      const file = p.img.split('/').pop().split('.')[0];
+      return `<a class="belt-card" href="${p.demo}" target="_blank" rel="noopener" draggable="false">
+        <span class="belt-shot"><img src="demos/previews/md/${file}.webp" alt="" width="840" height="564" decoding="async" loading="lazy" draggable="false"><span class="belt-go">${p.featured ? 'Ver sitio' : 'Ver Demo'}</span></span>
+        <span class="belt-name">${p.name}</span><span class="belt-cat">${p.catLabel}</span></a>`;
+    }).join('');
+    beltTrack.innerHTML = `<div class="belt-set">${cards}</div><div class="belt-set" aria-hidden="true">${cards}</div>`;
+    beltTrack.querySelectorAll('[aria-hidden] a').forEach(a => { a.tabIndex = -1; });
+  }
   if (moreBtn) moreBtn.addEventListener('click', () => {
     showAll = true;
     renderProjects();
-    // Deja a la vista el primero de los que acaban de aparecer
-    setTimeout(() => {
-      const card = portfolioGrid.children[FIRST];
-      const x = card.offsetLeft - portfolioGrid.children[0].offsetLeft;
-      portfolioGrid.scrollLeft = x;
-      portfolioGrid.dispatchEvent(new CustomEvent('sdm:goto', { detail: x }));
-      portfolioGrid.focus({ preventScroll: true });
-    }, 0);
+    // El teclado sigue en el primero de los que acaban de aparecer
+    const link = portfolioGrid.children[FIRST].querySelector('a');
+    if (link) link.focus({ preventScroll: true });
   });
 
   document.querySelectorAll('.filter-btn').forEach(btn => {

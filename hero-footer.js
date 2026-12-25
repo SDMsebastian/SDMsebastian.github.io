@@ -71,110 +71,72 @@
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.lang-switch')) setTimeout(label, 30); });
 })();
 
-/* galería del portafolio: flechas, barra de avance y arrastre con el mouse */
+/* banda de proyectos: se desliza sola y se detiene cuando la persona quiere mirar */
 (function () {
-  var g = document.getElementById('portfolioGrid');
-  if (!g) return;
-  var prev = document.getElementById('pPrev'), next = document.getElementById('pNext'), prog = document.getElementById('pProg');
-  function step() { var c = g.querySelector('.p-card'); return c ? c.getBoundingClientRect().width + 22 : 300; }
-  function update() {
-    var max = g.scrollWidth - g.clientWidth;
-    var vis = g.scrollWidth ? g.clientWidth / g.scrollWidth : 1;
-    if (prog) { prog.style.width = Math.max(8, vis * 100) + '%'; prog.style.marginLeft = (max > 0 ? (g.scrollLeft / g.scrollWidth) * 100 : 0) + '%'; }
-    if (prev) prev.disabled = g.scrollLeft <= 2;
-    if (next) next.disabled = g.scrollLeft >= max - 2;
-    g.classList.toggle('at-end', g.scrollLeft >= max - 2);
+  var belt = document.getElementById('belt');
+  if (!belt) return;
+  var view = belt.querySelector('.belt-view'), track = belt.querySelector('.belt-track'), btn = document.getElementById('beltToggle');
+  var SPEED = 42;                       // píxeles por segundo
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x = 0, w = 0, v = still ? 0 : SPEED, fling = 0, last = 0, raf = 0, seen = false;
+  var paused = still, hover = false, focus = false, holdUntil = 0;
+  var down = false, moved = false, block = false, sx = 0, px = 0, pt = 0;
+  function measure() { var set = belt.querySelector('.belt-set'); w = set ? set.getBoundingClientRect().width : 0; }
+  function put() { if (w) x = ((x % w) + w) % w; track.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+  function stopped() { return paused || hover || focus || down || performance.now() < holdUntil; }
+  function tick(now) {
+    if (!w) measure();
+    raf = 0; var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    var stop = stopped();
+    v += ((stop ? 0 : SPEED) - v) * Math.min(1, dt * 5);      // frena y arranca suave
+    fling *= Math.pow(0.03, dt); if (Math.abs(fling) < 4) fling = 0;
+    if (!down) { x += (v + fling) * dt; put(); }
+    belt.classList.toggle('is-still', stop);
+    if (seen && !document.hidden) raf = requestAnimationFrame(tick);
   }
-  if (prev) prev.addEventListener('click', function () { g.scrollBy({ left: -step(), behavior: 'smooth' }); });
-  if (next) next.addEventListener('click', function () { g.scrollBy({ left: step(), behavior: 'smooth' }); });
-  g.addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  g.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { g.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { g.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
+  function run() { if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function label() {
+    var en = document.documentElement.lang === 'en';
+    btn.setAttribute('aria-label', paused ? (en ? 'Resume movement' : 'Reanudar el movimiento') : (en ? 'Pause movement' : 'Pausar el movimiento'));
+    belt.classList.toggle('is-paused', paused);
+  }
+  btn.addEventListener('click', function () { paused = !paused; holdUntil = 0; label(); });
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  view.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  view.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+  view.addEventListener('focusin', function (e) {
+    if (!e.target.matches(':focus-visible')) return;
+    focus = true; view.scrollLeft = 0; measure();
+    x = e.target.offsetLeft - 24; put();
   });
-  // drag with the mouse (touch already swipes natively)
-  var down = false, sx = 0, sl = 0, moved = false;
-  g.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; });
+  view.addEventListener('focusout', function () { focus = false; });
+
+  // con el dedo: el primer toque la detiene; ya quieta, el toque abre el proyecto
+  view.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    block = e.pointerType !== 'mouse' && !stopped();
+    down = true; moved = false; fling = 0; sx = px = e.clientX; pt = e.timeStamp;
+  });
   addEventListener('pointermove', function (e) {
     if (!down) return;
-    var dx = e.clientX - sx;
-    if (!moved && Math.abs(dx) > 6) { moved = true; g.classList.add('dragging'); }
-    if (moved) g.scrollLeft = sl - dx;
+    if (!moved && Math.abs(e.clientX - sx) > 6) { moved = true; belt.classList.add('dragging'); }
+    if (!moved) return;
+    var d = px - e.clientX, t = Math.max(1, e.timeStamp - pt);
+    x += d; put(); fling = fling * 0.6 + (d / t * 1000) * 0.4; px = e.clientX; pt = e.timeStamp;
   });
-  addEventListener('pointerup', function () {
-    if (!down) return; down = false;
-    if (moved) {
-      g.classList.remove('dragging');
-      var s = step(); g.scrollTo({ left: Math.round(g.scrollLeft / s) * s, behavior: 'smooth' });
-    }
-  });
-  new MutationObserver(update).observe(g, { childList: true });
-  update();
-})();
+  function up(e) {
+    if (!down) return; down = false; belt.classList.remove('dragging');
+    if (e.timeStamp - pt > 90) fling = 0;
+    if (e.pointerType !== 'mouse') holdUntil = performance.now() + 6000;
+  }
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  view.addEventListener('click', function (e) { if (moved || block) { e.preventDefault(); moved = block = false; } }, true);
+  view.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
-/* portafolio: al bajar con el scroll, la galería se desliza hacia los lados (pantallas grandes) */
-(function () {
-  var g = document.getElementById('portfolioGrid');
-  var filters = document.querySelector('#portafolio .portfolio-filters');
-  var rail = document.querySelector('#portafolio .p-rail');
-  if (!g || !filters || !rail) return;
-  var pin = document.createElement('div'); pin.className = 'p-pin';
-  filters.parentNode.insertBefore(pin, filters); pin.appendChild(filters); pin.appendChild(rail);
-  var spacer = document.createElement('div'); spacer.className = 'p-spacer'; pin.after(spacer);
-  var mqW = matchMedia('(min-width: 900px)'), mqR = matchMedia('(prefers-reduced-motion: reduce)');
-  var on = false, max = 0, top = 0, start = 0, cur = 0, target = 0, raf = 0;
-  function docTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
-  function layout() {
-    var want = mqW.matches && !mqR.matches;
-    pin.classList.remove('on'); g.classList.remove('pinned'); spacer.style.height = '0px';
-    pin.classList.toggle('cmp', want);
-    max = g.scrollWidth - g.clientWidth;
-    var h = pin.offsetHeight;
-    on = want && max > 40 && h < innerHeight - 76;
-    if (!on) { pin.classList.remove('cmp'); max = g.scrollWidth - g.clientWidth; return; }
-    top = Math.max(78, Math.round((innerHeight - h) / 2 + 34));
-    pin.style.top = top + 'px'; pin.classList.add('on'); g.classList.add('pinned');
-    spacer.style.height = Math.round(max * 1.15) + 'px';
-    start = calcStart();
-    frame(true);
-  }
-  function calcStart() { return docTop(spacer) - pin.offsetHeight - top; }
-  function prog() { start = calcStart(); return Math.min(1, Math.max(0, (scrollY - start) / (max * 1.15))); }
-  function frame(jump) {
-    if (!on) return;
-    target = prog() * max;
-    if (jump === true) { cur = target; g.scrollLeft = cur; return; }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-  function tick() {
-    raf = 0; cur += (target - cur) * 0.18;
-    if (Math.abs(target - cur) < 0.5) cur = target;
-    g.scrollLeft = cur;
-    if (cur !== target) raf = requestAnimationFrame(tick);
-  }
-  addEventListener('scroll', frame, { passive: true });
-  addEventListener('resize', function () { clearTimeout(layout.t); layout.t = setTimeout(layout, 150); });
-  mqW.addEventListener && mqW.addEventListener('change', layout);
-  // en modo deslizar, las flechas mueven la página para que todo quede sincronizado
-  function card() { var c = g.querySelector('.p-card'); return c ? c.getBoundingClientRect().width + 22 : 300; }
-  ['pPrev', 'pNext'].forEach(function (id, k) {
-    var b = document.getElementById(id); if (!b) return;
-    b.addEventListener('click', function (e) {
-      if (!on) return; e.stopImmediatePropagation();
-      var to = Math.min(max, Math.max(0, target + (k ? 1 : -1) * card()));
-      scrollTo({ top: start + (to / max) * max * 1.15, behavior: 'smooth' });
-    }, true);
-  });
-  g.addEventListener('pointerdown', function (e) { if (on && e.pointerType === 'mouse') e.stopImmediatePropagation(); }, true);
-  // al cambiar de filtro, recalcula y vuelve al inicio de la galería si ya estabas dentro
-  new MutationObserver(function () {
-    var inside = on && scrollY > start;
-    layout();
-    if (on && inside) scrollTo({ top: start, behavior: 'auto' });
-  }).observe(g, { childList: true });
-  g.addEventListener('sdm:goto', function (e) { if (on) scrollTo({ top: start + Math.min(max, e.detail) * 1.15, behavior: 'auto' }); });
-  addEventListener('load', layout);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  layout();
+  new IntersectionObserver(function (en) { seen = en[0].isIntersecting; measure(); run(); }, { rootMargin: '120px' }).observe(belt);
+  document.addEventListener('visibilitychange', run);
+  addEventListener('resize', function () { var k = w ? x / w : 0; measure(); x = k * w; put(); });
+  document.addEventListener('DOMContentLoaded', measure);
+  measure(); label();
 })();

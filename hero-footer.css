@@ -73,25 +73,6 @@ footer.ff{padding:110px 0 30px;border-top:1px solid var(--border);background:#09
 [data-theme="dark"] .theme-btn .i-moon{display:none}
 
 /* ---------- PORTAFOLIO EN GALERÍA DESLIZANTE ---------- */
-.p-rail{position:relative}
-.portfolio-grid{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:6px 2px 28px;scrollbar-width:none;cursor:grab;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent)}
-.portfolio-grid.at-end{-webkit-mask:none;mask:none}
-.portfolio-grid::-webkit-scrollbar{display:none}
-.portfolio-grid.dragging{cursor:grabbing;scroll-snap-type:none}
-.portfolio-grid.dragging *{pointer-events:none}
-.portfolio-grid .p-card{flex:0 0 clamp(280px,31%,380px);scroll-snap-align:start;display:flex;flex-direction:column}
-.portfolio-grid .p-card:hover{transform:translateY(-4px)}
-.portfolio-grid .p-body{display:flex;flex-direction:column;flex:1}
-.portfolio-grid .p-actions{margin-top:auto}
-.p-rail-ui{display:flex;align-items:center;gap:24px;margin-top:8px}
-.p-progress{flex:1;height:2px;background:var(--border-strong);border-radius:2px;overflow:hidden}
-.p-progress i{display:block;height:100%;width:30%;background:var(--gradient-brand);border-radius:2px;transform-origin:left;transition:width .2s,margin-left .2s}
-.p-arrows{display:flex;gap:10px}
-.p-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text);transition:background .25s,border-color .25s,opacity .25s}
-.p-arrow:hover:not(:disabled){background:var(--text);color:var(--bg);border-color:var(--text)}
-.p-arrow:disabled{opacity:.35;cursor:default}
-.p-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:640px){.portfolio-grid .p-card{flex-basis:84%}.p-arrows{display:none}}
 
 /* ---------- TEMA CLARO (principal) ---------- */
 html:not([data-theme="dark"]){
@@ -126,15 +107,45 @@ body,.glass-card,.navbar{transition:background-color .35s,color .35s,border-colo
 html:not([data-theme="dark"]) .p-cat{color:#1D4ED8}
 .btn-whatsapp{background:#15803D}
 html:not([data-theme="dark"]) .p-tech span{color:#52525B}
-.p-pin.on{position:sticky;z-index:2}
-.portfolio-grid.pinned{scroll-snap-type:none;cursor:default;overflow-x:hidden}
-.p-pin.cmp .portfolio-filters{margin-bottom:22px}
-.p-pin.cmp .p-preview{aspect-ratio:16/10}
-.p-pin.cmp .p-body{padding:16px 22px 20px}
-.p-pin.cmp .p-title{margin:2px 0 6px}
-.p-pin.cmp .p-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
-.p-pin.cmp .p-tech{display:none}
-.p-pin.cmp .portfolio-grid{padding-bottom:16px}
 
-#pMore{flex:none}#pMore[hidden]{display:none}
-@media (max-width:640px){.p-rail-ui{flex-wrap:wrap;gap:18px}.p-progress{flex:1 0 100%}#pMore{width:100%}}
+/* portafolio: cuadrícula */
+.portfolio-grid .p-card{display:flex;flex-direction:column}
+.portfolio-grid .p-body{display:flex;flex-direction:column;flex:1}
+.portfolio-grid .p-actions{margin-top:auto}
+.p-more{display:flex;justify-content:center;margin-top:36px}#pMore[hidden]{display:none}
+@media (max-width:640px){
+  .portfolio-grid{gap:14px}
+  .portfolio-grid .p-card{flex-direction:row;align-items:stretch}
+  .portfolio-grid .p-preview{flex:0 0 38%;aspect-ratio:auto;padding:10px;min-height:0}
+  .portfolio-grid .p-browser-bar,.portfolio-grid .p-desc,.portfolio-grid .p-tech{display:none}
+  .portfolio-grid .p-shot img{object-position:top left}
+  .portfolio-grid .p-live{top:6px;right:6px;font-size:10px;padding:3px 8px}
+  .portfolio-grid .p-body{padding:14px;min-width:0}
+  .portfolio-grid .p-title{font-size:17px;line-height:1.2;margin-bottom:12px}
+  .portfolio-grid .p-cat{margin-bottom:4px}
+  .portfolio-grid .p-actions{flex-direction:column;gap:8px}
+  .portfolio-grid .p-actions .btn{padding:9px 12px;min-height:40px}
+  #pMore{width:100%}
+}
+
+/* portafolio: banda que se desliza sola */
+.belt{position:relative;margin-bottom:56px}
+.belt-view{overflow:hidden;touch-action:pan-y;cursor:grab;padding:8px 0;user-select:none;-webkit-user-select:none}
+.belt.dragging .belt-view{cursor:grabbing}
+.belt-track{display:flex;width:max-content;will-change:transform}
+.belt-set{display:flex;flex:none}
+.belt-card{flex:none;width:clamp(270px,31vw,440px);margin-right:22px;color:var(--text);-webkit-touch-callout:none}
+.belt-shot{position:relative;display:block;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--border)}
+.belt-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .9s var(--ease)}
+.belt-go{position:absolute;left:14px;bottom:14px;background:#fff;color:#0E0E12;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.belt-name{display:block;font-family:var(--font-display);font-weight:800;font-size:18px;line-height:1.25;margin-top:14px}
+.belt-cat{display:block;font-size:14px;color:var(--text-secondary);margin-top:2px}
+.belt-card:focus-visible{outline:3px solid var(--primary);outline-offset:4px;border-radius:16px}
+.belt-card:focus-visible .belt-go{opacity:1;transform:none}
+@media (hover:hover){.belt-card:hover .belt-go{opacity:1;transform:none}.belt-card:hover .belt-shot img{transform:scale(1.03)}}
+@media (hover:none){.belt.is-still .belt-go{opacity:1;transform:none}}
+.belt-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:16px auto 0;border-radius:50%;border:1px solid var(--border-strong);color:var(--text)}
+.belt-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.belt-toggle .i-play,.belt.is-paused .belt-toggle .i-pause{display:none}.belt.is-paused .belt-toggle .i-play{display:inline}
+.belt-toggle:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (max-width:640px){.belt{margin-bottom:40px}.belt-card{width:76vw;margin-right:14px}}
