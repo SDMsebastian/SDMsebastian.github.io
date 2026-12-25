@@ -282,6 +282,7 @@
     'Agencia de excursiones con próximas salidas, precio por destino y plano para elegir el asiento en la guagua.': 'Tour agency with upcoming departures, prices by destination and a seat map to choose your spot on the bus.',
     'Mapa por sector': 'Neighborhood map', 'Calculadora': 'Calculator', 'Cuota mensual': 'Monthly payment', 'Inventario': 'Inventory', 'Comparador': 'Comparison',
     'Buscador por edad': 'Search by age', 'Requisitos': 'Requirements', 'Agenda de visitas': 'Visit booking', 'Salidas': 'Departures', 'Elegir asiento': 'Seat selection',
+    'Páginas para restaurantes, barberías, clínicas, tiendas, hoteles y más.': 'Websites for restaurants, barbershops, clinics, shops, hotels and more.',
     'Selección de proyectos en movimiento': 'Moving selection of projects',
     // Atributos
     'Abrir menú': 'Open menu', 'Tu nombre': 'Your name', 'Nombre de tu negocio': 'Your business name',
