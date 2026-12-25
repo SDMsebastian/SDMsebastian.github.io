@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colegio Mamey · De maternal a secundaria en Arroyo Hondo (demo)</title>
+<meta name="description" content="Colegio Mamey: mueve la edad de tu hijo y mira su nivel, horario, mensualidad y requisitos. Agenda una visita por WhatsApp. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffc93c;--ink:#1b2a4a;--mamey:#ff7a45;--leaf:#1f8a5b;--sky:#bfe3f8;--paper:#fff;--mute:#56627c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{width:min(1180px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(34px,4.6vw,58px)}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:600;padding:15px 26px;border-radius:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);transition:background .6s}
+header .w{display:flex;justify-content:space-between;align-items:center;height:76px;gap:20px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.03em}
+.logo i{width:32px;height:32px;background:var(--mamey);border-radius:50% 50% 50% 8px;border:3px solid var(--ink)}
+header nav{display:flex;gap:28px;font-weight:600}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--bg);transition:background .6s;padding:34px 0 76px;border-radius:0 0 56px 56px}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+h1{font-size:clamp(42px,5.7vw,78px);text-wrap:balance}
+.age{display:flex;align-items:baseline;gap:14px;margin:22px 0 4px}
+.age b{font-size:clamp(110px,14vw,190px);line-height:.85;font-weight:800;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.age span{font-size:28px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:52px;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:10px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:18px;border-radius:10px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-14px;border-radius:50% 50% 50% 12px;background:var(--mamey);border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:40px;height:40px;border-radius:50% 50% 50% 12px;background:var(--mamey);border:4px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;font-weight:600}
+.card{background:#fff;border:4px solid var(--ink);border-radius:34px;overflow:hidden}
+.card .ph{height:270px;border-bottom:4px solid var(--ink)}
+.card .in{padding:26px 28px 28px}
+.card h3{font-size:36px}
+.card p{margin:8px 0 18px;color:var(--mute)}
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.fx div{border-top:3px solid var(--ink);padding-top:8px;font-size:15px;color:var(--mute)}
+.fx b{display:block;color:var(--ink);font-size:20px;line-height:1.2}
+section{padding:100px 0}
+.day{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.day .l{position:sticky;top:110px}.day .l p{margin:18px 0 0;color:var(--mute);max-width:380px}
+.tabs{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.tabs button{border:3px solid var(--ink);border-radius:12px;padding:9px 16px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tl li{list-style:none;display:grid;grid-template-columns:104px 1fr;gap:22px;padding:22px 0;border-bottom:3px solid var(--ink)}
+.tl li:first-child{border-top:3px solid var(--ink)}
+.tl b{font-size:24px;font-weight:800;letter-spacing:-.02em}.tl h3{font-size:24px;margin-bottom:4px}.tl p{color:var(--mute)}
+.pics{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;height:380px}
+.pics div{border-radius:30px;overflow:hidden}
+.adm{background:var(--sky)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.ck label{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:2px solid rgba(27,42,74,.25);cursor:pointer;font-weight:600;font-size:19px}
+.ck input{appearance:none;width:30px;height:30px;flex:none;border:3px solid var(--ink);border-radius:9px;background:#fff;display:grid;place-items:center}
+.ck input:checked{background:var(--leaf)}.ck input:checked:after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.ck small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.pg{height:20px;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;margin:26px 0 10px}.pg i{display:block;height:100%;width:0;background:var(--leaf);transition:width .4s}
+.vis{background:#fff;border:4px solid var(--ink);border-radius:34px;padding:32px}
+.vis h3{font-size:30px;margin-bottom:18px}.vis fieldset{border:0;margin-bottom:20px}.vis legend{font-weight:600;margin-bottom:10px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ch button{border:2px solid var(--ink);border-radius:12px;padding:10px 4px;font-weight:600;line-height:1.2}
+.ch button small{display:block;font-weight:400}
+.ch button[aria-pressed=true]{background:var(--mamey)}
+.vis input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;padding:13px 14px;background:#fff}
+.vis .btn{width:100%;text-align:center}
+footer{background:var(--ink);color:#fff;padding:44px 0 90px}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.badge{position:fixed;left:16px;bottom:16px;z-index:30;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:600}
+@media(max-width:900px){header nav{display:none}.hg,.day,.ag{grid-template-columns:1fr;gap:36px}.day .l{position:static}.pics{grid-template-columns:1fr 1fr;height:auto}.pics div{height:180px}.pics div:first-child{grid-column:1/-1;height:230px}section{padding:72px 0}.hero{padding-top:20px;border-radius:0 0 36px 36px}.card .ph{height:200px}}
+@media(max-width:480px){.tl li{grid-template-columns:82px 1fr;gap:12px}.tl b{font-size:20px}.vis{padding:22px 18px}.card .in{padding:22px 20px}.fx b{font-size:17px}header .btn{padding:11px 14px;font-size:15px;white-space:nowrap}.logo{font-size:20px}.logo i{width:26px;height:26px}}
+@media(max-width:560px){.badge{left:10px;bottom:10px;padding:6px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#top"><i></i>Colegio Mamey</a><nav><a href="#dia">Un día aquí</a><a href="#admision">Admisión</a><a href="#visita">Visítanos</a></nav><a class="btn" href="#visita">Agendar visita</a></div></header>
+<main id="top">
+<div class="hero"><div class="w hg">
+  <div>
+    <h1>¿Cuántos años tiene tu hijo?</h1>
+    <div class="age"><b id="n">6</b><span id="u">años</span></div>
+    <input type="range" id="r" min="0" max="17" value="6" aria-label="Edad de tu hijo">
+    <div class="ends"><span>3 meses</span><span>17 años</span></div>
+  </div>
+  <div class="card" aria-live="polite"><div class="ph"><img id="im" alt=""></div><div class="in"><h3 id="lv"></h3><p id="ds"></p><div class="fx"><div>Horario<b id="hr"></b></div><div>Mensualidad<b id="pr"></b></div><div>Por aula<b id="au"></b></div></div><a class="btn" href="#visita" id="go"></a></div></div>
+</div></div>
+<section id="dia"><div class="w day">
+  <div class="l"><h2>Así es un día en Mamey</h2><p>Sin sorpresas: esto es lo que hace tu hijo desde que lo dejas en la puerta.</p><div class="tabs" id="tb"></div></div>
+  <ul class="tl" id="tl"></ul>
+</div></section>
+<div class="w pics">
+  <div><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=75" alt="Estudiantes levantando la mano en clase" loading="lazy"></div>
+  <div><img src="https://images.unsplash.com/photo-1564429238817-393bd4286b2d?auto=format&fit=crop&w=700&q=75" alt="Mesa con letras de madera y masilla" loading="lazy"></div>
+  <div><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=700&q=75" alt="Niño trabajando en el aula" loading="lazy"></div>
+</div>
+<div style="height:100px"></div>
+<section class="adm" id="admision"><div class="w ag">
+  <div><h2>Lo que necesitas para inscribirlo</h2><div class="pg"><i id="pb"></i></div><p id="pt" style="font-weight:600"></p><div class="ck" id="ck"></div></div>
+  <form class="vis" id="visita"><h3>Ven a conocernos</h3>
+    <fieldset><legend>Elige el día</legend><div class="ch" id="dd"></div></fieldset>
+    <fieldset><legend>Elige la hora</legend><div class="ch" id="hh"></div></fieldset>
+    <fieldset><legend><label for="nm">Tu nombre</label></legend><input type="text" id="nm" required autocomplete="name"></fieldset>
+    <button class="btn" type="submit">Confirmar por WhatsApp</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="w"><div class="logo"><i></i>Colegio Mamey</div><span>Arroyo Hondo, Santo Domingo<br>Lunes a viernes, 7:00 a.m. a 4:00 p.m.</span><span>WhatsApp 829-989-5998<br>Colegio de ejemplo, con precios de muestra.</span></div></footer>
+<a class="badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),U=(i,w)=>`https://images.unsplash.com/photo-${i}?auto=format&fit=crop&w=${w||900}&q=75`;
+const L=[
+{k:'Maternal',a:[0,1,2],bg:'#ffc93c',im:'1503454537195-1dcabb73ffb9',h:'7:30 a 4:00',p:'RD$14,500',c:'8 niños',d:'Rutinas de sueño y comida como en casa, mucho juego y un reporte diario para ti.',docs:['Acta de nacimiento','Tarjeta de vacunas','Certificado del pediatra','2 fotos 2x2']},
+{k:'Inicial',a:[3,4,5],bg:'#ff9a6b',im:'1564429238817-393bd4286b2d',h:'7:45 a 12:30',p:'RD$12,800',c:'16 niños',d:'Letras, números e inglés a través del juego, la música y el huerto.',docs:['Acta de nacimiento','Tarjeta de vacunas','Certificado médico','4 fotos 2x2']},
+{k:'Primaria',a:[6,7,8,9,10,11],bg:'#8fd9ae',im:'1588072432836-e10032774350',h:'7:30 a 1:30',p:'RD$13,600',c:'22 niños',d:'Lectura todos los días, robótica desde 3ro y programa bilingüe.',docs:['Acta de nacimiento','Récord de notas del grado anterior','Certificado médico','Carta de saldo del colegio anterior','4 fotos 2x2']},
+{k:'Secundaria',a:[12,13,14,15,16,17],bg:'#9ccbf5',im:'1571260899304-425eee4c7efc',h:'7:30 a 2:15',p:'RD$15,900',c:'24 jóvenes',d:'Preparación para Pruebas Nacionales, orientación vocacional y proyectos reales.',docs:['Acta de nacimiento','Récord de notas de los dos últimos años','Certificado médico','Carta de saldo y de conducta','4 fotos 2x2']}];
+const T={Maternal:[['7:30','Llegada con abrazo','La misma cuidadora recibe a tu bebé cada mañana.'],['9:00','Juego y estimulación','Texturas, música y gateo en un salón acolchado.'],['12:00','Almuerzo y siesta','Seguimos su rutina, no la nuestra.'],['3:30','Reporte del día','Te llega por WhatsApp con fotos, comida y sueño.']],
+Inicial:[['7:45','Círculo de la mañana','Cuentan cómo están y qué quieren hacer hoy.'],['8:30','Letras y números','Con masilla, bloques y cuentos.'],['10:00','Merienda y huerto','Cada curso cuida su propia siembra.'],['11:15','Inglés cantado','Todos los días, sin libros todavía.']],
+Primaria:[['7:30','Media hora de lectura','Cada quien elige su libro.'],['8:00','Lengua y matemáticas','Las materias fuertes, cuando están más despiertos.'],['10:45','Ciencias o robótica','Experimentos y proyectos en equipo.'],['12:30','Deporte o arte','Fútbol, voleibol, pintura o música.']],
+Secundaria:[['7:30','Matemáticas y ciencias','Con laboratorio dos veces por semana.'],['10:00','Inglés por niveles','Agrupados por dominio, no por edad.'],['11:30','Proyecto','Un problema real del barrio, todo el trimestre.'],['1:15','Tutoría','Apoyo por materia y orientación vocacional.']]};
+const O=['1ro','2do','3ro','4to','5to','6to'];let cur=L[2],day,hour,grade='';
+function set(){const v=+$('#r').value;const l=L.find(x=>x.a.includes(v));
+ $('#n').textContent=v||3;$('#u').textContent=v?(v==1?'año':'años'):'meses';
+ grade=l.k=='Primaria'?O[v-6]+' de primaria':l.k=='Secundaria'?O[v-12]+' de secundaria':l.k=='Inicial'?['Prekínder','Kínder','Preprimario'][v-3]:'Maternal';
+ $('#lv').textContent=grade;$('#ds').textContent=l.d;$('#hr').textContent=l.h;$('#pr').textContent=l.p;$('#au').textContent=l.c;$('#go').textContent='Conocer '+(l.k=='Maternal'?'maternal':grade.replace(/^P|^K/,m=>m.toLowerCase()));
+ document.documentElement.style.setProperty('--bg',l.bg);if($('#im').dataset.k!=l.k){$('#im').src=U(l.im);$('#im').alt='Aula de '+l.k.toLowerCase();$('#im').dataset.k=l.k;docs(l);tab(l.k)}cur=l}
+function tab(k){$('#tb').innerHTML=L.map(l=>`<button type="button" aria-pressed="${l.k==k}">${l.k}</button>`).join('');$('#tl').innerHTML=T[k].map(x=>`<li><b>${x[0]}</b><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join('')}
+$('#tb').onclick=e=>{if(e.target.tagName=='BUTTON')tab(e.target.textContent)};
+function docs(l){$('#ck').innerHTML=l.docs.map(d=>`<label><input type="checkbox"><span>${d}</span></label>`).join('');prog()}
+function prog(){const a=[...document.querySelectorAll('#ck input')],n=a.filter(x=>x.checked).length;$('#pb').style.width=n/a.length*100+'%';$('#pt').textContent=n==a.length?'Todo listo. Solo falta tu visita.':n?`Tienes ${n} de ${a.length}. Marca lo que ya conseguiste.`:'Marca lo que ya tienes y te decimos qué falta.'}
+$('#ck').onchange=prog;$('#r').oninput=set;
+const D=[];let d=new Date();while(D.length<8){d=new Date(d.getTime()+864e5);if(d.getDay()%6&&!['25/12','1/1'].includes(d.getDate()+'/'+(d.getMonth()+1)))D.push(d)}
+const pick=(el,a,f)=>{el.innerHTML=a.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x}</button>`).join('');f(0);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach((c,i)=>{c.setAttribute('aria-pressed',c==b);if(c==b)f(i)})}};
+const wd=x=>x.toLocaleDateString('es-DO',{weekday:'short'}).replace('.',''),dm=x=>x.toLocaleDateString('es-DO',{day:'numeric',month:'short'}).replace('.','');
+pick($('#dd'),D.map(x=>`${wd(x)}<small>${dm(x)}</small>`),i=>day=D[i]);
+const H=['8:30','9:30','10:30','2:00'];pick($('#hh'),H,i=>hour=H[i]);
+$('#visita').onsubmit=e=>{e.preventDefault();open('https://wa.me/18299895998?text='+encodeURIComponent(`Hola Colegio Mamey, soy ${$('#nm').value}. Quiero visitar el colegio el ${day.toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long'})} a las ${hour}, para ${grade}.`),'_blank')};
+set();
+</script>
+</body></html>

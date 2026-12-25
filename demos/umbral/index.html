@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbral Inmobiliaria · Apartamentos y casas en el Distrito Nacional (demo)</title>
+<meta name="description" content="Umbral Inmobiliaria: elige el sector en el mapa, filtra por precio y habitaciones, calcula la cuota y agenda la visita por WhatsApp. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14233a;--bg:#e6edf2;--card:#fff;--brick:#b8432f;--sea:#8fb9cc;--mute:#566579;--line:#c9d5de}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.w{width:min(1280px,calc(100% - 48px));margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:flex-end;gap:10px;font-weight:700;font-size:23px;letter-spacing:-.03em;line-height:1}
+.logo svg{width:26px;height:30px}
+header nav{display:flex;gap:30px;font-weight:500}header nav a:hover{color:var(--brick)}
+.btn{background:var(--brick);color:#fff;font-weight:600;padding:13px 22px;border-radius:4px;display:inline-block;transition:background .2s}.btn:hover{background:#97341f}
+.hero{display:grid;grid-template-columns:.86fr 1.14fr;gap:40px;align-items:center;padding:44px 0 30px}
+h1{font-size:clamp(40px,4.9vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.hero p{font-size:19px;color:var(--mute);margin:22px 0 28px;max-width:430px}
+.map{background:#fff;border-radius:6px;overflow:hidden}
+.map svg{display:block;width:100%}
+.map g{cursor:pointer}.map polygon{fill:#dfe7ec;stroke:#fff;stroke-width:5;transition:fill .2s}
+.map g:hover polygon{fill:#c4d3dc}.map g.on polygon{fill:var(--ink)}.map text{font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.map .c{font-weight:400;font-size:12.5px;fill:var(--mute)}.map g.on text{fill:#fff}
+.bar{position:sticky;top:72px;z-index:15;background:var(--ink);color:#fff}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:14px 0}
+.seg{display:flex;border:1px solid #51617a;border-radius:4px;overflow:hidden}.seg button{padding:9px 18px;font-weight:600}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.bar label{display:flex;align-items:center;gap:10px}.bar select{background:var(--ink);border:1px solid #51617a;border-radius:4px;padding:9px 12px}
+.bar input[type=range]{accent-color:#fff;width:170px}.bar output{font-weight:600;min-width:104px;font-variant-numeric:tabular-nums}
+.res{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:44px 0 22px}.res h2{font-size:30px;letter-spacing:-.03em;font-weight:600}
+.res button{color:var(--brick);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 24px}
+.p{display:flex;flex-direction:column;text-align:left;position:relative}
+.p .im{height:260px;border-radius:6px;overflow:hidden;background:var(--sea)}.p img{transition:transform .6s}.p:hover img{transform:scale(1.04)}
+.p .pr{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:14px;font-variant-numeric:tabular-nums}.p .pr small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.p h3{font-size:17px;font-weight:600}.p span{color:var(--mute)}
+.none{grid-column:1/-1;background:#fff;border-radius:6px;padding:48px;font-size:19px}
+.own{margin-top:100px;background:#fff}.own .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:80px 0}
+.own h2{font-size:clamp(32px,3.8vw,52px);line-height:1.04;letter-spacing:-.04em;font-weight:600}
+.own p{color:var(--mute);font-size:18px;margin:16px 0 26px;max-width:460px}.own .ph{height:400px;border-radius:6px;overflow:hidden}
+footer{background:var(--ink);color:#c8d2de;padding:46px 0 90px}footer .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+dialog{border:0;padding:0;margin:auto;width:min(1040px,calc(100% - 32px));max-height:92vh;border-radius:8px;color:var(--ink)}dialog::backdrop{background:rgba(12,22,38,.72)}
+.dg{display:grid;grid-template-columns:1.1fr .9fr}.dg .im{min-height:560px;position:relative}.dg .im img{position:absolute;inset:0}
+.dx{padding:34px}.dx h3{font-size:28px;letter-spacing:-.03em;line-height:1.1;font-weight:600;padding-right:40px}.dx .pr{font-size:34px;font-weight:700;letter-spacing:-.04em;margin:12px 0}
+.sp{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:14px 0;margin-bottom:20px;color:var(--mute);font-size:14px}.sp b{display:block;font-size:20px;color:var(--ink)}
+.calc{background:var(--bg);border-radius:6px;padding:18px;margin-bottom:20px}.calc label{display:block;font-size:14px;margin-bottom:8px}.calc input{width:100%;accent-color:var(--brick)}
+.calc .q{font-size:28px;font-weight:700;letter-spacing:-.03em}.calc small{color:var(--mute)}
+.x{position:absolute;right:16px;top:16px;width:42px;height:42px;font-size:26px;line-height:1;z-index:2;background:#fff;border-radius:4px}
+.badge{position:fixed;left:16px;bottom:16px;z-index:30;background:#fff;color:#111;border:1px solid #111;border-radius:4px;padding:8px 13px;font-size:13px;font-weight:600}
+@media(max-width:960px){header nav{display:none}.hero,.own .w,.dg{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.dg .im{min-height:240px}.bar{position:static}}
+@media(max-width:620px){.w{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}.hero{padding-top:28px;gap:26px}.map text{font-size:18px}.map .c{font-size:15.5px}.dx{padding:24px 20px}.own .ph{height:260px}.bar input[type=range]{width:120px}.res{flex-wrap:wrap}}
+@media(max-width:560px){.badge{left:10px;bottom:10px;padding:6px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#top"><svg viewBox="0 0 26 30"><path d="M0 30V0h26v30h-7V7H7v23z" fill="#14233a"/><path d="M9 30V11l8 3v16z" fill="#b8432f"/></svg>Umbral</a><nav><a href="#lista">Propiedades</a><a href="#duenos">Soy propietario</a></nav><a class="btn" href="https://wa.me/18299895998?text=Hola%20Umbral%2C%20busco%20una%20propiedad" target="_blank" rel="noopener">Escríbenos</a></div></header>
+<main id="top">
+<div class="w hero">
+  <div><h1>Primero el sector. Después la casa.</h1><p>Toca dónde quieres vivir y mira lo que hay disponible hoy, con precio y cuota mensual.</p><a class="btn" href="#lista">Ver todas las propiedades</a></div>
+  <div class="map"><svg viewBox="0 0 640 430" id="map" role="group" aria-label="Mapa ilustrativo de sectores"></svg></div>
+</div>
+<div class="bar" id="lista"><div class="w">
+  <div class="seg" id="op"><button aria-pressed="true" data-v="Venta">Comprar</button><button aria-pressed="false" data-v="Alquiler">Alquilar</button></div>
+  <label>Habitaciones <select id="hb"><option value="0">Todas</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
+  <label>Hasta <input type="range" id="mx"><output id="mo"></output></label>
+</div></div>
+<div class="w"><div class="res"><h2 id="rt" aria-live="polite"></h2><button id="cl">Quitar filtros</button></div><div class="grid" id="g"></div></div>
+<section class="own" id="duenos"><div class="w"><div><h2>¿Tienes una propiedad para vender o alquilar?</h2><p>Mándanos el sector y unas fotos. Te respondemos con un precio de referencia y la publicamos con su propio enlace para compartir.</p><a class="btn" href="https://wa.me/18299895998?text=Hola%20Umbral%2C%20quiero%20publicar%20mi%20propiedad" target="_blank" rel="noopener">Publicar mi propiedad</a></div><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75" alt="Sala abierta con terraza"></div></div></section>
+</main>
+<footer><div class="w"><div><b style="color:#fff">Umbral Inmobiliaria</b><br>Santo Domingo, República Dominicana</div><div>WhatsApp 829-989-5998<br>Lunes a sábado, 9:00 a.m. a 6:00 p.m.</div><div>Inmobiliaria de ejemplo. Propiedades<br>y precios de muestra, mapa ilustrativo.</div></div></footer>
+<dialog id="dlg"></dialog>
+<a class="badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),U=(i,w)=>`https://images.unsplash.com/photo-${i}?auto=format&fit=crop&w=${w}&q=75`,F=n=>'US$'+Math.round(n).toLocaleString('en-US');
+const S=[['Arroyo Hondo','70,14 400,8 430,112 96,132'],['Evaristo Morales','96,132 232,124 240,216 112,226'],['Piantini','232,124 340,118 350,210 240,216'],['Naco','340,118 430,112 462,204 350,210'],['Bella Vista','112,226 290,213 300,304 128,318'],['La Esperilla','290,213 414,207 428,298 300,304'],['Gazcue','414,207 520,214 530,300 428,298'],['Zona Colonial','520,214 622,226 628,308 530,300'],['Mirador Sur','36,240 112,226 128,318 300,304 306,358 52,378']];
+const C={'Mirador Sur':[186,341]};
+const P=[
+{t:'Apartamento con terraza',s:'Piantini',o:'Venta',p:285000,h:3,b:3,m:182,k:2,i:'1600607687939-ce8a6c25118c'},
+{t:'Apartamento familiar',s:'Bella Vista',o:'Venta',p:198000,h:3,b:2,m:154,k:2,i:'1560448204-e02f11c3d0e2'},
+{t:'Casa con piscina',s:'Arroyo Hondo',o:'Venta',p:640000,h:4,b:5,m:480,k:4,i:'1600596542815-ffad4c1539a9'},
+{t:'Apartamento luminoso',s:'Naco',o:'Venta',p:172000,h:2,b:2,m:98,k:1,i:'1493809842364-78817add7ffb'},
+{t:'Casa de dos niveles',s:'Mirador Sur',o:'Venta',p:425000,h:4,b:4,m:360,k:3,i:'1600047509807-ba8f99d2cdde'},
+{t:'Villa contemporánea',s:'Arroyo Hondo',o:'Venta',p:720000,h:5,b:6,m:610,k:4,i:'1613490493576-7fde63acd811'},
+{t:'Torre nueva, piso 6',s:'Evaristo Morales',o:'Venta',p:158000,h:2,b:2,m:91,k:1,i:'1545324418-cc1a3fa10c00'},
+{t:'Penthouse con vista al mar',s:'Gazcue',o:'Venta',p:310000,h:3,b:3,m:210,k:2,i:'1600607687939-ce8a6c25118c'},
+{t:'Apartamento de dos habitaciones',s:'La Esperilla',o:'Venta',p:189000,h:2,b:2,m:112,k:2,i:'1502672260266-1c1ef2d93688'},
+{t:'Estudio amueblado',s:'Zona Colonial',o:'Alquiler',p:850,h:1,b:1,m:55,k:0,i:'1522708323590-d24dbb6b0267'},
+{t:'Apartamento con balcón',s:'La Esperilla',o:'Alquiler',p:1200,h:2,b:2,m:104,k:1,i:'1502672260266-1c1ef2d93688'},
+{t:'Apartamento remodelado',s:'Gazcue',o:'Alquiler',p:780,h:2,b:1,m:88,k:1,i:'1493809842364-78817add7ffb'},
+{t:'Casa con patio',s:'Arroyo Hondo',o:'Alquiler',p:1600,h:3,b:3,m:260,k:2,i:'1600047509807-ba8f99d2cdde'},
+{t:'Apartamento céntrico',s:'Bella Vista',o:'Alquiler',p:990,h:2,b:2,m:96,k:1,i:'1600607687939-ce8a6c25118c'},
+{t:'Apartamento con línea blanca',s:'Naco',o:'Alquiler',p:1450,h:3,b:2,m:140,k:2,i:'1560448204-e02f11c3d0e2'}];
+let sec='',op='Venta';
+const R={Venta:[150000,750000,10000],Alquiler:[700,1600,50]};
+function rng(){const r=R[op],m=$('#mx');m.min=r[0];m.max=r[1];m.step=r[2];m.value=r[1]}
+function map(){$('#map').innerHTML='<rect width="640" height="430" fill="#fff"/><path d="M0 386 Q160 372 306 366 T640 330 V430 H0Z" fill="#8fb9cc"/><text x="470" y="398" style="fill:#14233a;font-weight:500">Mar Caribe</text>'+S.map(([n,p])=>{const q=p.split(' ').map(x=>x.split(',').map(Number)),c=C[n]||[0,1].map(i=>q.reduce((a,b)=>a+b[i],0)/q.length),k=P.filter(x=>x.s==n&&x.o==op).length;return `<g tabindex="0" role="button" aria-pressed="${sec==n}" class="${sec==n?'on':''}" data-s="${n}"><polygon points="${p}"/>${(w=>w.map((t,j)=>`<text x="${c[0]}" y="${c[1]+(w.length>1?-10:0)+j*19}">${t}</text>`).join('')+`<text class="c" x="${c[0]}" y="${c[1]+(w.length>1?28:20)}">${k?k+(k>1?' disponibles':' disponible'):'Sin ofertas'}</text>`)(/Arroyo|Mirador|Gazcue|Naco|Piantini/.test(n)?[n]:n.split(' '))}</g>`}).join('')}
+function draw(){map();const mx=+$('#mx').value,hb=+$('#hb').value;$('#mo').textContent=F(mx);
+ const l=P.map((x,i)=>({...x,n:i})).filter(x=>x.o==op&&x.p<=mx&&x.h>=hb&&(!sec||x.s==sec));
+ $('#rt').textContent=(l.length==1?'1 propiedad':l.length+' propiedades')+(sec?' en '+sec:' en el Distrito Nacional');
+ $('#g').innerHTML=l.map(x=>`<button class="p" data-n="${x.n}"><div class="im"><img loading="lazy" src="${U(x.i,700)}" alt="${x.t}"></div><div class="pr">${F(x.p)}${x.o=='Alquiler'?' <small>al mes</small>':''}</div><h3>${x.t}, ${x.s}</h3><span>${x.h} hab., ${x.b} ${x.b>1?'baños':'baño'}, ${x.m} m²</span></button>`).join('')||'<div class="none">No hay propiedades con esos filtros. Sube el precio o elige otro sector, o escríbenos y te avisamos cuando entre una.</div>'}
+$('#map').onclick=e=>{const g=e.target.closest('g');if(g){sec=sec==g.dataset.s?'':g.dataset.s;draw();if(sec)$('#lista').scrollIntoView()}};
+$('#map').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+$('#op').onclick=e=>{const b=e.target.closest('button');if(!b)return;op=b.dataset.v;[...$('#op').children].forEach(c=>c.setAttribute('aria-pressed',c==b));rng();draw()};
+$('#mx').oninput=$('#hb').onchange=draw;$('#cl').onclick=()=>{sec='';$('#hb').value=0;rng();draw()};
+const cuota=(p,i)=>{const r=.12/12;return p*(1-i/100)*r/(1-(1+r)**-240)};
+$('#g').onclick=e=>{const b=e.target.closest('.p');if(!b)return;const x=P[b.dataset.n],v=x.o=='Venta',d=$('#dlg');
+ d.innerHTML=`<div class="dg"><button class="x" aria-label="Cerrar">×</button><div class="im"><img src="${U(x.i,1100)}" alt="${x.t}"></div><div class="dx"><h3>${x.t}, ${x.s}</h3><div class="pr">${F(x.p)}${v?'':' al mes'}</div><div class="sp"><div><b>${x.h}</b>hab.</div><div><b>${x.b}</b>baños</div><div><b>${x.m}</b>m²</div><div><b>${x.k}</b>parqueos</div></div>${v?`<div class="calc"><label>Inicial: <b id="ip"></b><input type="range" id="ini" min="10" max="60" step="5" value="20"></label><div class="q" id="cq"></div><small>Cuota de ejemplo a 20 años, con tasa de 12% anual. El banco define la tasa final.</small></div>`:'<div class="calc"><b>Para mudarte necesitas</b><br>2 depósitos, 1 mes adelantado y carta de trabajo.</div>'}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/18299895998?text=${encodeURIComponent(`Hola Umbral, quiero visitar: ${x.t} en ${x.s} (${F(x.p)}${v?'':' al mes'}).`)}">Agendar visita</a></div></div>`;
+ if(v){const u=()=>{const i=+$('#ini').value;$('#ip').textContent=`${i}% (${F(x.p*i/100)})`;$('#cq').textContent=F(cuota(x.p,i))+' al mes'};$('#ini').oninput=u;u()}
+ d.querySelector('.x').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()};d.showModal()};
+rng();draw();
+</script>
+</body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Guagua Tours · Excursiones por República Dominicana (demo)</title>
+<meta name="description" content="La Guagua Tours: mira las próximas salidas, elige tu asiento en la guagua y reserva por WhatsApp. Demo de SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#007f8c;--deep:#04303a;--foam:#e3f6f5;--coral:#ff5648;--sun:#ffd447;--mute:#476a71}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:Gabarito,system-ui,sans-serif;background:var(--foam);color:var(--deep);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{width:min(1200px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:15px 28px;border-radius:999px;transition:transform .2s}.btn:hover{transform:scale(1.03)}.btn[disabled]{background:#9db7ba;cursor:not-allowed;transform:none}
+.hero{position:relative;min-height:min(760px,94vh);color:#fff;display:flex;flex-direction:column;overflow:hidden;background:var(--deep)}
+.hero>img{position:absolute;inset:0;object-position:60% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,48,58,.62) 0,rgba(4,48,58,.1) 38%,rgba(4,48,58,.88) 100%)}
+.hero .w{position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-weight:900;font-size:27px;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+.logo svg{width:44px}
+.top nav{display:flex;gap:28px;font-weight:500}
+.hero .t{margin-top:auto;padding-bottom:128px}
+h1{font-size:clamp(50px,8vw,116px);max-width:11ch}
+.hero p{font-size:22px;max-width:480px;margin-top:18px}
+.board{position:relative;z-index:5;margin-top:-84px;background:var(--deep);color:#fff;border-radius:26px;padding:12px 28px 20px}
+.board h2{font-size:26px;padding:18px 0 14px}
+.tr{display:grid;grid-template-columns:112px 1.5fr 1fr 132px 140px 120px;gap:16px;align-items:center;width:100%;text-align:left;border-top:1px solid #1d4b56;padding:15px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:0;transition:background .2s}
+.tr:hover{background:#0b414d}.tr.on{background:var(--sun);color:var(--deep);border-color:var(--sun);border-radius:12px}
+.tr b{font-size:21px;font-weight:700;line-height:1.15}.tr .d{font-weight:700;color:var(--sun)}.tr.on .d{color:var(--deep)}.tr .go{font-weight:700;text-align:right}
+.tr .f{color:#ff9d93}.tr.on .f{color:#a3261b}
+.bus{display:grid;grid-template-columns:1fr 430px;gap:56px;padding:100px 0;align-items:start}
+.pk h2{font-size:clamp(38px,5vw,66px);margin-bottom:16px}.pk .ph{height:340px;border-radius:26px;overflow:hidden;margin-bottom:28px}
+.pk p{color:var(--mute);max-width:560px;font-size:20px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}.inc h3{font-size:21px;margin-bottom:8px}.inc li{list-style:none;padding:7px 0;border-bottom:1px solid #b7dcdc}
+.seatbox{position:sticky;top:20px;background:#fff;border-radius:46px 46px 26px 26px;padding:24px 28px 28px;border:6px solid var(--teal)}
+.fr{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--teal);padding-bottom:16px;margin-bottom:18px;font-weight:700}
+.fr svg{width:34px}
+.seats{display:grid;grid-template-columns:1fr 1fr 34px 1fr 1fr;gap:9px}
+.st{height:42px;border-radius:11px 11px 6px 6px;background:var(--foam);border:2px solid var(--teal);font-weight:700;font-size:15px;transition:transform .15s}
+.st:hover:not([disabled]){transform:translateY(-2px)}.st[disabled]{background:#c8d4d6;border-color:#c8d4d6;color:#8aa0a4;cursor:not-allowed}.st[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.tot{display:flex;justify-content:space-between;align-items:end;margin:20px 0 16px}.tot b{font-size:32px;font-weight:900;line-height:1}.tot span{color:var(--mute);max-width:190px;line-height:1.25}
+.seatbox .btn{width:100%;text-align:center}.seatbox small{display:block;margin-top:12px;color:var(--mute);line-height:1.35}
+.grp{background:var(--teal);color:#fff}.grp .w{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;padding:84px 0}.grp h2{font-size:clamp(38px,5vw,64px)}.grp p{font-size:20px;margin:18px 0 28px;max-width:460px}.grp .btn{background:var(--sun);color:var(--deep)}.grp .ph{height:380px;border-radius:26px;overflow:hidden}
+.faq{padding:90px 0;display:grid;grid-template-columns:.7fr 1.3fr;gap:50px}.faq h2{font-size:clamp(34px,4vw,52px)}
+details{border-bottom:2px solid var(--deep);padding:18px 0}summary{font-weight:700;font-size:22px;cursor:pointer}details p{margin-top:10px;color:var(--mute);max-width:620px}
+footer{background:var(--deep);color:#c9e4e6;padding:44px 0 90px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:22px}
+.badge{position:fixed;left:16px;bottom:16px;z-index:30;background:#fff;color:#111;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;box-shadow:0 3px 0 rgba(4,48,58,.4)}
+@media(max-width:940px){.top nav{display:none}.bus,.grp .w,.faq{grid-template-columns:1fr;gap:34px}.seatbox{position:static}.tr{grid-template-columns:58px 1fr auto;gap:4px 12px}.tr b{font-size:19px}.tr .s{font-size:16px}.tr .h,.tr .go{display:none}.tr .s{grid-column:2}.tr .p{grid-row:1/3;grid-column:3;font-size:19px}.board{padding:8px 18px 16px;margin-top:-70px}.bus{padding:70px 0}.pk .ph{height:240px}}
+@media(max-width:480px){.inc{grid-template-columns:1fr}.seatbox{padding:20px 18px 22px}.hero p{font-size:19px}.top .btn{padding:11px 18px;font-size:16px}}
+@media(max-width:560px){.badge{left:10px;bottom:10px;padding:6px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hero"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=2000&q=80" alt="Guagua de excursión al atardecer">
+<div class="w top"><a class="logo" href="#"><svg viewBox="0 0 44 30"><rect x="1" y="2" width="42" height="22" rx="7" fill="#ffd447"/><rect x="6" y="7" width="8" height="8" rx="2" fill="#04303a"/><rect x="17" y="7" width="8" height="8" rx="2" fill="#04303a"/><rect x="28" y="7" width="11" height="8" rx="2" fill="#04303a"/><circle cx="12" cy="25" r="5" fill="#ff5648"/><circle cx="33" cy="25" r="5" fill="#ff5648"/></svg>La Guagua</a><nav><a href="#salidas">Salidas</a><a href="#grupos">Grupos</a><a href="#dudas">Dudas</a></nav><a class="btn" href="#salidas">Reservar</a></div>
+<div class="w t"><h1>Móntate, que nos vamos.</h1><p>Excursiones con salida desde Santo Domingo. Tú eliges el destino y hasta el asiento.</p></div></div>
+<main>
+<div class="w board" id="salidas"><h2>Próximas salidas</h2><div id="tb"></div></div>
+<div class="w bus" id="viaje">
+  <div class="pk"><div class="ph"><img id="im" alt=""></div><h2 id="nm"></h2><p id="ds"></p><div class="inc"><div><h3>Va incluido</h3><ul id="in"></ul></div><div><h3>Lleva contigo</h3><ul id="ll"></ul></div></div></div>
+  <div class="seatbox"><div class="fr"><span>Elige tu asiento</span><svg viewBox="0 0 34 34" fill="none" stroke="#007f8c" stroke-width="4"><circle cx="17" cy="17" r="14"/><circle cx="17" cy="17" r="3"/><path d="M3 17h11M20 17h11M17 20v11"/></svg></div><div class="seats" id="st"></div><div class="tot"><span id="sl"></span><b id="tt"></b></div><button class="btn" id="bk" disabled>Reservar</button><small>Apartas con el 50% por transferencia. El resto, el día del viaje.</small></div>
+</div>
+<section class="grp" id="grupos"><div class="w"><div><h2>¿Vienen en grupo? La guagua es de ustedes.</h2><p>Colegios, iglesias, empresas y familias. Desde 20 personas armamos el viaje completo y viaja gratis quien organiza.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/18299895998?text=Hola%20La%20Guagua%2C%20quiero%20cotizar%20un%20viaje%20para%20un%20grupo">Cotizar mi grupo</a></div><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=75" alt="Playa al amanecer"></div></div></section>
+<section class="w faq" id="dudas"><h2>Antes de montarte</h2><div>
+<details open><summary>¿De dónde sale la guagua?</summary><p>De la Plaza de la Bandera. También recogemos en la 27 de Febrero con Máximo Gómez, 15 minutos después.</p></details>
+<details><summary>¿Y si llueve?</summary><p>Si la excursión no se puede hacer, cambiamos la fecha o te devolvemos todo tu dinero.</p></details>
+<details><summary>¿Los niños pagan?</summary><p>De 3 años en adelante ocupan asiento y pagan la tarifa completa. Los menores van gratis en las piernas.</p></details>
+</div></section>
+</main>
+<footer><div class="w"><span class="logo">La Guagua</span><span>WhatsApp 829-989-5998<br>Todos los días, 8:00 a.m. a 8:00 p.m.</span><span>Agencia de ejemplo.<br>Fechas y precios de muestra.</span></div></footer>
+<a class="badge" href="https://sdmwebstudio.com/" target="_blank" rel="noopener">Demo por SDM Web Studio</a>
+<script>
+const $=s=>document.querySelector(s),U=(i,w)=>`https://images.unsplash.com/photo-${i}?auto=format&fit=crop&w=${w}&q=75`,F=n=>'RD$'+n.toLocaleString('en-US');
+const V=[
+{n:'Isla Saona',z:'Bayahíbe',h:'5:00 a.m.',p:3900,wd:6,t:19,i:'1519046904884-53103b34b206',d:'Día completo de playa con parada en la piscina natural. Vas en lancha rápida y vuelves en catamarán.',a:['Guagua con aire','Lancha y catamarán','Almuerzo buffet','Bebidas a bordo'],l:['Traje de baño y toalla','Bloqueador','Cédula o pasaporte']},
+{n:'Ballenas en Samaná',z:'Bahía de Samaná',h:'4:30 a.m.',p:4800,wd:0,t:26,i:'1568430462989-44163eb1752f',s:[0,1,2],d:'Las jorobadas llegan cada año a la bahía entre enero y marzo. Salimos en barco con guía y luego almorzamos frente al mar.',a:['Guagua con aire','Barco con guía','Entrada al santuario','Almuerzo'],l:['Abrigo ligero','Pastilla para el mareo','Cámara']},
+{n:'27 Charcos de Damajagua',z:'Puerto Plata',h:'5:30 a.m.',p:3200,wd:6,t:14,i:'1432405972618-c60b0225b8f9',o:7,d:'Caminata, saltos y toboganes naturales con guías locales. Puedes saltar o bajar por la escalera, tú decides.',a:['Guagua con aire','Casco y chaleco','Guía local','Almuerzo criollo'],l:['Tenis que se mojen','Ropa de cambio','Muchas ganas']},
+{n:'Los Haitises',z:'Sabana de la Mar',h:'5:00 a.m.',p:3600,wd:0,t:30,i:'1552733407-5d5c46c3bb3b',o:7,d:'Paseo en bote entre manglares y cuevas con pinturas taínas, y un baño en Caño Hondo para cerrar.',a:['Guagua con aire','Bote y guía','Entrada al parque','Almuerzo'],l:['Repelente','Zapatos cerrados','Traje de baño']},
+{n:'Playa Rincón',z:'Las Galeras',h:'4:30 a.m.',p:3500,wd:6,t:9,i:'1507525428034-b723cf961d3e',o:14,d:'Tres kilómetros de arena, cocoteros y pescado frito recién hecho. Nada que hacer, y ese es el plan.',a:['Guagua con aire','Bote a la playa','Pescado frito con tostones','Sillas'],l:['Traje de baño y toalla','Bloqueador','Un libro']}];
+const now=new Date();V.forEach(v=>{let d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+3+(v.o||0));while(d.getDay()!=v.wd||(v.s&&!v.s.includes(d.getMonth())))d.setDate(d.getDate()+1);v.f=d});
+V.sort((a,b)=>a.f-b.f);let c=V[0],sel=[];
+const taken=v=>{const s=new Set();let x=v.p;while(s.size<v.t){x=(x*73+41)%997;s.add(x%36+1)}return s};
+const fd=d=>d.toLocaleDateString('es-DO',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(',','');
+function board(){$('#tb').innerHTML=V.map((v,i)=>{const q=36-v.t;return `<button class="tr ${v==c?'on':''}" data-i="${i}" aria-pressed="${v==c}"><span class="d">${fd(v.f)}</span><b>${v.n}</b><span class="h">${v.z}, sale ${v.h}</span><span class="s ${q<11?'f':''}">${q<11?'Quedan ':''}${q} asientos</span><b class="p">${F(v.p)}</b><span class="go">${v==c?'Elegida':'Ver viaje'}</span></button>`}).join('')}
+function trip(){$('#im').src=U(c.i,1100);$('#im').alt=c.n;$('#nm').textContent=c.n;$('#ds').textContent=c.d;$('#in').innerHTML=c.a.map(x=>`<li>${x}</li>`).join('');$('#ll').innerHTML=c.l.map(x=>`<li>${x}</li>`).join('');
+ const t=taken(c);let h='';for(let i=1;i<=36;i++){h+=`<button class="st" data-n="${i}" aria-label="Asiento ${i}${t.has(i)?', ocupado':''}" aria-pressed="false" ${t.has(i)?'disabled':''}>${i}</button>`;if(i%4==2)h+='<i></i>'}$('#st').innerHTML=h;sel=[];tot()}
+function tot(){$('#sl').textContent=sel.length?(sel.length>1?'Asientos ':'Asiento ')+sel.slice().sort((a,b)=>a-b).join(', '):'Toca los asientos que quieras';$('#tt').textContent=F(sel.length*c.p);$('#bk').disabled=!sel.length;$('#bk').textContent=sel.length>1?`Reservar ${sel.length} asientos`:'Reservar'}
+$('#tb').onclick=e=>{const b=e.target.closest('.tr');if(!b)return;c=V[b.dataset.i];board();trip();$('#viaje').scrollIntoView()};
+$('#st').onclick=e=>{const b=e.target.closest('.st');if(!b||b.disabled)return;const n=+b.dataset.n;sel=sel.includes(n)?sel.filter(x=>x!=n):[...sel,n];b.setAttribute('aria-pressed',sel.includes(n));tot()};
+$('#bk').onclick=()=>open('https://wa.me/18299895998?text='+encodeURIComponent(`Hola La Guagua, quiero reservar ${c.n}, salida ${fd(c.f)}. Asientos: ${sel.sort((a,b)=>a-b).join(', ')}. Total ${F(sel.length*c.p)}.`),'_blank');
+board();trip();
+</script>
+</body></html>
