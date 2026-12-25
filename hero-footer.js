@@ -173,6 +173,7 @@
     layout();
     if (on && inside) scrollTo({ top: start, behavior: 'auto' });
   }).observe(g, { childList: true });
+  g.addEventListener('sdm:goto', function (e) { if (on) scrollTo({ top: start + Math.min(max, e.detail) * 1.15, behavior: 'auto' }); });
   addEventListener('load', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   layout();

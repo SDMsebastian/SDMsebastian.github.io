@@ -84,29 +84,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- DATA: PORTAFOLIO ---------- */
   const projects = [
-    { name: 'A&C Aura Cleaning', cat: 'servicios', catLabel: 'Servicios de limpieza', tag: 'SERV', featured: 'En línea', demo: 'https://acauracleaning.com', img: 'demos/previews/aura.jpg', desc: 'Plataforma de reservas de limpieza: el cliente reserva online, recibe confirmación por correo y la empresa gestiona todo desde su panel de administración.', tech: ['Reservas online', 'Panel admin', 'Correos automáticos', 'Dominio propio'], grad: 'linear-gradient(135deg,#b45309,#111)' },
-    { name: 'FacturaPlus', cat: 'sistemas', catLabel: 'Sistema de facturación', tag: 'SIST', demo: 'demos/facturacion/', img: 'demos/previews/facturacion.jpg', desc: 'Sistema de facturación con NCF, cálculo automático de ITBIS, clientes, inventario y facturas listas para imprimir o enviar.', tech: ['Facturación', 'NCF / ITBIS', 'Inventario', 'Panel'], grad: 'linear-gradient(135deg,#1d4ed8,#0b1222)' },
-    { name: 'Sonrisa Plena', cat: 'landing', catLabel: 'Landing page · Clínica', tag: 'LANDING', demo: 'demos/landing/', img: 'demos/previews/landing.jpg', desc: 'Landing page clásica para captar clientes: servicios, pasos, opiniones y formulario para agendar.', tech: ['Landing page', 'Formulario', 'SEO'], grad: 'linear-gradient(135deg,#0ea5a4,#0b2540)' },
-    { name: 'Navaja Club', cat: 'barberias', catLabel: 'Barberías', tag: 'BARBER', demo: 'demos/navaja/', img: 'demos/previews/navaja.jpg', desc: 'Barbería con servicios y precios que se suman a la cita, reserva por barbero, día y hora, galería de trabajos y membresía.', tech: ['Reservas', 'Precios', 'Membresía'], grad: 'linear-gradient(135deg,#c8a15a,#0f0f0e)' },
-    { name: 'Casa Batey', cat: 'hoteles', catLabel: 'Hoteles', tag: 'HOTEL', demo: 'demos/batey/', img: 'demos/previews/batey.jpg', desc: 'Hotel boutique frente al mar: buscador de fechas, habitaciones con el total de la estadía y ventajas de reservar directo.', tech: ['Reservas', 'Calculadora', 'Reserva directa'], grad: 'linear-gradient(135deg,#16697a,#0f2e36)' },
-    { name: 'Piso 27', cat: 'bares', catLabel: 'Bares', tag: 'BAR', demo: 'demos/piso27/', img: 'demos/previews/piso27.jpg', desc: 'Rooftop con cuenta regresiva del evento, carta de cócteles, plan de la semana y plano para elegir tu mesa.', tech: ['Plano de mesas', 'Reservas', 'Eventos'], grad: 'linear-gradient(135deg,#ff4f9a,#120c24)' },
-    { name: 'Casabe', cat: 'restaurantes', catLabel: 'Restaurantes', tag: 'REST', demo: 'demos/casabe/', img: 'demos/previews/casabe.jpg', desc: 'Cocina dominicana con plato del día, menú por categorías, pedido para llevar o delivery por WhatsApp y reserva de mesa.', tech: ['Pedidos', 'Menú', 'Reservas'], grad: 'linear-gradient(135deg,#e3a72f,#1d3a2c)' },
-    { name: 'Filo Estudio', cat: 'creativos', catLabel: 'Estudios creativos', tag: 'CREATIVO', demo: 'demos/filo/', img: 'demos/previews/filo.jpg?v=2', desc: 'Estudio de diseño de marca con portada degradada, casos en carrusel, servicios con precio y formulario para empezar un proyecto.', tech: ['Estrella que se abre al bajar', 'Cursor animado', 'Carrusel de casos'], grad: 'linear-gradient(135deg,#4b37ff,#ff5cc8)' },
-    { name: 'Contraluz Estudio', cat: 'fotografia', catLabel: 'Fotografía', tag: 'FOTO', demo: 'demos/contraluz/', img: 'demos/previews/contraluz.jpg', desc: 'Estudio de fotografía con galería 3D al hacer scroll, trabajos por categoría, paquetes con precio y reserva de sesión.', tech: ['Galería 3D', 'Filtros', 'Paquetes', 'Reservas'], grad: 'linear-gradient(135deg,#b45309,#121110)' },
-    { name: 'Molienda Café', cat: 'cafeterias', catLabel: 'Cafeterías', tag: 'CAFE', demo: 'demos/molienda/', img: 'demos/previews/molienda.jpg', desc: 'Café y brunch en la Zona Colonial: menú por categorías, pedido para recoger, horario en vivo y reserva de mesa.', tech: ['Menú con pedido', 'Reservas', 'Horario en vivo'], grad: 'linear-gradient(135deg,#5b1d24,#22150f)' },
-    { name: 'Cima Café', cat: 'cafeterias', catLabel: 'Cafeterías', tag: 'CAFE', demo: 'demos/cima/', img: 'demos/previews/cima.jpg', desc: 'Café con cuatro sucursales: fichas que cambian la bebida y el color de la portada, menú con filtros y pedido para recoger sin fila.', tech: ['Portada interactiva', 'Pedir antes', 'Sucursales'], grad: 'linear-gradient(135deg,#c8772f,#22160f)' },
-    { name: 'Nácar Salón & Spa', cat: 'belleza', catLabel: 'Salones de belleza', tag: 'BELLEZA', demo: 'demos/nacar/', img: 'demos/previews/nacar.jpg', desc: 'Salón y spa con servicios y precios que se suman a la cita, reserva por estilista, día y hora, y antes y después.', tech: ['Reservas', 'Precios', 'Antes y después'], grad: 'linear-gradient(135deg,#f2b8c6,#2a1620)' },
-    { name: 'Centro Médico Vitalia', cat: 'clinicas', catLabel: 'Clínicas', tag: 'CLINICA', demo: 'demos/vitalia/', img: 'demos/previews/vitalia.jpg', desc: 'Centro médico con citas en tres pasos, seguros aceptados con su cobertura, médicos, horario y emergencias.', tech: ['Citas en línea', 'Seguros', 'Especialidades'], grad: 'linear-gradient(135deg,#13696f,#0c3b3f)' },
-    { name: 'Calle 8', cat: 'tiendas', catLabel: 'Tiendas', tag: 'TIENDA', demo: 'demos/calle8/', img: 'demos/previews/calle8.jpg', desc: 'Tienda de tenis y ropa con filtros, tallas, favoritos, inicio de sesión con Google y carrito con envío gratis.', tech: ['Carrito', 'Inicio de sesión', 'Filtros'], grad: 'linear-gradient(135deg,#ff4d1f,#111111)' },
-    { name: 'Forja Training Club', cat: 'gimnasios', catLabel: 'Gimnasios', tag: 'GYM', demo: 'https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-gimnasio-3d/', img: 'demos/previews/gimnasio-3d.jpg?v=2', desc: 'Gimnasio con animación 3D: pesas y una barra que giran mientras bajas, clases, programa de 12 semanas y membresías.', tech: ['Animación 3D', 'Scroll animado', 'Membresías', 'WhatsApp'], grad: 'linear-gradient(135deg,#7f1d1d,#0b0c0e)' },
+    // Los primeros 8 salen al entrar; el resto, con "Ver todos los proyectos".
+    { name: 'A&C Aura Cleaning', cat: 'servicios', group: 'empresas', catLabel: 'Servicios de limpieza', tag: 'SERV', featured: 'En línea', demo: 'https://acauracleaning.com', img: 'demos/previews/aura.jpg', desc: 'Plataforma de reservas de limpieza: el cliente reserva online, recibe confirmación por correo y la empresa gestiona todo desde su panel de administración.', tech: ['Reservas online', 'Panel admin', 'Correos automáticos', 'Dominio propio'], grad: 'linear-gradient(135deg,#b45309,#111)' },
+    { name: 'Casabe', cat: 'restaurantes', group: 'comida', catLabel: 'Restaurantes', tag: 'REST', demo: 'demos/casabe/', img: 'demos/previews/casabe.jpg', desc: 'Cocina dominicana con plato del día, menú por categorías, pedido para llevar o delivery por WhatsApp y reserva de mesa.', tech: ['Pedidos', 'Menú', 'Reservas'], grad: 'linear-gradient(135deg,#e3a72f,#1d3a2c)' },
+    { name: 'Casa Batey', cat: 'hoteles', group: 'viajes', catLabel: 'Hoteles', tag: 'HOTEL', demo: 'demos/batey/', img: 'demos/previews/batey.jpg', desc: 'Hotel boutique frente al mar: buscador de fechas, habitaciones con el total de la estadía y ventajas de reservar directo.', tech: ['Reservas', 'Calculadora', 'Reserva directa'], grad: 'linear-gradient(135deg,#16697a,#0f2e36)' },
+    { name: 'Centro Médico Vitalia', cat: 'clinicas', group: 'belleza', catLabel: 'Clínicas', tag: 'CLINICA', demo: 'demos/vitalia/', img: 'demos/previews/vitalia.jpg', desc: 'Centro médico con citas en tres pasos, seguros aceptados con su cobertura, médicos, horario y emergencias.', tech: ['Citas en línea', 'Seguros', 'Especialidades'], grad: 'linear-gradient(135deg,#13696f,#0c3b3f)' },
+    { name: 'Calle 8', cat: 'tiendas', group: 'tiendas', catLabel: 'Tiendas', tag: 'TIENDA', demo: 'demos/calle8/', img: 'demos/previews/calle8.jpg', desc: 'Tienda de tenis y ropa con filtros, tallas, favoritos, inicio de sesión con Google y carrito con envío gratis.', tech: ['Carrito', 'Inicio de sesión', 'Filtros'], grad: 'linear-gradient(135deg,#ff4d1f,#111111)' },
+    { name: 'Umbral Inmobiliaria', cat: 'inmobiliarias', group: 'empresas', catLabel: 'Inmobiliarias', tag: 'INMO', demo: 'demos/umbral/', img: 'demos/previews/umbral.jpg', desc: 'Inmobiliaria con mapa por sector, filtros de precio y habitaciones, cuota del préstamo y visita por WhatsApp.', tech: ['Mapa por sector', 'Filtros', 'Calculadora'], grad: 'linear-gradient(135deg,#b8432f,#14233a)' },
+    { name: 'Dos Carriles Autos', cat: 'dealers', group: 'tiendas', catLabel: 'Dealers', tag: 'DEALER', demo: 'demos/carriles/', img: 'demos/previews/carriles.jpg', desc: 'Dealer donde el cliente dice cuánto puede pagar al mes y ve los vehículos que le alcanzan, con comparador.', tech: ['Cuota mensual', 'Inventario', 'Comparador'], grad: 'linear-gradient(135deg,#f7c600,#25282b)' },
+    { name: 'FacturaPlus', cat: 'sistemas', group: 'empresas', catLabel: 'Sistema de facturación', tag: 'SIST', demo: 'demos/facturacion/', img: 'demos/previews/facturacion.jpg', desc: 'Sistema de facturación con NCF, cálculo automático de ITBIS, clientes, inventario y facturas listas para imprimir o enviar.', tech: ['Facturación', 'NCF / ITBIS', 'Inventario', 'Panel'], grad: 'linear-gradient(135deg,#1d4ed8,#0b1222)' },
+    { name: 'Colegio Mamey', cat: 'colegios', group: 'empresas', catLabel: 'Colegios', tag: 'COLEGIO', demo: 'demos/mamey/', img: 'demos/previews/mamey.jpg', desc: 'Colegio donde los padres eligen la edad y ven nivel, horario, mensualidad y requisitos, y agendan su visita.', tech: ['Buscador por edad', 'Requisitos', 'Agenda de visitas'], grad: 'linear-gradient(135deg,#8fd9ae,#1b2a4a)' },
+    { name: 'La Guagua Tours', cat: 'agencias', group: 'viajes', catLabel: 'Agencias de viajes', tag: 'TOURS', demo: 'demos/guagua/', img: 'demos/previews/guagua.jpg', desc: 'Agencia de excursiones con próximas salidas, precio por destino y plano para elegir el asiento en la guagua.', tech: ['Salidas', 'Elegir asiento', 'Reservas'], grad: 'linear-gradient(135deg,#ffd447,#007f8c)' },
+    { name: 'Navaja Club', cat: 'barberias', group: 'belleza', catLabel: 'Barberías', tag: 'BARBER', demo: 'demos/navaja/', img: 'demos/previews/navaja.jpg', desc: 'Barbería con servicios y precios que se suman a la cita, reserva por barbero, día y hora, galería de trabajos y membresía.', tech: ['Reservas', 'Precios', 'Membresía'], grad: 'linear-gradient(135deg,#c8a15a,#0f0f0e)' },
+    { name: 'Nácar Salón & Spa', cat: 'belleza', group: 'belleza', catLabel: 'Salones de belleza', tag: 'BELLEZA', demo: 'demos/nacar/', img: 'demos/previews/nacar.jpg', desc: 'Salón y spa con servicios y precios que se suman a la cita, reserva por estilista, día y hora, y antes y después.', tech: ['Reservas', 'Precios', 'Antes y después'], grad: 'linear-gradient(135deg,#f2b8c6,#2a1620)' },
+    { name: 'Piso 27', cat: 'bares', group: 'comida', catLabel: 'Bares', tag: 'BAR', demo: 'demos/piso27/', img: 'demos/previews/piso27.jpg', desc: 'Rooftop con cuenta regresiva del evento, carta de cócteles, plan de la semana y plano para elegir tu mesa.', tech: ['Plano de mesas', 'Reservas', 'Eventos'], grad: 'linear-gradient(135deg,#ff4f9a,#120c24)' },
+    { name: 'Molienda Café', cat: 'cafeterias', group: 'comida', catLabel: 'Cafeterías', tag: 'CAFE', demo: 'demos/molienda/', img: 'demos/previews/molienda.jpg', desc: 'Café y brunch en la Zona Colonial: menú por categorías, pedido para recoger, horario en vivo y reserva de mesa.', tech: ['Menú con pedido', 'Reservas', 'Horario en vivo'], grad: 'linear-gradient(135deg,#5b1d24,#22150f)' },
+    { name: 'Forja Training Club', cat: 'gimnasios', group: 'belleza', catLabel: 'Gimnasios', tag: 'GYM', demo: 'https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-gimnasio-3d/', img: 'demos/previews/gimnasio-3d.jpg?v=2', desc: 'Gimnasio con animación 3D: pesas y una barra que giran mientras bajas, clases, programa de 12 semanas y membresías.', tech: ['Animación 3D', 'Scroll animado', 'Membresías', 'WhatsApp'], grad: 'linear-gradient(135deg,#7f1d1d,#0b0c0e)' },
+    { name: 'Contraluz Estudio', cat: 'fotografia', group: 'empresas', catLabel: 'Fotografía', tag: 'FOTO', demo: 'demos/contraluz/', img: 'demos/previews/contraluz.jpg', desc: 'Estudio de fotografía con galería 3D al hacer scroll, trabajos por categoría, paquetes con precio y reserva de sesión.', tech: ['Galería 3D', 'Filtros', 'Paquetes', 'Reservas'], grad: 'linear-gradient(135deg,#b45309,#121110)' },
+    { name: 'Filo Estudio', cat: 'creativos', group: 'empresas', catLabel: 'Estudios creativos', tag: 'CREATIVO', demo: 'demos/filo/', img: 'demos/previews/filo.jpg?v=2', desc: 'Estudio de diseño de marca con portada degradada, casos en carrusel, servicios con precio y formulario para empezar un proyecto.', tech: ['Estrella que se abre al bajar', 'Cursor animado', 'Carrusel de casos'], grad: 'linear-gradient(135deg,#4b37ff,#ff5cc8)' },
+    // Fuera de la vista (sus enlaces siguen activos): Cima Café (demos/cima/) y Sonrisa Plena (demos/landing/).
   ];
 
-  const filterLabelMap = { bares:'BAR', restaurantes:'REST', cafeterias:'CAFE', barberias:'BARBER', hoteles:'HOTEL', tiendas:'TIENDA', gimnasios:'GYM', fotografia:'FOTO', creativos:'CREATIVO', belleza:'BELLEZA', clinicas:'CLINICA' };
-
   const portfolioGrid = document.getElementById('portfolioGrid');
+  const FIRST = 8;
+  const moreBtn = document.getElementById('pMore');
+  let showAll = false;
   const renderProjects = (filter = 'all') => {
     portfolioGrid.innerHTML = '';
-    const list = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
+    const all = filter === 'all';
+    const list = all ? (showAll ? projects : projects.slice(0, FIRST)) : projects.filter(p => p.group === filter);
+    if (moreBtn) moreBtn.hidden = !all || showAll;
     list.forEach((p, i) => {
       const card = document.createElement('article');
       card.className = 'glass-card p-card';
@@ -139,6 +146,18 @@ document.addEventListener('DOMContentLoaded', () => {
     portfolioGrid.dispatchEvent(new Event('scroll'));
   };
   renderProjects();
+  if (moreBtn) moreBtn.addEventListener('click', () => {
+    showAll = true;
+    renderProjects();
+    // Deja a la vista el primero de los que acaban de aparecer
+    setTimeout(() => {
+      const card = portfolioGrid.children[FIRST];
+      const x = card.offsetLeft - portfolioGrid.children[0].offsetLeft;
+      portfolioGrid.scrollLeft = x;
+      portfolioGrid.dispatchEvent(new CustomEvent('sdm:goto', { detail: x }));
+      portfolioGrid.focus({ preventScroll: true });
+    }, 0);
+  });
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
