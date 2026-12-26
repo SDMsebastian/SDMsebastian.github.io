@@ -362,8 +362,8 @@ document.addEventListener('click', e => {
 /* ---- ficha ---- */
 let dG = 2, dI = 0, back = null, flight = 0;
 function render(i) {
-  const p = P[i], plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), ref = new Date(2026, 11, 22), a = dIn || (today > ref ? plus(today, 7) : ref), b = dOut || plus(a, p[6][0].startsWith('2') ? 1 : 0), yr = d => fmt(d) + ', ' + d.getFullYear();
-  det.innerHTML = `<div class="din"><nav class="crumb r" style="--n:0"><a href="#" data-home>${t('home')}</a>›<a href="#" data-home>${t('type')}</a>›<span>${p[0]}, ${p[1]}</span></nav>
+  const p = P[i], plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), d0 = plus(today, 7), wh = d0.getMonth() > 2 || (d0.getMonth() === 0 && d0.getDate() < 16), a = dIn || (i === 1 && wh ? new Date(d0.getFullYear() + (d0.getMonth() > 2 ? 1 : 0), 0, 23) : d0), b = dOut || plus(a, p[6][0].startsWith('2') ? 1 : 0), yr = d => fmt(d) + ', ' + d.getFullYear();
+  det.innerHTML = `<div class="din"><nav class="crumb r" style="--n:0"><a href="#" data-home>${t('home')}</a>›<a href="#" data-home>${t('type')}</a>›<span>${p[0]}</span></nav>
   <div class="cols"><div><div class="main wait" style="background-image:${bg(p[3], 1400, p[4](1400, .87))},${bg(p[3], 700, p[4](700))}">${hrt(i)}</div><div class="ths r" style="--n:2">${GA[p[5]].map((x, k) => `<div style="background-image:${bg(x[0], 500, x[1](500, 1))}">${k === 2 ? '<em>+9</em>' : ''}</div>`).join('')}</div></div>
   <div class="info"><h1 class="serif r" style="--n:1">${p[0]}</h1><div class="chips r" style="--n:2"><span>${p[6][+(lang === 'en')]}</span><span>${t('from')}</span></div><h2 class="serif r" style="--n:3">${t('about')}</h2><p class="r" style="--n:4">${p[lang === 'en' ? 8 : 7]}</p>
   <div class="book r" style="--n:5"><div class="p">${money(p[2])}<span>${t('night')}</span></div><div class="dt"><div><small>${t('cin')}</small><b>${yr(a)}</b></div><div><small>${t('cout')}</small><b>${yr(b)}</b></div></div><div class="gr" id="dg"></div><div class="tot"><span>${t('total')}</span><b id="tot"></b></div><button class="bk-b" id="bookB">${t('book')}</button></div>
