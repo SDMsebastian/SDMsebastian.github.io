@@ -280,6 +280,8 @@
     'Dealer donde el cliente dice cuánto puede pagar al mes y ve los vehículos que le alcanzan, con comparador.': 'Car dealer where buyers set a monthly budget and see the vehicles that fit it, with a side-by-side comparison.',
     'Colegio donde los padres eligen la edad y ven nivel, horario, mensualidad y requisitos, y agendan su visita.': 'School site where parents pick an age to see grade, schedule, tuition and requirements, then book a visit.',
     'Agencia de excursiones con próximas salidas, precio por destino y plano para elegir el asiento en la guagua.': 'Tour agency with upcoming departures, prices by destination and a seat map to choose your spot on the bus.',
+    'Página de viajes con portada de cine, buscador por fechas y huéspedes, hospedajes con favoritos y ficha con reserva.': 'Travel site with a cinematic hero, date and guest search, stays you can save, and a detail page with booking.',
+    'Portada animada': 'Animated hero', 'Calendario': 'Calendar',
     'Mapa por sector': 'Neighborhood map', 'Calculadora': 'Calculator', 'Cuota mensual': 'Monthly payment', 'Inventario': 'Inventory', 'Comparador': 'Comparison',
     'Buscador por edad': 'Search by age', 'Requisitos': 'Requirements', 'Agenda de visitas': 'Visit booking', 'Salidas': 'Departures', 'Elegir asiento': 'Seat selection',
     'Páginas para restaurantes, barberías, clínicas, tiendas, hoteles y más.': 'Websites for restaurants, barbershops, clinics, shops, hotels and more.',
