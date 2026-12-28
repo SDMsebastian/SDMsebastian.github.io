@@ -169,7 +169,7 @@ for(let k=0;k<30;k++)for(let j=0;j<8;j++)for(let i=0;i<7;i++)pon(9,0,k,-1+2*(i+.
 for(let k=0;k<34;k++)pon(10,0,k+50,0,0,k<18?.10+.11*an():.018)}
 const NG=Z.length/2,fa=new Float32Array(A),fb=new Float32Array(B),fz=new Float32Array(Z);
 const RED=[],RG=[];{const cu=(q,g,k,ns,nv,v0=0,v1=1)=>{for(let j=0;j<nv;j++)for(let i=0;i<ns;i++){const s0=-1+2*i/ns,s1=-1+2*(i+1)/ns,a=v0+(v1-v0)*j/nv,b=v0+(v1-v0)*(j+1)/nv;for(const[s,v]of[[s0,a],[s1,a],[s1,b],[s0,a],[s1,b],[s0,b]]){RED.push(q,k,s,v);RG.push(g)}}};
-for(let g=0;g<7;g++)for(let k=0;k<N;k++)cu(0,g,k,9,9);cu(1,0,0,90,6,0,.38);for(let k=0;k<23;k++)cu(2,0,k,6,8);for(let k=0;k<44;k++)cu(3,0,k,8,5);for(const k of[-1,1]){cu(5,0,k,2,36);cu(7,0,k,2,24)}cu(6,0,0,10,6);for(let k=0;k<30;k++)cu(9,0,k,5,5)}
+for(let g=0;g<7;g++)for(let k=0;k<N;k++)cu(0,g,k,ch?6:9,ch?6:9);cu(1,0,0,90,6,0,.38);for(let k=0;k<23;k++)cu(2,0,k,6,8);for(let k=0;k<44;k++)cu(3,0,k,ch?6:8,4);for(const k of[-1,1]){cu(5,0,k,2,36);cu(7,0,k,2,24)}cu(6,0,0,10,6);for(let k=0;k<30;k++)cu(9,0,k,5,5)}
 // ---- WebGL
 const cv=$('flor'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 if(gl){
