@@ -3,87 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El Patio de Erich · Muestra de mejora</title>
-<meta name="description" content="Muestra de cómo se vería la página de El Patio de Erich con precios a la vista y depósito en línea. Preparada por SDM Web Studio.">
+<title>El Patio de Erich · Maneja por Las Terrenas (muestra)</title>
+<meta name="description" content="Muestra de SDM Web Studio para El Patio de Erich: recorre Las Terrenas en un quad en 3D, mira los precios y aparta tu fecha.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#143823">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="mundo.js"><link rel="modulepreload" href="tierra.js">
 <style>
-:root{--ink:#14241a;--soft:#4d5b51;--selva:#143823;--or:#f4651e;--or2:#c9470a;--am:#ffe21c;--bg:#fff;--claro:#f1f5ee;--ln:#dbe3d8;--pad:clamp(18px,5vw,72px)}
+@font-face{font-family:"Bowlby One";src:url(bowlby.woff2) format("woff2");font-display:swap}@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#14241a;--soft:#4d5b51;--selva:#143823;--or:#f4651e;--or2:#c9470a;--am:#ffe21c;--tq:#0f8f88;--ln:#dbe3d8;--pad:clamp(18px,5vw,72px);--sp:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid #0a6cff;outline-offset:3px}
-[hidden]{display:none!important}
-h1,h2,h3{font-stretch:116%;font-weight:850;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:clamp(30px,4.6vw,54px)}
-.aviso{background:var(--ink);color:#e9efe8;font-size:14px;line-height:1.4;padding:10px var(--pad);text-align:center}.aviso a{color:var(--am);font-weight:600}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:28px;padding:8px var(--pad)}
-header img{height:54px;width:auto}
-nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{text-decoration:none;padding:12px 0}nav a:hover{color:var(--or2)}
-.idi{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.idi button{min-width:42px;min-height:42px;font-weight:700;font-size:14px}.idi [aria-pressed=true]{background:var(--selva);color:#fff}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:10px;font-weight:750;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
-.b:active{transform:scale(.98)}.b.or{background:var(--or);color:#1d0d03}.b.or:hover{background:#ff7a36}.b.ln{border:2px solid currentColor}.b.wa{background:#1fae54;color:#04200e}.b.pp{background:#ffc439;color:#0b2a6b}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:min(700px,calc(100vh - 118px))}
-.hero .tx{padding:clamp(36px,6vw,88px) clamp(20px,4vw,60px) clamp(36px,5vw,72px) var(--pad);align-self:center}
-.hero h1{font-size:clamp(42px,6vw,82px);font-stretch:120%}
-.hero p{font-size:19px;color:var(--soft);margin:20px 0 28px;max-width:44ch}
-.hero .ft{position:relative;min-height:420px}.hero .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.chapa{position:absolute;left:0;bottom:36px;background:var(--am);color:#111;padding:14px 24px 14px 20px;font-weight:700;line-height:1.15}.chapa b{display:block;font-size:42px;font-stretch:118%;font-weight:900}
-.fila{display:flex;flex-wrap:wrap;gap:12px}
-section{padding:clamp(56px,8vw,112px) var(--pad)}
-.quads{background:var(--claro);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.quads .im img{border-radius:14px;width:100%;aspect-ratio:1/.94;object-fit:cover}
-.pl{display:grid;border-top:2px solid var(--ink);margin:28px 0 24px}
-.pl button{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;text-align:left;padding:18px 4px;border-bottom:1px solid #c5d0c3;min-height:78px}
-.pl i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%}.pl [aria-pressed=true] i{border:8px solid var(--or2)}
-.pl span{font-weight:700;font-size:19px}.pl small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
-.pl b{font-size:32px;font-weight:850;font-stretch:112%}
-.inc{color:var(--soft);margin-top:18px;font-size:16px}
-.cab{max-width:760px;margin-bottom:36px}.cab p{font-size:18px;color:var(--soft);margin-top:14px;max-width:60ch}
-.tours{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
-.t{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column}
-.t img{width:100%;aspect-ratio:1.9;object-fit:cover}.t .c{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.t h3{font-size:23px}.t p{color:var(--soft);font-size:16px;flex:1}.t .p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.t .p b{font-size:30px;font-stretch:112%;font-weight:850}
-.t.g{grid-row:span 2}.t.g img{aspect-ratio:auto;flex:1;min-height:320px;height:0}.t.g .c{flex:none}
-.t.m{background:var(--selva);color:#fff;border:0}.t.m p{color:#cfe0d2}.t.m .c{justify-content:flex-end;padding:26px 24px}.t.m h3{font-size:28px}
-.tenis{padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}.tenis img{border-radius:14px;width:100%}
-table{width:100%;border-collapse:collapse;margin-top:24px}th,td{padding:15px 6px;text-align:right;border-bottom:1px solid var(--ln)}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{font-size:15px;color:var(--soft);font-weight:600;border-color:var(--ink)}
-td button{font-weight:800;font-size:19px;min-height:44px;min-width:64px;border-radius:8px;padding:0 10px;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:3px;text-underline-offset:5px}td button:hover{background:#ffe9dc}
-.dep{background:var(--selva);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.dep ol{list-style:none;margin:32px 0 0;display:grid;gap:22px;counter-reset:n}.dep li{display:grid;grid-template-columns:44px 1fr;gap:16px;counter-increment:n}.dep li:before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--am);color:#111;display:grid;place-items:center;font-weight:850;font-size:20px}.dep li b{display:block;font-size:19px}.dep li span{color:#cfe0d2}
-.dep figure img{border-radius:14px;width:100%;aspect-ratio:1/.95;object-fit:cover;object-position:50% 60%}.dep figcaption{margin-top:16px;font-size:17px}.dep figcaption small{display:block;color:#cfe0d2;margin-top:4px;font-size:15px}
-footer{padding:44px var(--pad) 120px;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;font-size:16px}footer img{height:60px}footer a{font-weight:700}
-.barra{position:fixed;inset:auto 0 0;z-index:25;background:#fff;border-top:2px solid var(--ink);padding:10px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:14px}.barra b{font-size:22px;font-stretch:110%}.barra span{display:block;font-size:14px;color:var(--soft);line-height:1.3}
-dialog{margin:0 0 0 auto;border:0;height:100dvh;max-height:none;width:min(480px,100%);max-width:none;padding:24px clamp(18px,4vw,32px) 32px;overflow:auto;color:var(--ink)}dialog::backdrop{background:rgba(10,25,15,.6)}
-.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dh h2{font-size:30px}.x{width:46px;height:46px;font-size:28px;line-height:1;border-radius:50%}.x:hover{background:var(--claro)}
-.it{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.it b{font-weight:650;line-height:1.25}.it small{color:var(--soft);display:block;font-weight:400}.q{display:flex;align-items:center;border:1px solid #b9c6b7;border-radius:8px}.q button{width:42px;height:42px;font-size:20px;font-weight:700}.q span{min-width:22px;text-align:center;font-weight:700}.it em{font-style:normal;font-weight:800;min-width:62px;text-align:right}
-.cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.cm label{min-width:0;font-size:15px;font-weight:600;display:grid;gap:6px}.cm label:first-child{grid-column:1/-1}.cm input{min-width:0;-webkit-appearance:none;appearance:none;min-height:48px;border:1.5px solid #8fa08f;border-radius:8px;padding:0 12px;font-size:16px;width:100%;background:#fff}
-.pg{display:grid;gap:10px;margin-bottom:18px;border:0}.pg label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;border:1.5px solid #b9c6b7;border-radius:10px;padding:13px 14px;cursor:pointer;line-height:1.25}.pg label:has(:checked){border-color:var(--or2);background:#fff4ed}.pg input{width:20px;height:20px;accent-color:var(--or2)}.pg small{display:block;color:var(--soft)}.pg b{font-size:21px;font-weight:850}
-dialog .b{width:100%;margin-top:10px}.nota{font-size:15px;color:var(--soft);margin-top:14px}.er{color:#a11313;font-weight:600;font-size:15px;min-height:22px}
-.demo{background:#fff6cf;border-left:5px solid #e0b400;padding:14px 16px;margin-top:14px;font-size:16px}
-@media(max-width:980px){nav{display:none}.idi{margin-left:auto}.hero{grid-template-columns:1fr;min-height:0}.hero .ft{order:-1;min-height:min(46vh,400px)}.hero .ft img{object-position:50% 32%}.hero .tx{padding:30px var(--pad) 48px}.chapa{bottom:0}.quads,.tenis,.dep{grid-template-columns:1fr}.tours{grid-template-columns:1fr 1fr}.t.g{grid-column:1/-1}.t.g img{height:340px;flex:none}}
+html{background:var(--selva)}
+body{font:400 17px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:3px}[hidden]{display:none!important}
+.d,h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,64px)}
+.aviso{position:relative;z-index:31;background:#0c1a11;color:#e9efe8;font-size:13.5px;line-height:1.35;padding:8px var(--pad);text-align:center}.aviso a{color:var(--am);font-weight:600}
+header{position:sticky;top:0;z-index:30;height:0}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px var(--pad)}
+.hh>a img{height:76px;width:auto;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.hh{transition:opacity .3s,visibility .3s}.fuera .hh{opacity:0;visibility:hidden}.idi{display:flex;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(10,30,20,.2)}.idi button{min-width:46px;min-height:44px;font-weight:750;font-size:14px}.idi [aria-pressed=true]{background:var(--selva);color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:14px;font-weight:800;font-size:17.5px;text-decoration:none;text-align:center;transition:transform .25s var(--sp),box-shadow .2s,background .15s}
+.b.or{background:var(--or);color:#200d02;box-shadow:0 5px 0 #a93a08}.b.or:hover{background:#ff7a36;transform:translateY(-2px);box-shadow:0 7px 0 #a93a08}.b.or:active{transform:translateY(5px);box-shadow:0 0 0 #a93a08}
+.b.bl{background:#fff;box-shadow:0 5px 0 #b9c6b7}.b.bl:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b9c6b7}.b.bl:active{transform:translateY(5px);box-shadow:none}.b.wa{background:#1fae54;color:#04200e}.b.pp{background:#ffc439;color:#0b2a6b}
+
+#viaje{height:1050vh;position:relative;z-index:1;background:linear-gradient(#2f9fe0,#d9f4f2 70%)}
+.esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;touch-action:pan-y}.ok3 #c{opacity:1}
+.esc.m{cursor:pointer}
+.hero{position:absolute;left:var(--pad);bottom:clamp(96px,13vh,150px);width:min(52vw,780px);transition:opacity .45s,transform .6s var(--out)}
+h1{font-size:clamp(48px,5.9vw,104px);line-height:.93;color:var(--am);-webkit-text-stroke:clamp(8px,1vw,15px) #13251a;paint-order:stroke fill;stroke-linejoin:round;text-shadow:0 .07em 0 #13251a;letter-spacing:.005em}
+.hero p{font-size:20px;font-weight:600;max-width:34ch;margin:22px 0 24px;color:#fff;text-shadow:0 1px 3px rgba(10,30,20,.75),0 2px 18px rgba(10,30,20,.65)}
+.fila{display:flex;flex-wrap:wrap;gap:14px}
+.no .hero,.hero.no{opacity:0;transform:translateX(-60px);pointer-events:none;visibility:hidden;transition:opacity .35s,transform .5s,visibility 0s .5s}
+.pista{position:absolute;z-index:3;background:#fff;border-radius:12px;padding:8px 14px;font-weight:750;font-size:15px;box-shadow:0 8px 24px rgba(10,30,20,.25);left:73%;top:30%;transform:translate(-50%,-100%);transition:opacity .3s;pointer-events:none}.pista:after{content:"";position:absolute;left:50%;top:100%;border:9px solid transparent;border-top-color:#fff;margin-left:-9px}
+.pa{position:absolute;top:50%;width:min(390px,34vw);background:#fff;border-radius:22px;padding:12px;box-shadow:0 30px 70px rgba(8,28,18,.38);--r:2deg;transform:translateY(-46%) rotate(var(--r));transition:transform .75s var(--sp),opacity .3s,visibility 0s}
+.pa.i{left:clamp(24px,7vw,120px);--r:-2deg}.pa.de{right:clamp(24px,7vw,120px)}
+.pa.no,.hay .pa.no{opacity:0;visibility:hidden;transform:translateY(-10%) rotate(calc(var(--r)*6)) scale(.8);transition:transform .4s ease-in,opacity .3s,visibility 0s .4s}
+.pa>img{width:100%;height:min(290px,32vh);object-fit:cover;border-radius:13px}
+.pa .c{padding:16px 10px 8px}.pa h2{font-size:clamp(27px,2.5vw,37px)}.pa p{color:var(--soft);margin:8px 0 14px}
+.pa .p{display:flex;align-items:center;justify-content:space-between;gap:14px}.pa .p .d{font-size:46px;color:var(--or2)}
+.sig{display:block;width:100%;margin-top:12px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--or)}
+.pa.fin{width:min(440px,38vw)}
+.pl{display:grid;gap:9px;margin-bottom:16px}.pl button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;text-align:left;border:2.5px solid var(--ln);border-radius:14px;padding:11px 16px;transition:border-color .2s,background .2s,transform .3s var(--sp)}.pl [aria-pressed=true]{border-color:var(--or);background:#fff1e8;transform:scale(1.025)}.pl span{font-weight:800;font-size:18px;line-height:1.2}.pl small{display:block;font-weight:450;font-size:14.5px;color:var(--soft)}.pl b{font-family:"Bowlby One",Impact;font-weight:400;font-size:29px}
+.pa .inc{font-size:14.5px;margin:12px 0 0;line-height:1.4}
+.ruta{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(720px,62vw);height:46px;z-index:4}
+.ruta>svg:first-child{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ruta ol{list-style:none}.ruta button{position:absolute;top:50%;width:46px;height:46px;margin:-23px;display:grid;place-items:center}.ruta button:before{content:"";width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid #13251a;transition:.3s var(--sp)}.ruta .ya:before{background:var(--am)}.ruta .aq:before{transform:scale(1.3);background:var(--am)}
+.ruta span{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:750;font-size:14px;background:#13251a;color:#fff;padding:3px 10px;border-radius:8px;opacity:0;transition:opacity .2s}.ruta button:hover span,.ruta button:focus-visible span{opacity:1}
+.qd{position:absolute;top:50%;width:52px;margin:-47px 0 0 -26px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+
+.suelo{position:relative;background:#d6935c;isolation:isolate}#ti{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;visibility:hidden}.ver #ti{visibility:visible}.suelo section{position:relative}.suelo h2,.dep li:before{color:var(--am);-webkit-text-stroke:clamp(6px,.75vw,11px) #13251a;paint-order:stroke fill;stroke-linejoin:round}
+.fotos{padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,110px);overflow:clip}.fotos .cab{padding:0 var(--pad);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 60px}.fotos .cab p{font-size:19px;font-weight:600;color:#26130a;margin-top:12px}
+.nota4{display:flex;align-items:center;gap:16px}.nota4{background:#fff;border-radius:18px;padding:10px 22px;box-shadow:0 14px 34px rgba(70,30,5,.25)}.nota4 .d{font-size:54px;color:var(--or2)}.nota4 span{line-height:1.3;font-weight:650}
+.cin{display:flex;gap:26px;padding:50px var(--pad) 30px;width:max-content;will-change:transform}.cin img{height:clamp(270px,38vw,470px);width:auto;border:12px solid #fff;border-radius:8px;box-shadow:0 18px 44px rgba(60,40,10,.2);transform:rotate(var(--g));transition:transform .5s var(--sp)}.cin img:hover{transform:rotate(0) scale(1.04)}
+.tenis{padding:clamp(70px,9vw,130px) var(--pad);overflow:clip}.tenis h2{text-align:center;margin-bottom:clamp(30px,4vw,56px)}
+.can{position:relative;max-width:1080px;margin:auto;perspective:1500px}
+.can table,.can .piso{transform:rotateX(var(--rx,34deg));transform-origin:50% 100%;transition:transform 1.2s var(--out)}.can .piso{position:absolute;inset:0;background:#b95524;box-shadow:0 0 0 clamp(14px,3vw,38px) #0b716c,0 40px 80px rgba(60,20,0,.45)}.can table{position:relative;z-index:3;width:100%;border-collapse:collapse;border:5px solid #fff;table-layout:fixed}.can.v{--rx:12deg}
+.can th,.can td{border:4px solid rgba(255,255,255,.92);text-align:center;padding:clamp(10px,2vw,24px) 6px;font-size:clamp(15px,1.7vw,20px);font-weight:750;color:#fff}.can thead th{border-top:0}.can th:first-child{width:24%}
+.can td button{font-family:"Bowlby One",Impact;font-size:clamp(25px,4.4vw,54px);min-height:56px;padding:0 12px;transition:transform .3s var(--sp),color .2s}.can td button:hover{transform:scale(1.15);color:var(--am)}
+.pel{position:absolute;left:0;top:0;width:clamp(20px,2.8vw,34px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6ff9b,#d3ee2b 55%,#93ad10);z-index:2;pointer-events:none}.pel:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;clip-path:inset(0 0 60% 0);transform:rotate(35deg)}
+.somb{position:absolute;left:0;top:0;width:clamp(20px,2.8vw,34px);height:9px;border-radius:50%;background:rgba(40,10,0,.4);pointer-events:none;z-index:1}
+.dep{color:#1f0f06;padding:clamp(70px,9vw,130px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,96px);align-items:center}
+.dep ol{list-style:none;margin-top:34px;display:grid;gap:22px;counter-reset:n}.dep li{display:grid;grid-template-columns:52px 1fr;gap:16px;counter-increment:n}.dep li:before{content:counter(n);font-family:"Bowlby One",Impact;font-size:46px;line-height:.95}.dep li b{display:block;font-size:21px;font-weight:800}.dep li span{font-weight:550;font-size:17.5px}
+.bol{position:relative;display:grid;grid-template-columns:1fr 34%;filter:drop-shadow(0 22px 34px rgba(110,80,0,.35));transform:rotate(-2.5deg)}
+.bol>div{background:#fff;padding:clamp(20px,2.6vw,34px);border-radius:20px;display:flex;flex-direction:column;gap:10px;min-width:0}.bol .t1{border-right:3px dashed #cfd8cc;padding-bottom:26px}.bol .t2{background:var(--or);color:#200d02;justify-content:space-between;transition:transform .7s var(--sp);transform-origin:0 100%}.bol.v .t2{transform:rotate(5deg) translate(12px,-4px)}
+.bol img{height:62px;width:auto;align-self:flex-start}.bol .q1{font-size:clamp(22px,2.4vw,32px);line-height:1.08;margin:8px 0}.bol small{font-size:15px;font-weight:600}.bol .m{font-size:clamp(34px,4.2vw,58px);line-height:1}.bol .b{align-self:flex-start;margin-top:8px;min-height:50px}
+footer{position:relative;z-index:1;background:#0f1740;color:#e8ecff;padding:60px var(--pad) 130px;display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center}footer img{height:96px;width:auto;filter:drop-shadow(0 0 2px #fff)}footer a{font-weight:750;font-size:20px;color:var(--am)}
+.barra{position:fixed;inset:auto auto 20px 50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:35;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(5,25,15,.4);padding:10px 12px 14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;animation:sube .6s var(--sp)}@keyframes sube{from{transform:translate(-50%,120%)}}.barra b{font-family:"Bowlby One",Impact;font-weight:400;font-size:23px}.barra span{display:block;font-size:14px;color:var(--soft);line-height:1.3}.barra .b{min-height:48px;padding:8px 22px}.hay .ruta{opacity:0;pointer-events:none}.hay .pa{transform:translateY(-51%) rotate(var(--r))}.hay .hero{bottom:170px}
+dialog{margin:0 0 0 auto;border:0;height:100dvh;max-height:none;width:min(480px,100%);max-width:none;padding:24px clamp(18px,4vw,32px) 32px;overflow:auto;color:var(--ink)}dialog::backdrop{background:rgba(10,25,15,.6)}dialog[open]{animation:lado .45s var(--out)}@keyframes lado{from{transform:translateX(60px);opacity:0}}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dh h2{font-size:28px}.x{width:46px;height:46px;font-size:28px;line-height:1;border-radius:50%}.x:hover{background:#eef3ec}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.it b{font-weight:650;line-height:1.25}.it small{color:var(--soft);display:block;font-weight:400}.q{display:flex;align-items:center;border:1px solid #b9c6b7;border-radius:8px}.q button{width:42px;height:42px;font-size:20px;font-weight:700}.q span{min-width:22px;text-align:center;font-weight:700}.it em{font-style:normal;font-weight:800;min-width:58px;text-align:right}
+.cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.cm label{min-width:0;font-size:15px;font-weight:600;display:grid;gap:6px}.cm label:first-child{grid-column:1/-1}.cm input{min-width:0;-webkit-appearance:none;appearance:none;min-height:48px;border:1.5px solid #8fa08f;border-radius:10px;padding:0 12px;font-size:16px;width:100%;background:#fff}
+.pg{display:grid;gap:10px;margin-bottom:18px;border:0}.pg label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;border:1.5px solid #b9c6b7;border-radius:12px;padding:13px 14px;cursor:pointer;line-height:1.25}.pg label:has(:checked){border-color:var(--or2);background:#fff4ed}.pg input{width:20px;height:20px;accent-color:var(--or2)}.pg small{display:block;color:var(--soft)}.pg b{font-size:21px;font-weight:850}
+dialog .b{width:100%;margin-top:10px}.nota{font-size:15px;color:var(--soft);margin-top:14px}.er{color:#a11313;font-weight:600;font-size:15px;min-height:22px}.demo{background:#fff6cf;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:16px}
+@media(max-width:820px){
+.hh{padding:8px 14px}.hh>a img{height:56px}
+#viaje{height:920vh}
+.hero{left:18px;right:18px;width:auto;top:82px;bottom:24px;display:flex;flex-direction:column}h1{font-size:clamp(34px,11.2vw,72px);-webkit-text-stroke-width:8px}.hero p{font-size:17px;margin:12px 0 auto;max-width:30ch}.hero .fila{flex-wrap:nowrap}.hero .b{flex:1;padding:10px 12px}
+.pista{left:52%;top:42.5%}
+.ruta{bottom:auto;top:84px;width:calc(100% - 84px)}.ruta span{display:none}.no0 .ruta{opacity:0;pointer-events:none}.hay .ruta{opacity:1;pointer-events:auto}.hay .pa{transform:none}.hay .pa.no{transform:translateY(60px) scale(.94)}
+.pa,.pa.fin{width:auto;left:12px!important;right:12px!important;top:auto;bottom:14px;--r:0deg;transform:none;padding:10px;display:grid;grid-template-columns:104px 1fr;gap:12px;border-radius:20px}.pa.no{transform:translateY(60px) scale(.94)}.pa>img{height:100%;min-height:118px;max-height:172px}.pa .c{padding:2px 2px 0 0;min-width:0}.pa h2{font-size:22px}.pa p{font-size:15.5px;line-height:1.35;margin:5px 0 8px}.pa .p .d{font-size:33px}.pa .p .b{min-height:48px;padding:8px 18px;font-size:16px}.sig{margin-top:6px;text-align:left}
+.pa.fin{grid-template-columns:1fr}.pa.fin .c{padding:6px}.pl{gap:7px;margin-bottom:12px}.pl button{padding:8px 13px}.pl b{font-size:24px}.pa.fin .b{width:100%}.pa.fin .inc{display:none}
+.hay .pa{bottom:104px}.hay .hero{bottom:110px}
+.dep{grid-template-columns:1fr}.bol{grid-template-columns:1fr;transform:rotate(-1.5deg)}.bol .t1{border-right:0;border-bottom:3px dashed #cfd8cc}.bol.v .t2{transform:rotate(1.6deg) translateY(5px)}.bol .t2{gap:4px}
+}
 @media(max-width:400px){.cm{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){body{font-size:16.5px}header img{height:46px}.tours{grid-template-columns:1fr}.chapa b{font-size:34px}.hero .b{width:100%}.barra .b{padding:10px 16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:820px) and (max-height:620px){.hero p{display:none}.pa p{display:none}}
+/* sin 3D */
+.sin3 #viaje{height:auto;background:var(--selva);padding-bottom:60px}.sin3 .esc{position:static;height:auto;overflow:visible;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));padding:0 var(--pad)}.sin3 #c,.sin3 .ruta,.sin3 .pista,.sin3 .sig,.sin3 #ar{display:none}.sin3 .hero{position:static;grid-column:1/-1;width:auto;margin:0 calc(var(--pad)*-1);padding:140px var(--pad) 60px;min-height:80vh;display:flex;flex-direction:column;justify-content:end;background:url(img/portada.webp) 50% 35%/cover;opacity:1!important;visibility:visible!important;transform:none!important}.sin3 .pa{position:static;width:auto;opacity:1;visibility:visible;transform:none!important;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pel,.somb{display:none}.cin{transform:none!important;width:auto;overflow-x:auto}}
 </style>
 </head>
 <body>
 <div class="aviso"><span data-i="aviso"></span> <a href="https://wa.me/18299895998">SDM Web Studio, 829-989-5998</a></div>
-<header><a href="#inicio"><img src="img/logo.webp" width="456" height="196" alt="El Patio de Erich"></a>
-<nav><a href="#quads">Quads</a><a href="#tours">Tours</a><a href="#tenis" data-i="n3"></a><a href="#reservar" data-i="n4"></a></nav>
-<div class="idi" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button></div></header>
+<header><div class="hh"><a href="#viaje" id="logo"><img src="img/logo-t.webp" width="456" height="196" alt="El Patio de Erich"></a>
+<div class="idi" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button></div></div></header>
 <main>
-<div class="hero" id="inicio"><div class="tx"><h1 data-i="h1"></h1><p data-i="hp"></p><div class="fila"><a class="b or" href="#quads" data-i="hb1"></a><a class="b ln" href="#tours" data-i="hb2"></a></div></div>
-<div class="ft"><img src="img/portada.webp" width="998" height="990" alt="" data-a="a1" fetchpriority="high"><div class="chapa"><span data-i="ch1"></span><b>$50</b><span data-i="ch2"></span></div></div></div>
-<section class="quads" id="quads"><div class="im"><img src="img/quad.webp" width="784" height="734" alt="" data-a="a2" loading="lazy"></div><div><h2 data-i="q1"></h2><div class="pl" id="planes"></div><button class="b or" id="addq"></button><p class="inc" data-i="q2"></p></div></section>
-<section id="tours"><div class="cab"><h2 data-i="t1"></h2><p data-i="t2"></p></div><div class="tours" id="lt"></div></section>
-<section class="tenis" id="tenis"><div><h2 data-i="te1"></h2><table><thead><tr><th></th><th data-i="te2"></th><th data-i="te3"></th></tr></thead><tbody id="tt"></tbody></table></div><img src="img/tenis.webp" width="820" height="580" alt="" data-a="a3" loading="lazy"></section>
-<section class="dep" id="reservar"><div><h2 data-i="d1"></h2><ol><li><div><b data-i="d2"></b><span data-i="d3"></span></div></li><li><div><b data-i="d4"></b><span data-i="d5"></span></div></li><li><div><b data-i="d6"></b><span data-i="d7"></span></div></li></ol></div><figure><img src="img/clientes.webp" width="486" height="568" alt="" data-a="a4" loading="lazy"><figcaption><b data-i="r1"></b><small data-i="r2"></small></figcaption></figure></section>
-</main>
-<footer><img src="img/logo.webp" width="456" height="196" alt="" style="width:auto"><div>Las Terrenas, Samaná<br><span data-i="f1"></span></div><div><a href="tel:+18297562525">829-756-2525</a></div></footer>
+<section id="viaje"><div class="esc"><canvas id="c" aria-hidden="true"></canvas>
+<div class="hero" id="her"><h1 data-i="h1"></h1><p data-i="hp"></p><div class="fila"><button class="b or" id="ar" data-i="ar"></button><button class="b bl" id="vp" data-i="vp"></button></div></div>
+<div class="pista" id="pie" data-i="toc"></div>
+<article class="pa de no" data-k="sl"><img src="img/cascada.webp" alt=""><div class="c"><h2 data-n="sl"></h2><p data-m="sl"></p><div class="p"><span class="d">$95</span><button class="b or" data-add="sl" data-i="add"></button></div><button class="sig" data-i="sig"></button></div></article>
+<article class="pa i no" data-k="pl"><img src="img/playas.webp" alt=""><div class="c"><h2 data-n="pl"></h2><p data-m="pl"></p><div class="p"><span class="d">$95</span><button class="b or" data-add="pl" data-i="add"></button></div><button class="sig" data-i="sig"></button></div></article>
+<article class="pa de no" data-k="cf"><img src="img/cafe.webp" alt=""><div class="c"><h2 data-n="cf"></h2><p data-m="cf"></p><div class="p"><span class="d">$95</span><button class="b or" data-add="cf" data-i="add"></button></div><button class="sig" data-i="sig"></button></div></article>
+<article class="pa i no" data-k="cy"><img src="img/cayo.webp" alt=""><div class="c"><h2 data-n="cy"></h2><p data-m="cy"></p><div class="p"><span class="d">$95</span><button class="b or" data-add="cy" data-i="add"></button></div><button class="sig" data-i="sig"></button></div></article>
+<article class="pa de fin no" id="quads"><div class="c"><h2 data-i="fin1"></h2><p data-i="fin2"></p><div class="pl" id="planes"></div><button class="b or" id="addq"></button><p class="inc" data-i="q2"></p></div></article>
+<nav class="ruta" aria-label="Paradas"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5H100" stroke="#13251a" stroke-width="11" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M0 5H100" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 9" vector-effect="non-scaling-stroke"/><path id="tra" d="M0 5H100" pathLength="1" stroke="#ffe21c" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="none" visibility="hidden"/></svg><ol id="par"><li><button style="left:0%"><span></span></button></li><li><button style="left:20%"><span></span></button></li><li><button style="left:40%"><span></span></button></li><li><button style="left:60%"><span></span></button></li><li><button style="left:80%"><span></span></button></li><li><button style="left:100%"><span></span></button></li></ol><svg class="qd" id="qd" viewBox="0 0 46 30" aria-hidden="true"><circle cx="10" cy="22" r="7.5" fill="#13251a"/><circle cx="36" cy="22" r="7.5" fill="#13251a"/><circle cx="10" cy="22" r="3" fill="#fff"/><circle cx="36" cy="22" r="3" fill="#fff"/><path d="M2 13q6-5 14-1l4 1 5-4 5 1q8-2 13 4l-3 3q-6-4-11 3H18q-4-8-14-4z" fill="#f4651e" stroke="#13251a" stroke-width="2" stroke-linejoin="round"/><path d="M27 10l2-7 5-1" fill="none" stroke="#13251a" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="4" r="3.6" fill="#ffe21c" stroke="#13251a" stroke-width="1.6"/></svg></nav>
+</div></section>
+<div class="suelo" id="suelo"><canvas id="ti" aria-hidden="true"></canvas>
+<section class="fotos"><div class="cab"><div><h2 data-i="fo1"></h2><p data-i="fo2"></p></div><div class="nota4"><span class="d">4.4</span><span>Google<br><span data-i="r2"></span></span></div></div><div class="cin"><img src="img/portada.webp" width="998" height="990" alt="" style="--g:-2deg"><img src="img/clientes.webp" width="486" height="568" alt="" style="--g:1.6deg"><img src="img/cafe.webp" width="554" height="618" alt="" style="--g:-1.2deg"><img src="img/quad.webp" width="784" height="734" alt="" style="--g:2.2deg"><img src="img/cascada.webp" width="650" height="738" alt="" style="--g:-1.8deg"><img src="img/tenis.webp" width="820" height="580" alt="" style="--g:1.2deg"><img src="img/cayo.webp" width="496" height="276" alt="" style="--g:-2.4deg"></div></section>
+<section class="tenis" id="tenis"><h2 data-i="te1"></h2><div class="can"><div class="piso"></div><table><thead><tr><th></th><th scope="col" data-i="te2"></th><th scope="col" data-i="te3"></th></tr></thead><tbody id="tt"></tbody></table><i class="somb"></i><i class="pel"></i></div></section>
+<section class="dep" id="reservar"><div><h2 data-i="re1"></h2><ol><li><div><b data-i="d2"></b><span data-i="d3"></span></div></li><li><div><b data-i="d4"></b><span data-i="d5"></span></div></li><li><div><b data-i="d6"></b><span data-i="d7"></span></div></li></ol></div>
+<div class="bol"><div class="t1"><img src="img/logo-t.webp" width="456" height="196" alt=""><small data-i="bo1"></small><span class="d q1" id="bq"></span><small>Las Terrenas, Samaná</small><button class="b or" id="bres" data-i="bo4"></button></div><div class="t2"><small data-i="bo2"></small><span class="d m" id="bm"></span><small><span data-i="bo3"></span>: <b id="br"></b></small></div></div></section>
+</div></main>
+<footer><img src="img/logo-t.webp" width="456" height="196" alt=""><div>Las Terrenas, Samaná<br><span data-i="f1"></span></div><div><a href="tel:+18297562525">829-756-2525</a></div><div id="cu"></div></footer>
 <div class="barra" id="barra" hidden><div><span id="bn"></span><b id="bt"></b></div><button class="b or" id="abrir" data-i="b1"></button></div>
 <dialog id="dg" aria-labelledby="dgt"><div class="dh"><h2 id="dgt" data-i="g1"></h2><button class="x" id="cx" data-a="cer">×</button></div><div id="its"></div>
 <div class="cm"><label><span data-i="g2"></span><input id="nm" autocomplete="name"></label><label><span data-i="g3"></span><input id="fe" type="date"></label><label><span data-i="g4"></span><input id="ho" type="time" value="09:00"></label></div>
@@ -91,8 +125,8 @@ dialog .b{width:100%;margin-top:10px}.nota{font-size:15px;color:var(--soft);marg
 <p class="er" id="er" role="alert"></p><button class="b pp" id="pp"></button><div class="demo" id="dm" role="status" hidden data-i="g9"></div><button class="b wa" id="wa" data-i="g10"></button><p class="nota" data-i="g11"></p></dialog>
 <script>
 const T={
-es:{aviso:'Muestra de mejora, no es la página oficial. Aquí no se cobra nada. Preparada por',n3:'Tenis',n4:'Cómo reservar',
-h1:'Las Terrenas se recorre en quad',hp:'Playas, cascadas y caminos de tierra a tu ritmo. Mira el precio, escoge tu fecha y aparta con el 50%.',hb1:'Ver precios de quads',hb2:'Ver tours',ch1:'Quad desde',ch2:'por día',
+es:{ar:'Arrancar',vp:'Ver precios',toc:'Toca el quad',sig:'Siguiente parada',ini:'Salida',pat:'El Patio',fin1:'Escoge tu quad',fin2:'Llegamos. Este es El Patio, aquí empieza tu ruta.',fo1:'Y así se ve de verdad',fo2:'Fotos de clientes y guías de El Patio de Erich. Pasa el dedo por la tierra.',re1:'Aparta con la mitad',bo1:'Tu boleto',bo2:'Depósito',bo3:'Resto antes de salir',bo4:'Reservar',car:'Preparando la ruta',sal:'Desliza para manejar',aviso:'Muestra de mejora, no es la página oficial. Aquí no se cobra nada. Preparada por',n3:'Tenis',n4:'Cómo reservar',
+h1:'Las Terrenas se maneja',hp:'Súbete. Baja por la página y recorre la cascada, las playas, el café y el cayo.',hb1:'Ver precios de quads',hb2:'Ver tours',ch1:'Quad desde',ch2:'por día',
 q1:'Mientras más días, menos pagas',q2:'Incluye casco para cada persona, charla de seguridad y rutas recomendadas. Necesitas licencia de conducir válida.',addq:'Reservar este quad',
 dia:'1 día',sem:'1 semana',mes:'1 mes',ds:'Para un día de playas',ss:'Sale a $45 por día',ms:'Sale a unos $36 por día',quad:'Quad',
 t1:'Tours con guías de aquí',t2:'Grupos pequeños y transporte coordinado desde Las Terrenas.',add:'Reservar',
@@ -103,8 +137,8 @@ r1:'4.4 en Google',r2:'59 reseñas de viajeros',f1:'Todos los días, 8:00 AM a 9
 g1:'Tu reserva',g2:'Nombre',g3:'Fecha',g4:'Hora',g5:'Depósito del 50%',g6:'El resto, 24 horas antes',g7:'Pago completo',g8:'Con 5% de descuento',g9:'En tu página real, aquí se abriría PayPal y el dinero llegaría a tu cuenta. En esta muestra no se cobra nada.',g10:'Enviar por WhatsApp',g11:'El depósito no se devuelve, pero se puede pasar a otra fecha.',pp:'Pagar con PayPal: ',tot:'Total',e1:'Agrega al menos un quad, tour o cancha.',e2:'Escribe tu nombre y escoge la fecha.',
 w:'Hola, quiero reservar en El Patio de Erich:',wn:'Nombre',wf:'Fecha',wt:'Total',wd:'Depósito del 50%',wc:'Pago completo con 5% de descuento',wq:'Hola, quiero una cotización para un tour a mi medida en Las Terrenas.',wm:'(Prueba enviada desde la muestra de SDM Web Studio)',
 a1:'Tres quads por un camino de tierra en Las Terrenas',a2:'Quad negro de El Patio de Erich',a3:'Dos personas jugando en la cancha de tenis',a4:'Clientes sonriendo en un quad azul',cer:'Cerrar',menos:'Quitar uno',mas:'Agregar uno'},
-en:{aviso:'Design sample, not the official site. No payment is taken here. Prepared by',n3:'Tennis',n4:'How to book',
-h1:'See Las Terrenas by quad',hp:'Beaches, waterfalls and dirt roads at your own pace. Check the price, pick your date and hold it with 50%.',hb1:'See quad prices',hb2:'See tours',ch1:'Quads from',ch2:'per day',
+en:{ar:'Start riding',vp:'See prices',toc:'Tap the quad',sig:'Next stop',ini:'Start',pat:'El Patio',fin1:'Pick your quad',fin2:'We made it. This is El Patio, where your ride begins.',fo1:'And this is the real thing',fo2:'Photos of guests and guides from El Patio de Erich. Run your finger through the dirt.',re1:'Hold it with half',bo1:'Your ticket',bo2:'Deposit',bo3:'Balance before you ride',bo4:'Book',car:'Getting the route ready',sal:'Scroll to drive',aviso:'Design sample, not the official site. No payment is taken here. Prepared by',n3:'Tennis',n4:'How to book',
+h1:'Las Terrenas, you drive',hp:'Hop on. Scroll down and ride past the waterfall, the beaches, the coffee and the island.',hb1:'See quad prices',hb2:'See tours',ch1:'Quads from',ch2:'per day',
 q1:'The longer you ride, the less you pay',q2:'Includes a helmet for every rider, a safety briefing and suggested routes. A valid driver’s license is required.',addq:'Book this quad',
 dia:'1 day',sem:'1 week',mes:'1 month',ds:'For a day at the beaches',ss:'Works out at $45 a day',ms:'Works out at about $36 a day',quad:'Quad',
 t1:'Tours with local guides',t2:'Small groups, with transport arranged from Las Terrenas.',add:'Book',
@@ -115,8 +149,8 @@ r1:'4.4 on Google',r2:'59 traveler reviews',f1:'Every day, 8:00 AM to 9:00 PM',b
 g1:'Your booking',g2:'Name',g3:'Date',g4:'Time',g5:'50% deposit',g6:'The rest, 24 hours before',g7:'Full payment',g8:'With 5% off',g9:'On the real site, PayPal would open here and the money would go to your account. Nothing is charged in this sample.',g10:'Send by WhatsApp',g11:'Deposits are non-refundable but can be moved to another date.',pp:'Pay with PayPal: ',tot:'Total',e1:'Add at least one quad, tour or court.',e2:'Enter your name and pick a date.',
 w:'Hi, I’d like to book with El Patio de Erich:',wn:'Name',wf:'Date',wt:'Total',wd:'50% deposit',wc:'Full payment with 5% off',wq:'Hi, I’d like a quote for a custom tour in Las Terrenas.',wm:'(Test sent from the SDM Web Studio sample)',
 a1:'Three quads on a dirt road in Las Terrenas',a2:'Black quad from El Patio de Erich',a3:'Two people playing on the tennis court',a4:'Smiling guests on a blue quad',cer:'Close',menos:'Remove one',mas:'Add one'},
-fr:{aviso:'Exemple de refonte, ce n’est pas le site officiel. Aucun paiement ici. Préparé par',n3:'Tennis',n4:'Comment réserver',
-h1:'Las Terrenas se découvre en quad',hp:'Plages, cascades et chemins de terre à votre rythme. Voyez le prix, choisissez la date et réservez avec 50 %.',hb1:'Voir les prix des quads',hb2:'Voir les excursions',ch1:'Quad dès',ch2:'par jour',
+fr:{ar:'Démarrer',vp:'Voir les prix',toc:'Touchez le quad',sig:'Prochain arrêt',ini:'Départ',pat:'El Patio',fin1:'Choisissez votre quad',fin2:'Nous y voilà. C’est El Patio, votre route commence ici.',fo1:'Et voici la vraie vie',fo2:'Photos des clients et des guides de El Patio de Erich. Passez le doigt dans la terre.',re1:'Réservez avec la moitié',bo1:'Votre billet',bo2:'Acompte',bo3:'Solde avant le départ',bo4:'Réserver',car:'Préparation de la route',sal:'Faites défiler pour rouler',aviso:'Exemple de refonte, ce n’est pas le site officiel. Aucun paiement ici. Préparé par',n3:'Tennis',n4:'Comment réserver',
+h1:'Las Terrenas, au guidon',hp:'Montez. Faites défiler et passez par la cascade, les plages, le café et l’île.',hb1:'Voir les prix des quads',hb2:'Voir les excursions',ch1:'Quad dès',ch2:'par jour',
 q1:'Plus vous roulez, moins vous payez',q2:'Casque pour chaque personne, consignes de sécurité et itinéraires conseillés inclus. Permis de conduire valide obligatoire.',addq:'Réserver ce quad',
 dia:'1 jour',sem:'1 semaine',mes:'1 mois',ds:'Pour une journée de plages',ss:'Soit 45 $ par jour',ms:'Soit environ 36 $ par jour',quad:'Quad',
 t1:'Des excursions avec des guides d’ici',t2:'Petits groupes, transport organisé depuis Las Terrenas.',add:'Réserver',
@@ -131,22 +165,53 @@ const P={dia:50,sem:315,mes:1085,sl:95,pl:95,cy:95,cf:95,h1:20,h2:30,m1:60,m2:10
 let L='es',plan='dia',C={};try{const q=new URLSearchParams(location.search).get('l');if(T[q])L=q}catch(e){}
 const t=k=>T[L][k],n=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}),nom=k=>P[k]===undefined?'':/^(dia|sem|mes)$/.test(k)?t('quad')+', '+t(k):/^[hmy]\d$/.test(k)?t('ten')+', '+t(k[0]).toLowerCase()+', '+t(k[1]=='1'?'te2':'te3'):t(k)[0];
 const total=()=>Object.entries(C).reduce((a,[k,c])=>a+P[k]*c,0);
+const car0=()=>{$('#bq').textContent=nom(plan);$('#bm').textContent=$('#br').textContent=n(P[plan]/2)};
 function add(k,abre=1){C[k]=(C[k]||0)+1;car();if(abre)dg.showModal()}
-function planes(){$('#planes').innerHTML=[['dia','ds'],['sem','ss'],['mes','ms']].map(([k,s])=>`<button type="button" data-p="${k}" aria-pressed="${k==plan}"><i></i><span>${t(k)}<small>${t(s)}</small></span><b>${n(P[k])}</b></button>`).join('');$('#addq').textContent=t('addq')+' · '+n(P[plan])}
+function planes(){if(!total())$('#bm')&&car0();$('#planes').innerHTML=[['dia','ds'],['sem','ss'],['mes','ms']].map(([k,s])=>`<button type="button" data-p="${k}" aria-pressed="${k==plan}"><span>${t(k)}<small>${t(s)}</small></span><b>${n(P[k])}</b></button>`).join('');$('#addq').textContent=t('addq')+' · '+n(P[plan])}
 function pinta(){document.documentElement.lang=L;$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-a]').forEach(e=>e.setAttribute(e.tagName=='IMG'?'alt':'aria-label',t(e.dataset.a)));$$('.idi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));planes();
-const c=(k,im,g)=>`<article class="t ${g}"><img src="img/${im}.webp" alt="" loading="lazy"><div class="c"><h3>${t(k)[0]}</h3><p>${t(k)[1]}</p><div class="p"><b>${n(P[k])}</b><button class="b or" data-add="${k}" aria-label="${t('add')}: ${t(k)[0]}">${t('add')}</button></div></div></article>`;
-$('#lt').innerHTML=c('sl','cascada','g')+c('pl','playas','')+c('cy','cayo','')+c('cf','cafe','')+`<article class="t m"><div class="c"><h3>${t('cu')[0]}</h3><p style="flex:none">${t('cu')[1]}</p><div class="p"><a class="b ln" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t('wq')+'\n'+t('wm'))}">${t('cub')}</a></div></div></article>`;
-$('#tt').innerHTML=['h','m','y'].map(k=>`<tr><td>${t(k)}</td>${[1,2].map(j=>`<td><button data-add="${k+j}" aria-label="${t('add')}: ${nom(k+j)}, ${n(P[k+j])}">${n(P[k+j])}</button></td>`).join('')}</tr>`).join('');car()}
+$$('[data-n]').forEach(e=>e.textContent=t(e.dataset.n)[0]);$$('[data-m]').forEach(e=>e.textContent=t(e.dataset.m)[1]);$$('.pa .b[data-add]').forEach(b=>b.setAttribute('aria-label',t('add')+': '+t(b.dataset.add)[0]));$('#cu').innerHTML=`<b>${t('cu')[0]}.</b> <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t('wq')+'\n'+t('wm'))}">${t('cub')}</a>`;$$('#par span').forEach((e,i)=>e.textContent=[t('ini'),t('sl')[0],t('pl')[0],t('cf')[0],t('cy')[0],t('pat')][i]);window.G3&&G3.rotula();
+$('#tt').innerHTML=['h','m','y'].map(k=>`<tr><th scope="row">${t(k)}</th>${[1,2].map(j=>`<td><button data-add="${k+j}" aria-label="${t('add')}: ${nom(k+j)}, ${n(P[k+j])}">${n(P[k+j])}</button></td>`).join('')}</tr>`).join('');car()}
 const pago=()=>{const x=total();return $('[name=p]:checked').value=='d'?x/2:x*.95};
-function car(){const e=Object.entries(C),x=total(),q=e.reduce((a,[,c])=>a+c,0);$('#barra').hidden=!q;$('#bn').textContent=e.length==1&&q==1?nom(e[0][0]):e.map(([k,c])=>c+' × '+nom(k)).join(' + ').slice(0,60);$('#bt').textContent=t('tot')+' '+n(x);
+function car(){const e=Object.entries(C),x=total(),q=e.reduce((a,[,c])=>a+c,0);$('#barra').hidden=!q;document.body.classList.toggle('hay',!!q);{const y=x||P[plan];$('#bq').textContent=q?e.map(([k,c])=>(c>1?c+' × ':'')+nom(k)).join(' + '):nom(plan);$('#bm').textContent=n(y/2);$('#br').textContent=n(y/2)}$('#bn').textContent=e.length==1&&q==1?nom(e[0][0]):e.map(([k,c])=>c+' × '+nom(k)).join(' + ').slice(0,60);$('#bt').textContent=t('tot')+' '+n(x);
 $('#its').innerHTML=e.map(([k,c])=>`<div class="it"><b>${nom(k)}<small>${n(P[k])}</small></b><div class="q"><button data-r="${k}" aria-label="${t('menos')}">−</button><span>${c}</span><button data-s="${k}" aria-label="${t('mas')}">+</button></div><em>${n(P[k]*c)}</em></div>`).join('');$('#pd').textContent=n(x/2);$('#pt').textContent=n(x*.95);$('#pp').textContent=t('pp')+n(pago())}
 function ok(){const e=!total()?t('e1'):!$('#nm').value.trim()||!$('#fe').value?t('e2'):'';$('#er').textContent=e;if(e)$('#dm').hidden=true;return !e}
 const dg=$('#dg');document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.l){L=d.l;pinta()}if(d.p){plan=d.p;planes();$(`[data-p=${plan}]`).focus()}if(d.add)add(d.add);if(d.s)add(d.s,0);if(d.r){if(!--C[d.r])delete C[d.r];car();if(!total())dg.close()}});
-$('#addq').onclick=()=>add(plan);$('#abrir').onclick=()=>dg.showModal();$('#cx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target==dg)dg.close()};$$('[name=p]').forEach(r=>r.onchange=car);
+$('#addq').onclick=()=>add(plan);$('#abrir').onclick=()=>dg.showModal();$('#bres').onclick=()=>total()?dg.showModal():add(plan);$('#cx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target==dg)dg.close()};$$('[name=p]').forEach(r=>r.onchange=car);
 $('#pp').onclick=()=>{if(ok())$('#dm').hidden=false};
 $('#wa').onclick=()=>{if(!ok())return;const d=$('#fe').value.split('-').reverse().join('/'),m=[t('w'),...Object.entries(C).map(([k,c])=>`- ${c} × ${nom(k)}: ${n(P[k]*c)}`),`${t('wn')}: ${$('#nm').value.trim()}`,`${t('wf')}: ${d}, ${$('#ho').value}`,`${t('wt')}: ${n(total())}`,`${t($('[name=p]:checked').value=='d'?'wd':'wc')}: ${n(pago())}`,'',t('wm')].join('\n');open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')};
 const h=new Date();$('#fe').min=new Date(h-h.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-pinta();
+
+/* el recorrido */
+const vj=$('#viaje'),pas=$$('.pa'),her=$('#her'),pie=$('#pie'),PAR=[0,.21,.42,.625,.82,1],TR=[[.15,.268],[.36,.472],[.565,.677],[.76,.872],[.95,2]],ro=$('.ruta'),qm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const largo=()=>vj.offsetHeight-innerHeight,av=()=>Math.min(1,Math.max(0,(scrollY-vj.offsetTop)/largo()));
+let act=-2,anima=0;
+function estado(){document.body.classList.toggle('fuera',scrollY>vj.offsetTop+vj.offsetHeight-90);const p=av(),k=p<.05?-1:TR.findIndex(([a,b])=>p>=a&&p<=b),e=k<0&&p>=.05?-3:k;if(e!==act){act=e;her.classList.toggle('no',e!=-1);her.inert=e!=-1;document.querySelector('.esc').classList.toggle('no0',e==-1);pie.style.opacity=e==-1&&!window.tocado?1:0;pas.forEach((a,i)=>{a.classList.toggle('no',i!=e);a.inert=i!=e})}
+ const w=ro.clientWidth;let j=0;while(j<4&&p>PAR[j+1])j++;const x=(j+(p-PAR[j])/(PAR[j+1]-PAR[j]))/5;$('#qd').style.left=x*100+'%';$('#tra').style.strokeDashoffset=1-x;$$('#par button').forEach((b,i)=>{b.classList.toggle('ya',x>=i/5-.01);b.classList.toggle('aq',Math.abs(x-i/5)<.06)});
+ const f=$('.cin'),r=f.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!qm){const q=(innerHeight-r.top)/(innerHeight+r.height);f.style.transform=`translateX(${-q*(f.scrollWidth-innerWidth)}px)`}}
+function ir(p,ms){if(document.body.classList.contains('sin3'))return $('.fin').scrollIntoView();const a=scrollY,b=vj.offsetTop+p*largo(),d=ms||Math.min(9000,Math.max(1800,Math.abs(b-a)/innerHeight*2300));if(qm)return scrollTo(0,b);const i=++anima,t0=performance.now();(function f(){if(i!=anima)return;const u=Math.min(1,(performance.now()-t0)/d),e=u<.5?2*u*u:1-(2-2*u)**2/2;scrollTo(0,a+(b-a)*e);if(u<1)requestAnimationFrame(f)})()}
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>anima++,{passive:true}));
+addEventListener('scroll',estado,{passive:true});addEventListener('resize',estado);
+$('#ar').onclick=()=>ir(PAR[1]);$('#vp').onclick=()=>ir(1,2600);$$('.sig').forEach((b,i)=>b.onclick=()=>ir(PAR[i+2]));$$('#par button').forEach((b,i)=>b.onclick=()=>ir(PAR[i]));$('#logo').onclick=e=>{e.preventDefault();ir(0,1600)};
+new IntersectionObserver(L=>L.forEach(e=>e.target.classList.toggle('v',e.isIntersecting)),{threshold:.35}).observe($('.can'));new IntersectionObserver(L=>L.forEach(e=>e.target.classList.toggle('v',e.isIntersecting)),{threshold:.5}).observe($('.bol'));
+/* la pelota */
+if(!qm){const ca=$('.can'),pe=$('.pel'),so=$('.somb');let v=0;new IntersectionObserver(L=>{v=L[0].isIntersecting;if(v)requestAnimationFrame(f)}).observe(ca);function f(t){if(!v)return;const D=1500,k=Math.floor(t/D),u=t%D/D,w=ca.clientWidth,h=ca.clientHeight,ys=[.3,.62,.42,.74],y0=ys[k%4],y1=ys[(k+1)%4],x=k%2?1-u:u,X=w*(.27+.7*x)-10,Y=h*(y0+(y1-y0)*u),z=Math.abs(u<.72?Math.sin(u/.72*Math.PI)*h*.42:Math.sin((u-.72)/.28*Math.PI)*h*.13);pe.style.transform=`translate(${X}px,${Y-z}px) rotate(${t*.5}deg)`;so.style.transform=`translate(${X}px,${Y+18}px) scale(${1-z/h*.9})`;requestAnimationFrame(f)}}
+pinta();estado();
+/* la tierra y el polvo, detrás del contenido */
+(async()=>{try{const {tierra}=await import('./tierra.js'),mv=innerWidth<=820,S=$('#suelo'),R=tierra($('#ti'),{movil:mv});if(!R)return;window.TI=R;let vis=0,ant=0,su=0,nu=0,ni=0,w=innerWidth;
+ new IntersectionObserver(L=>{vis=L[0].isIntersecting;S.classList.toggle('ver',vis);if(vis){ant=0;requestAnimationFrame(paso)}}).observe(S);addEventListener('resize',()=>{if(innerWidth!=w||!mv){w=innerWidth;R.tam();if(qm)R.cuadro(.016,scrollY)}});
+ const m=(x,y)=>vis&&!qm&&R.dedo(x,y);addEventListener('pointermove',e=>e.pointerType=='mouse'&&m(e.clientX,e.clientY),{passive:true});addEventListener('touchstart',e=>{R.suelta();m(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});addEventListener('touchmove',e=>m(e.touches[0].clientX,e.touches[0].clientY),{passive:true});addEventListener('touchend',()=>R.suelta(),{passive:true});
+ function paso(n){if(!vis)return;if(window.parar||document.hidden){ant=0;return requestAnimationFrame(paso)}const d=ant?Math.min(.05,(n-ant)/1000):.016;if(ant){su+=n-ant;if(++nu==40){if(su/nu>25&&ni<3){ni++;R.baja()}su=nu=0}}ant=n;R.cuadro(qm?.004:d,scrollY);requestAnimationFrame(paso)}
+}catch(e){console.warn('sin polvo',e)}})();
+/* el mundo 3D */
+(async()=>{try{const g=document.createElement('canvas').getContext('webgl2');if(!g)throw 0;g.getExtension('WEBGL_lose_context')?.loseContext();
+ const {mundo}=await import('./mundo.js');await Promise.race([document.fonts.load('60px "Bowlby One"'),new Promise(r=>setTimeout(r,2500))]);
+ const mv=innerWidth<=820,G=window.G3=mundo($('#c'),{movil:mv,quieto:qm,logo:'img/logo-t.webp',nombre:k=>t(k)[0]}),es=$('.esc');let ant=0,vis=1,T0=0,su=0,nu=0,nivel=0;
+ new IntersectionObserver(L=>vis=L[0].isIntersecting).observe(vj);
+ let tw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=tw||!mv){tw=innerWidth;G.tam()}});
+ es.addEventListener('pointermove',e=>{if(!qm)G.levanta(e.clientX/innerWidth*2-1,1-(e.clientY-es.getBoundingClientRect().top)/es.clientHeight*2);if(e.pointerType=='mouse')G.raton(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);if(e.pointerType=='mouse'&&e.target.id=='c')es.classList.toggle('m',G.toca(e.clientX/innerWidth*2-1,1-(e.clientY-es.getBoundingClientRect().top)/es.clientHeight*2))});
+ $('#c').addEventListener('click',e=>{if(G.toca(e.clientX/innerWidth*2-1,1-(e.clientY-es.getBoundingClientRect().top)/es.clientHeight*2)){G.brinca();window.tocado=1;pie.style.opacity=0}});
+ const paso=n=>{requestAnimationFrame(paso);if(window.parar||!vis||document.hidden){ant=0;return}const d=ant?Math.min(.05,(n-ant)/1000):.016;if(ant&&T0>1.5){su+=n-ant;if(++nu==45){const m=su/nu;su=nu=0;if(m>27&&nivel<4){nivel++;nivel==2?G.sinSombra():G.baja()}}}ant=n;T0+=d;G.ve(av());G.cuadro(T0+3,d);if(T0>.03)document.body.classList.add('ok3')};G.ve(av());G.ya();requestAnimationFrame(paso)
+}catch(e){console.warn('sin 3D',e);document.body.classList.add('sin3');pas.forEach(a=>{a.inert=false});her.inert=false}})();
 </script>
 </body>
 </html>
