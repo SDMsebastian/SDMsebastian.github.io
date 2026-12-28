@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#143823">
 <link rel="icon" href="data:,">
 <link rel="preload" href="bowlby.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="mundo.js"><link rel="modulepreload" href="tierra.js">
+<link rel="preload" as="image" href="img/portada-c.webp"><link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="mundo.js?2"><link rel="modulepreload" href="tierra.js">
 <style>
 @font-face{font-family:"Bowlby One";src:url(bowlby.woff2) format("woff2");font-display:swap}@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#14241a;--soft:#4d5b51;--selva:#143823;--or:#f4651e;--or2:#c9470a;--am:#ffe21c;--tq:#0f8f88;--ln:#dbe3d8;--pad:clamp(18px,5vw,72px);--sp:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1)}
@@ -30,7 +30,7 @@ header{position:sticky;top:0;z-index:30;height:0}
 .b.bl{background:#fff;box-shadow:0 5px 0 #b9c6b7}.b.bl:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b9c6b7}.b.bl:active{transform:translateY(5px);box-shadow:none}.b.wa{background:#1fae54;color:#04200e}.b.pp{background:#ffc439;color:#0b2a6b}
 
 #viaje{height:1050vh;position:relative;z-index:1;background:linear-gradient(#2f9fe0,#d9f4f2 70%)}
-.esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(90deg,rgba(8,30,18,.62),rgba(8,30,18,.12) 75%),url(img/portada-c.webp) 60% 30%/cover}body:not(.ok3) .pista{visibility:hidden}.sin3 .esc{background:none!important}
 #c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;touch-action:pan-y}.ok3 #c{opacity:1}
 .esc.m{cursor:pointer}
 .hero{position:absolute;left:var(--pad);bottom:clamp(96px,13vh,150px);width:min(52vw,780px);transition:opacity .45s,transform .6s var(--out)}
