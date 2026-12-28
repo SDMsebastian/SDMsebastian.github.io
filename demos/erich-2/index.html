@@ -245,7 +245,7 @@ footer{background:#14301f;color:#f3f6ee;padding:54px var(--side) 130px;display:f
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const LO = '../erich/img/', loc = id => id.endsWith('.webp');
-const U = (id, w, x = '') => id.startsWith('http') ? id : loc(id) ? LO + id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=76&w=${w}${x}`;
+const U = (id, w, x = '') => id.startsWith('http') ? id : loc(id) ? LO + id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=76&w=${w}${x}${id === QUA ? '&flip=h' : ''}`;
 const bg = (id, w, x) => `url('${U(id, w, x)}')`;
 /* fotos grandes de Las Terrenas (Unsplash) */
 const VEL = '1707232277697-113b4056f697', PAL = '1677769873252-c211592e5662', BON = '1693761935617-419019f41aa3', COS = '1755024531657-3579c411beac', CLOUD = '1629610970699-00aa3a3da7cf', QUA = '1515007507252-fc11563a273e';
