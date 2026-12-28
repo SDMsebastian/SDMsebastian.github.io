@@ -61,6 +61,8 @@ button{border:1px solid #4a4350;background:none;color:var(--ink)}button:hover{bo
 .lleno{background:var(--ink);color:#0b090d;border-color:var(--ink)}.lleno:hover{background:#fff}
 .wa{background:#1fa855;color:#fff}.wa:hover{background:#1c974c}
 .mas{height:48px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;text-underline-offset:4px;padding:0 6px}
+#copia{border-top:1px solid var(--line);padding-top:26px}
+h2{margin:0;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.02em}#copia .fila{margin-top:16px}#copia p{margin-top:8px}#copia #copiado{margin-top:10px;min-height:24px;font-size:15px;color:var(--ink)}
 footer{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:14px}footer p{margin:0;color:var(--ink);font-weight:700}
 #listo{margin:0;min-height:24px;font-size:15px}
 #error{display:none}
@@ -83,6 +85,12 @@ aside{border-left:0;border-top:1px solid var(--line);min-height:0;padding-top:28
 <div class="fila"><button type="button" class="lleno" id="enviar">Enviar esta rosa</button><button type="button" id="otra">Volver a florecer</button></div>
 <p id="listo" role="status"></p>
 </form>
+<section id="copia" aria-labelledby="t-copia">
+<h2 id="t-copia">Llévate el código</h2>
+<p>Es gratis. Cópialo, guárdalo en un archivo llamado rosa.html y ábrelo. Arriba tiene dos líneas para cambiar el nombre y el color.</p>
+<div class="fila"><button type="button" id="copiar">Copiar código</button><a class="mas" href="codigo.html" download="rosa.html">Descargar archivo</a></div>
+<p id="copiado" role="status"></p>
+</section>
 <footer>
 <p>¿Quieres una página así para tu negocio?</p>
 <div class="fila"><a class="wa" id="wa" href="https://wa.me/18299895998?text=Hola%2C%20vi%20la%20rosa%20hecha%20de%20letras%20y%20me%20gustar%C3%ADa%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp 829-989-5998</a><a class="mas" href="../#portafolio">Ver más páginas</a></div>
@@ -258,6 +266,9 @@ cv.addEventListener('pointermove',e=>{donde(e);if(baja){const d=(e.clientX-dx0)*
 const suelta=e=>{if(baja&&ini&&Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<7&&!quieto){donde(e);meta=1.7;dedo[3]=.26;setTimeout(()=>dedo[3]=.17,900)}baja=0};
 cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',()=>{baja=0});cv.addEventListener('pointerleave',()=>{sobre=false;meta=0});
 $('otra').onclick=()=>{T=quieto?20:0;$('escena').scrollIntoView({block:'nearest'})};
+// el codigo se pide antes, para que al tocar el boton ya este listo para copiar
+let codigo='';const pide=()=>fetch('codigo.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>codigo=t);pide().catch(()=>{});
+$('copiar').onclick=async()=>{const d=$('copiado');try{if(!codigo)await pide();const f=$('texto').value.trim(),k=document.querySelector('[name=color]:checked').value;await navigator.clipboard.writeText(codigo.replace("const FRASE = 'Te amo';","const FRASE = "+JSON.stringify(f||'Te amo').replace(/</g,'\\u003c')+';').replace("const COLOR = 'rosa';","const COLOR = '"+k+"';"));d.textContent='Código copiado. Ya puedes pegarlo.'}catch(e){d.textContent='No se pudo copiar. Usa “Descargar archivo”.'}};
 $('ajustes').onsubmit=e=>e.preventDefault();let es;$('texto').oninput=()=>{clearTimeout(es);es=setTimeout(()=>letras($('texto').value),120)};
 $('colores').onchange=e=>{const c=COL[e.target.value];C1=c.map(rgb);document.documentElement.style.setProperty('--flor',c[0])};
 // el enlace lleva la frase y el color: /rosa/?dice=Te+amo+Maria&color=roja
