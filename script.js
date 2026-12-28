@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projects = [
     // Salen al tocar una categoría o "Ver todos los proyectos".
     { name: 'A&C Aura Cleaning', cat: 'servicios', group: 'empresas', catLabel: 'Servicios de limpieza', tag: 'SERV', featured: 'En línea', demo: 'https://acauracleaning.com', img: 'demos/previews/aura.jpg', desc: 'Plataforma de reservas de limpieza: el cliente reserva online, recibe confirmación por correo y la empresa gestiona todo desde su panel de administración.', tech: ['Reservas online', 'Panel admin', 'Correos automáticos', 'Dominio propio'], grad: 'linear-gradient(135deg,#b45309,#111)' },
+    { name: 'Rosa de Letras', cat: 'floristerias', group: 'tiendas', catLabel: 'Floristerías y regalos', tag: 'ROSA', demo: 'rosa/', img: 'demos/previews/rosa.jpg', desc: 'Una rosa en 3D hecha de miles de letras que florece en vivo. Escribes un nombre, eliges el color y envías el enlace como regalo.', tech: ['3D en vivo', 'Texto personalizado', 'Enlace para regalar'], grad: 'linear-gradient(135deg,#ff4f9c,#0a0509)' },
     { name: 'Casabe', cat: 'restaurantes', group: 'comida', catLabel: 'Restaurantes', tag: 'REST', demo: 'demos/casabe/', img: 'demos/previews/casabe.jpg', desc: 'Cocina dominicana con plato del día, menú por categorías, pedido para llevar o delivery por WhatsApp y reserva de mesa.', tech: ['Pedidos', 'Menú', 'Reservas'], grad: 'linear-gradient(135deg,#e3a72f,#1d3a2c)' },
     { name: 'Casa Batey', cat: 'hoteles', group: 'viajes', catLabel: 'Hoteles', tag: 'HOTEL', demo: 'demos/batey/', img: 'demos/previews/batey.jpg', desc: 'Hotel boutique frente al mar: buscador de fechas, habitaciones con el total de la estadía y ventajas de reservar directo.', tech: ['Reservas', 'Calculadora', 'Reserva directa'], grad: 'linear-gradient(135deg,#16697a,#0f2e36)' },
     { name: 'Centro Médico Vitalia', cat: 'clinicas', group: 'belleza', catLabel: 'Clínicas', tag: 'CLINICA', demo: 'demos/vitalia/', img: 'demos/previews/vitalia.jpg', desc: 'Centro médico con citas en tres pasos, seguros aceptados con su cobertura, médicos, horario y emergencias.', tech: ['Citas en línea', 'Seguros', 'Especialidades'], grad: 'linear-gradient(135deg,#13696f,#0c3b3f)' },
@@ -145,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- BANDA: selección que se desliza sola (el movimiento está en hero-footer.js) ---------- */
   const beltTrack = document.querySelector('#belt .belt-track');
   if (beltTrack) {
-    const BELT = ['Casabe', 'Salitre Viajes', 'Piso 27', 'A&C Aura Cleaning', 'Casa Batey', 'Contraluz Estudio', 'Calle 8', 'Navaja Club', 'Colegio Mamey', 'Umbral Inmobiliaria', 'Nácar Salón & Spa'];
+    const BELT = ['Casabe', 'Rosa de Letras', 'Salitre Viajes', 'Piso 27', 'A&C Aura Cleaning', 'Casa Batey', 'Contraluz Estudio', 'Calle 8', 'Navaja Club', 'Colegio Mamey', 'Umbral Inmobiliaria', 'Nácar Salón & Spa'];
     const cards = BELT.map(n => projects.find(p => p.name === n)).filter(Boolean).map(p => {
       const file = p.img.split('/').pop().split('.')[0];
       return `<a class="belt-card" href="${p.demo}" target="_blank" rel="noopener" draggable="false">

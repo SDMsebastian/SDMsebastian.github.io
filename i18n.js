@@ -283,6 +283,9 @@
     'Excursiones a Bahía de las Águilas, Samaná y Punta Cana, con buscador por destino y fecha, total por persona y reserva por WhatsApp.': 'Trips to Bahía de las Águilas, Samaná and Punta Cana, with destination and date search, live totals and WhatsApp booking.',
     'Reservas por WhatsApp': 'WhatsApp booking',
     'Página de viajes con portada de cine, buscador por fechas y huéspedes, hospedajes con favoritos y ficha con reserva.': 'Travel site with a cinematic hero, date and guest search, stays you can save, and a detail page with booking.',
+    'Rosa de Letras': 'Rose of Letters', 'Floristerías y regalos': 'Florists and gifts', '3D en vivo': 'Live 3D', 'Texto personalizado': 'Custom text', 'Enlace para regalar': 'Shareable gift link',
+    'Una rosa en 3D hecha de miles de letras que florece en vivo. Escribes un nombre, eliges el color y envías el enlace como regalo.':
+      'A 3D rose made of thousands of letters that blooms live. Type a name, pick a color and send the link as a gift.',
     'Portada animada': 'Animated hero', 'Calendario': 'Calendar',
     'Mapa por sector': 'Neighborhood map', 'Calculadora': 'Calculator', 'Cuota mensual': 'Monthly payment', 'Inventario': 'Inventory', 'Comparador': 'Comparison',
     'Buscador por edad': 'Search by age', 'Requisitos': 'Requirements', 'Agenda de visitas': 'Visit booking', 'Salidas': 'Departures', 'Elegir asiento': 'Seat selection',

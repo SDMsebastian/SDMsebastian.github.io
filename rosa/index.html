@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Una rosa escrita letra por letra | SDM Web Studio</title>
+<meta name="description" content="Una rosa hecha con miles de letras que se dibuja en vivo en tu pantalla. Escribe un nombre, elige el color y envíala.">
+<link rel="canonical" href="https://sdmwebstudio.com/rosa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Te enviaron una rosa hecha de letras">
+<meta property="og:description" content="Ábrela y mírala florecer. También puedes escribir un nombre y enviar la tuya.">
+<meta property="og:image" content="https://sdmwebstudio.com/rosa/rosa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sdmwebstudio.com/rosa/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#040406;--ink:#f3eef2;--dim:#a39aa6;--line:#25212a;--flor:#ff5aa0;--hoja:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--flor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);min-height:100%}
+header{position:absolute;z-index:3;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,3vw,36px);pointer-events:none}
+header>*{pointer-events:auto}
+.marca{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.marca::after{content:"_";color:var(--flor)}
+#escena{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+#aviso{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font-size:15px;color:var(--dim);pointer-events:none;padding:0 16px}
+</style>
+<header><a class="marca" href="../">SDM Web Studio</a></header>
+<main>
+<section id="escena" aria-label="Rosa hecha de letras">
+<canvas id="flor" role="img" aria-label="Una rosa en tres dimensiones formada por miles de letras que crece y abre sus pétalos"></canvas>
+<p id="aviso">Arrástrala para girarla. Tócala para soltarle letras.</p>
+</section>
+<style>
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:32px;padding:clamp(22px,4vh,56px) clamp(16px,2.4vw,34px) 28px;min-height:100vh;min-height:100dvh}
+h1{margin:0;font-size:clamp(34px,3.4vw,46px);line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+aside p{margin:12px 0 0;color:var(--dim);max-width:46ch}
+form{display:grid;gap:18px}
+label,legend{font-weight:700;font-size:15px;padding:0}
+#texto{display:block;width:100%;margin-top:8px;height:50px;padding:0 14px;border:1px solid #4a4350;border-radius:10px;background:#0d0b10;color:var(--ink);font:500 16px "JetBrains Mono",monospace}
+fieldset{border:0;margin:0;padding:0}
+.colores{display:flex;gap:6px;margin-top:6px;margin-left:-6px}
+.colores label{width:46px;height:46px;display:grid;place-items:center;cursor:pointer}
+.colores input{appearance:none;-webkit-appearance:none;margin:0;width:32px;height:32px;border-radius:50%;background:var(--c);cursor:pointer;outline-offset:3px}
+.colores input:checked{outline:2px solid var(--ink)}
+.fila{display:flex;flex-wrap:wrap;gap:10px}
+button,.wa{height:48px;padding:0 15px;border-radius:10px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button{border:1px solid #4a4350;background:none;color:var(--ink)}button:hover{border-color:var(--ink)}
+.lleno{background:var(--ink);color:#0b090d;border-color:var(--ink)}.lleno:hover{background:#fff}
+.wa{background:#1fa855;color:#fff}.wa:hover{background:#1c974c}
+.mas{height:48px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;text-underline-offset:4px;padding:0 6px}
+footer{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:14px}footer p{margin:0;color:var(--ink);font-weight:700}
+#listo{margin:0;min-height:24px;font-size:15px}
+#error{display:none}
+@media(max-width:860px){
+main{display:block}#escena{position:relative;height:66vh;height:66svh}
+aside{border-left:0;border-top:1px solid var(--line);min-height:0;padding-top:28px;gap:28px}
+#aviso{bottom:14px}}
+@media(min-width:861px) and (max-width:1080px){main{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+</style>
+<aside>
+<div>
+<h1 id="titulo">Una rosa escrita letra por letra</h1>
+<p>No es un video ni una foto. Tu pantalla la está dibujando ahora mismo, y los pétalos dicen lo que tú quieras.</p>
+<p id="error">Este navegador no puede dibujar la flor. Ábrela en otro navegador o en otro teléfono.</p>
+</div>
+<form id="ajustes">
+<label for="texto">Lo que dicen los pétalos
+<input id="texto" name="frase" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Escribe un nombre o una frase"></label>
+<fieldset><legend>Color de la flor</legend><div class="colores" id="colores"></div></fieldset>
+<div class="fila"><button type="button" class="lleno" id="enviar">Enviar esta rosa</button><button type="button" id="otra">Volver a florecer</button></div>
+<p id="listo" role="status"></p>
+</form>
+<footer>
+<p>¿Quieres una página así para tu negocio?</p>
+<div class="fila"><a class="wa" id="wa" href="https://wa.me/18299895998?text=Hola%2C%20vi%20la%20rosa%20hecha%20de%20letras%20y%20me%20gustar%C3%ADa%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp 829-989-5998</a><a class="mas" href="../#portafolio">Ver más páginas</a></div>
+</footer>
+</aside>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL={rosa:['#ff4f9c','#ff9ccb','#7a0a42'],roja:['#ff3b4e','#ff9a94','#5e0614'],dorada:['#ffb52e','#ffe39a','#6b3a00'],blanca:['#f4ecff','#ffffff','#54507a'],azul:['#4f9dff','#b5dcff','#0a2a78']};
+$('colores').innerHTML=Object.keys(COL).map((c,i)=>`<label><input type="radio" name="color" id="c-${c}" value="${c}" aria-label="${c}" style="--c:${COL[c][0]}"${i?'':' checked'}></label>`).join('');
+// ---- las piezas de la flor: sus letras son el texto de los petalos cuando no escribes nada
+const PZ={
+tallo:`vec3 tallo(float giro, float y) {
+  // un tubo que sube con una curva suave
+  float alto = mix(-2.75, 0.02, y);
+  vec2 eje = vec2(sin(alto * 1.15) * 0.16, 0.06 * cos(alto * 1.6) - 0.06);
+  float grueso = 0.052 + 0.12 * smoothstep(0.88, 1.0, y);
+  return vec3(eje.x + cos(giro) * grueso,
+              alto,
+              eje.y + sin(giro) * grueso);
+}`,
+hoja:`vec3 hoja(float k, float s, float u) {
+  // sale del tallo, sube y cae por su propio peso
+  float rumbo = 0.35 + k * 2.55;
+  float nace = -0.95 - 0.52 * k;
+  float ancho = 0.30 * pow(sin(3.14159 * pow(u, 0.72)), 0.85);
+  float lejos = 1.28 * u - 0.12 * k * u;
+  float cae = 0.95 * u - 1.35 * u * u;
+  vec2 d = vec2(cos(rumbo), sin(rumbo));
+  vec3 p = vec3(d.x * lejos, nace + cae, d.y * lejos);
+  p.xz += vec2(-d.y, d.x) * s * ancho;
+  p.y += abs(s) * ancho * 0.42 + 0.02 * sin(u * 22.0) * s * s;
+  return p;
+}`,
+petalo:`vec3 petalo(float k, float s, float v, float abre, float t) {
+  float f = k / (PETALOS - 1.0);   // 0 = corazon, 1 = afuera
+  float o = smoothstep(0.0, 1.0, abre * 1.45 - 0.45 * (1.0 - f));
+  float largo = mix(0.84, 1.56, f) * (1.0 - 0.26 * pow(abs(s), 2.6));
+  // el petalo es un arco: sale del centro y sube
+  float a0 = mix(0.60, 1.42, o * (0.20 + 0.80 * f));
+  float a1 = mix(-0.24, mix(-0.30, 0.74, pow(f, 1.3)), o);
+  float d = min(a1 - a0, -0.02), a = a0 + d * v;
+  float r = 0.03 + 0.10 * f + largo * (cos(a0) - cos(a)) / d;
+  float h = largo * (sin(a) - sin(a0)) / d + 0.12 - 0.30 * f * o;
+  // el borde se dobla hacia afuera y ondula
+  float borde = pow(v, 5.0) * o * f;
+  r += 0.26 * borde * (1.0 - 0.5 * s * s);
+  h -= 0.25 * borde - 0.05 * f * v * v * v * sin(s * 5.0 + k * 9.0 + t);
+  float giro = k * 2.39996 + s * mix(1.55, 0.70, f);
+  return vec3(cos(giro) * r, h, sin(giro) * r);
+}`,
+soltar:`vec3 soltar(vec3 casa, vec3 normal, float edad, float azar, float t) {
+  // la letra se despega, sube y se la lleva el aire
+  vec3 empuje = normal * (0.22 * edad + 0.05 * edad * edad);
+  vec3 sube = vec3(0.0, 0.15, 0.0) * pow(edad, 1.5);
+  vec3 q = casa * 1.7 + azar * 6.0;
+  vec3 aire = vec3(sin(q.y + 0.7 * t) + cos(q.z * 1.3),
+                   sin(q.z + 0.5 * t) * 0.6,
+                   cos(q.x - 0.6 * t) + sin(q.y * 1.2));
+  return casa + empuje + sube + aire * 0.11 * edad;
+}`};
+const N=30,COMUN=`#version 300 es
+precision highp float;
+const float PETALOS=${N}.0;
+uniform float T,uAbre,uT;uniform vec3 uFlor,uClaro,uHondo;
+${PZ.tallo}
+${PZ.hoja}
+${PZ.petalo}
+${PZ.soltar}
+vec3 sepalo(float k,float s,float u,float abre){float g=k*1.25664+.4,w=.17*pow(sin(3.14159*pow(u*.94+.05,.62)),.9);float a=mix(.25,1.75,abre)*u;vec2 d=vec2(cos(g),sin(g));vec3 p=vec3(0.,-.02,0.);p.xz+=d*(.10+.66*u*sin(.5+a*.62));p.y+=.52*u*cos(.6+a)-.02;p.xz+=vec2(-d.y,d.x)*s*w;p.y+=abs(s)*w*.35;return p;}
+vec3 punto(float q,float k,float s,float v){vec3 p=q<.5?tallo(s*3.14159,v):q<1.5?hoja(k,s,v):q<2.5?sepalo(k,s,v,uAbre):petalo(k,s,v,uAbre,uT);
+ float m=smoothstep(-2.6,.6,p.y);p.x+=.055*sin(uT*.8)*m*m;p.z+=.035*sin(uT*.63+1.)*m*m;if(q>.5&&q<1.5)p.y+=.03*sin(uT*1.1+k*2.)*v*v;return p;}
+float nace(float q,float k,float v){return q<.5?.1+1.5*v:q<1.5?1.15+.35*k+.8*v:q<2.5?1.75+.5*v:2.1+1.9*(k/PETALOS)+.7*v;}
+vec3 tono(float q,float k,float v,vec3 n,vec3 ojo){n=dot(n,ojo)<0.?-n:n;float l=max(dot(n,normalize(vec3(-.45,.85,.55))),0.),c=max(dot(n,normalize(vec3(.7,.1,.5))),0.);
+ if(q<2.5){float b=.16+.75*l+.22*c;return mix(vec3(.01,.12,.08),vec3(.24,.90,.60),b);}
+ float f=k/(PETALOS-1.),b=(.06+.80*l+.22*c)*mix(.22,1.,smoothstep(.05,.85,v))*mix(.80,1.,f)+.42*pow(v,10.);
+ return b<.55?mix(uHondo,uFlor,b/.55):mix(uFlor,uClaro,min(1.,(b-.55)/.6));}
+`;
+const VTF=COMUN+`
+layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in float z;
+uniform mat4 M;uniform vec3 uOjo;uniform vec4 uDedo;uniform float uAsp,uVivo;
+out vec4 oP;out vec3 oX,oY;out vec4 oC;
+vec3 rot(vec3 v,vec3 e,float g){return v*cos(g)+cross(e,v)*sin(g)+e*dot(e,v)*(1.-cos(g));}
+void main(){float q=a.x,k=a.y,s=a.z,v=a.w,h=b.x,h2=b.y;
+ vec3 p=punto(q,k,s,v),ds=punto(q,k,s+.012,v)-p,dv=punto(q,k,s,min(v+.012,1.02))-p;
+ vec3 n=normalize(cross(dv,ds)+1e-9),x=normalize(ds+1e-9),y=normalize(cross(x,n));vec3 ojo=normalize(uOjo-p);
+ vec3 c=tono(q,k,v,n,ojo);if(dot(n,ojo)<0.)n=-n;
+ float e=(T-nace(q,k,v)-h*.9)/1.25,g=clamp(e,0.,1.);g=1.-pow(1.-g,3.);float lejos=1.-g;
+ vec3 azar=normalize(vec3(h-.5,h2-.5,fract(h*7.31+h2)-.5)+1e-4);
+ vec3 fuera=p*vec3(.55,1.,.55)+vec3(azar.x*.8,(q>2.5?-1.5:-.7)*(.35+h2),azar.z*.8);
+ fuera=rot(fuera,vec3(0,1,0),lejos*(2.+h*2.));vec3 w=mix(fuera,p,g);float al=smoothstep(0.,.35,e);
+ // unas cuantas se van desprendiendo todo el tiempo
+ float ciclo=7.+h*5.,edad=0.;if(uVivo>0.&&h2<(q>2.5?.13:.025)&&v>.25){edad=mod(uT+h*ciclo*9.,ciclo)*uVivo;float ed=max(edad-ciclo*.42,0.);w=soltar(w,n,ed,h,uT);al*=1.-smoothstep(1.6,ciclo*.56,ed);lejos+=ed*.5;}
+ // el dedo o el raton las empuja
+ vec4 cl=M*vec4(p,1.);vec2 d2=cl.xy/cl.w-uDedo.xy;d2.x*=uAsp;float em=exp(-dot(d2,d2)/(uDedo.w*uDedo.w))*uDedo.z;
+ w+=(n*.42+azar*.30+vec3(0,.16,0))*em*(.25+h);lejos+=em*(.4+h);
+ float gi=lejos*(2.5+4.*h2);x=rot(x,azar,gi);y=rot(y,azar,gi);n=rot(n,azar,gi);float letra=b.z;if(dot(cross(x,y),uOjo-w)<0.){x=-x;letra=b.w;}
+ float ta=z*(1.+.25*min(lejos,1.));oP=vec4(w+n*.006,al);oX=x*ta*.31;oY=y*ta*.5;oC=vec4(c*(1.+.5*min(lejos,1.)),letra);gl_Position=vec4(0);}`;
+const VG=`#version 300 es
+precision highp float;layout(location=0) in vec2 e;layout(location=1) in vec4 P;layout(location=2) in vec3 X;layout(location=3) in vec3 Y;layout(location=4) in vec4 C;uniform mat4 M;out vec2 u;out vec4 c;
+void main(){gl_Position=P.w<.01?vec4(2,2,2,1):M*vec4(P.xyz+X*e.x+Y*e.y,1.);vec2 q=e*.5+.5;q.y=1.-q.y;float i=floor(C.w+.5);u=(vec2(mod(i,16.),floor(i/16.))+q)/vec2(16.,8.);c=vec4(C.rgb,P.w);}`;
+const FG=`#version 300 es
+precision highp float;in vec2 u;in vec4 c;uniform sampler2D A;out vec4 o;void main(){float a=texture(A,u,-.7).r;a=clamp(a*1.35,0.,1.)*c.a;if(a<.03)discard;o=vec4(c.rgb*a,a);}`;
+const VS=COMUN+`layout(location=0) in vec4 a;uniform mat4 M;uniform vec3 uOjo;out vec3 c;out float r;void main(){float q=a.x,k=a.y,s=a.z,v=a.w;vec3 p=punto(q,k,s,v),n=normalize(cross(punto(q,k,s,min(v+.015,1.02))-p,punto(q,k,s+.015,v)-p)+1e-9);c=tono(q,k,v,n,normalize(uOjo-p))*.13;r=T-nace(q,k,v)-1.5;gl_Position=M*vec4(p,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 c;in float r;out vec4 o;void main(){if(r<0.)discard;o=vec4(c*min(1.,r*2.),1.);}`;
+const VQ=`#version 300 es
+out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;u=p;gl_Position=vec4(p*2.-1.,0,1);}`;
+const FB=`#version 300 es
+precision highp float;in vec2 u;uniform sampler2D A;uniform vec2 d;out vec4 o;void main(){vec3 s=texture(A,u).rgb*.227;s+=(texture(A,u+d*1.385).rgb+texture(A,u-d*1.385).rgb)*.316;s+=(texture(A,u+d*3.231).rgb+texture(A,u-d*3.231).rgb)*.0703;o=vec4(s,1);}`;
+const FC=`#version 300 es
+precision highp float;in vec2 u;uniform sampler2D A,B,C;out vec4 o;void main(){vec3 s=texture(A,u).rgb,b=texture(B,u).rgb,c=texture(C,u).rgb;vec3 x=s+b*.5+c*.5;x=x/(1.+max(x-.85,0.)*.55);vec2 q=u-.5;x+=vec3(.016,.016,.024);x*=1.-.35*dot(q,q);o=vec4(x,1);}`;
+// ---- semillas: cuantas letras lleva cada pieza y donde va cada una
+const an=(i=>()=>{i=i+0x6D2B79F5|0;let t=Math.imul(i^i>>>15,1|i);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7);
+const ch=innerWidth<861,A=[],B=[],Z=[],fino=ch?1.22:1,pon=(q,k,s,v,z)=>{A.push(q,k,s,v);B.push(an(),an(),0,0);Z.push(z)};
+{const z=.046*fino,fila=z*.84,col=z*.57;
+for(let j=0,n=Math.round(2.8/fila);j<n;j++)for(let i=0;i<12;i++)pon(0,0,-1+2*i/12,(j+.5)/n,z*.86);
+for(let k=0;k<3;k++)for(let j=0,n=Math.round(1.5/fila);j<n;j++){const u=(j+.5)/n,w=.30*Math.sin(Math.PI*u**.72)**.85*1.08,m=Math.max(1,Math.round(2*w/col));for(let i=0;i<m;i++)pon(1,k,-1+2*(i+.5)/m,u,z*.92)}
+for(let k=0;k<5;k++)for(let j=0,n=Math.round(.66/fila);j<n;j++){const u=(j+.5)/n,w=.17*Math.sin(Math.PI*(u*.94+.05)**.62)**.9,m=Math.max(1,Math.round(2*w/col));for(let i=0;i<m;i++)pon(2,k,-1+2*(i+.5)/m,u,z*.86)}
+for(let k=0;k<N;k++){const f=k/(N-1),L=.84+.72*f,n=Math.round(L/fila),an2=1.55-.85*f;for(let j=0;j<n;j++){const v=(j+.6)/n;const a0=.60+.82*(.2+.8*f),a1=-.30+1.04*f**1.3,d=Math.min(a1-a0,-.02),r=.03+.1*f+L*(Math.cos(a0)-Math.cos(a0+d*v))/d+.26*v**5*f,m=Math.max(3,Math.round(2*an2*r/col));for(let i=0;i<m;i++)pon(3,k,-1+2*(i+.5)/m,v,z)}}}
+const NG=Z.length,fa=new Float32Array(A),fb=new Float32Array(B),fz=new Float32Array(Z);
+const RED=[];{const cu=(q,k,ns,nv)=>{for(let j=0;j<nv;j++)for(let i=0;i<ns;i++){const s0=-1+2*i/ns,s1=-1+2*(i+1)/ns,v0=j/nv,v1=(j+1)/nv;for(const[s,v]of[[s0,v0],[s1,v0],[s1,v1],[s0,v0],[s1,v1],[s0,v1]])RED.push(q,k,s,v)}};cu(0,0,10,16);for(let k=0;k<3;k++)cu(1,k,4,14);for(let k=0;k<5;k++)cu(2,k,4,8);for(let k=0;k<N;k++)cu(3,k,12,10)}
+// ---- WebGL
+const cv=$('flor'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+if(!gl){$('error').style.display='block';$('aviso').textContent=''}else{
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const prog=(v,f,tf)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));if(tf)gl.transformFeedbackVaryings(p,tf,gl.INTERLEAVED_ATTRIBS);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}};
+const FN=`#version 300 es
+precision lowp float;out vec4 o;void main(){o=vec4(0);}`;
+const pT=prog(VTF,FN,['oP','oX','oY','oC']),pG=prog(VG,FG),pS=prog(VS,FS),pB=prog(VQ,FB),pC=prog(VQ,FC);
+const buf=(d,u=gl.STATIC_DRAW)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u);return b},at=(l,n,st=0,of=0,dv=0)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st,of);if(dv)gl.vertexAttribDivisor(l,dv)};
+const vT=gl.createVertexArray();gl.bindVertexArray(vT);buf(fa);at(0,4);const bB=buf(fb,gl.DYNAMIC_DRAW);at(1,4);buf(fz);at(2,1);
+const bO=buf(NG*56,gl.DYNAMIC_COPY),tf=gl.createTransformFeedback();
+const vG=gl.createVertexArray();gl.bindVertexArray(vG);buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));at(0,2);gl.bindBuffer(gl.ARRAY_BUFFER,bO);at(1,4,56,0,1);at(2,3,56,16,1);at(3,3,56,28,1);at(4,4,56,40,1);
+const vS=gl.createVertexArray();gl.bindVertexArray(vS);const nS=RED.length/4;buf(new Float32Array(RED));at(0,4);const v0=gl.createVertexArray();gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,null);
+gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tf);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,bO);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER,null);
+// letras: se dibujan en una hoja y cada una sabe su casilla
+const tx=gl.createTexture(),hoja2=document.createElement('canvas');hoja2.width=1024;hoja2.height=1024;
+const CASA=Object.values(PZ).join(' ').replace(/\/\/.*$/gm,'').replace(/\s+/g,'');
+const VERDE=PZ.hoja.replace(/\/\/.*$/gm,'').replace(/\s+/g,'');
+function letras(frase){const f=[...frase.trim()].length?[...(frase.trim()+' ')]:[...CASA],g=[...VERDE],mapa=new Map([[' ',0]]);const id=c=>{if(!mapa.has(c)&&mapa.size<128)mapa.set(c,mapa.size);return mapa.get(c)??0};
+ // cada fila guarda la frase en los dos sentidos: asi se lee bien por fuera y por dentro del petalo
+ for(let i=0,n=0,m=0;i<NG;){const pe=fa[i*4]>2.5,t=pe?f:g,o=pe?n:m;let j=i;while(j<NG&&fa[j*4]==fa[i*4]&&fa[j*4+1]==fa[i*4+1]&&fa[j*4+3]==fa[i*4+3])j++;for(let q=i;q<j;q++){fb[q*4+2]=id(t[(o+q-i)%t.length]);fb[q*4+3]=id(t[(o+j-1-q)%t.length])}if(pe)n+=j-i;else m+=j-i;i=j}
+ const x=hoja2.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,1024);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='700 88px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';for(const[c,i]of mapa)x.fillText(c,(i%16)*64+32,(i>>4)*128+66,60);
+ gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,hoja2);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.bindBuffer(gl.ARRAY_BUFFER,bB);gl.bufferSubData(gl.ARRAY_BUFFER,0,fb);gl.bindBuffer(gl.ARRAY_BUFFER,null)}
+const lienzo=(w,h,z)=>{const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);let r;if(z){r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,r)}return{t,f,r,w,h,x(){gl.deleteTexture(t);gl.deleteFramebuffer(f);r&&gl.deleteRenderbuffer(r)}}};
+let L=[],W=0,H=0,cal=1;function mide(){const e=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2)*cal,w=Math.max(2,Math.round(e.width*d)),h=Math.max(2,Math.round(e.height*d));if(w==W&&h==H)return;W=cv.width=w;H=cv.height=h;L.forEach(l=>l.x());const q=(a,b)=>lienzo(Math.max(1,w>>a),Math.max(1,h>>a),b);L=[q(0,1),q(1),q(1),q(3),q(3)]}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let C0=COL.rosa.map(rgb),C1=C0.map(a=>[...a]);
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
+let gy=.5,gx=.40,vy=0,dx0=0,dy0=0,baja=0,dedo=[9,9,0,.17],meta=0,ini=null,T=quieto?20:0,ta=0,uT=2;
+function cuadro(dt){
+ mide();if(!quieto)uT+=dt;T+=dt;for(let i=0;i<3;i++)for(let j=0;j<3;j++)C0[i][j]+=(C1[i][j]-C0[i][j])*Math.min(1,dt*5);
+ if(!baja){gy+=(quieto?0:.11)*dt+vy*dt;vy*=Math.exp(-dt*2.2)}dedo[2]+=(meta-dedo[2])*Math.min(1,dt*(meta>dedo[2]?14:2.2));if(meta>.9&&dedo[2]>.8)meta=sobre?.32:0;
+ const ab=Math.min(1,Math.max(0,(T-3.1)/5)),abre=ab*ab*(3-2*ab)+(T>8?.02*Math.sin(uT*.7):0),as=W/H,fov=.27,al=4.55,an=3.7,D=Math.max(al/2/fov,an/2/fov/as)*1.03,cy=-.72;
+ const cp=Math.cos(gx),sp=Math.sin(gx),c=Math.cos(gy),s=Math.sin(gy),ojo=[D*cp*s,cy+D*sp,D*cp*c];
+ const V=new Float32Array([c,-sp*s,cp*s,0,0,cp,sp,0,-s,-sp*c,cp*c,0,0,-cy*cp,-cy*sp-D,1]),n=.5,f=60,P=new Float32Array([1/fov/as,0,0,0,0,1/fov,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]),M=mul(P,V);
+ const un=p=>{gl.useProgram(p.p);gl.uniform1f(p.u.T,T);gl.uniform1f(p.u.uT,uT);gl.uniform1f(p.u.uAbre,abre);gl.uniform3fv(p.u.uFlor,C0[0]);gl.uniform3fv(p.u.uClaro,C0[1]);gl.uniform3fv(p.u.uHondo,C0[2]);gl.uniformMatrix4fv(p.u.M,false,M);gl.uniform3fv(p.u.uOjo,ojo)};
+ un(pT);gl.uniform4fv(pT.u.uDedo,dedo);gl.uniform1f(pT.u.uAsp,as);gl.uniform1f(pT.u.uVivo,quieto?0:Math.min(1,Math.max(0,(T-7.5)/3)));
+ gl.bindVertexArray(vT);gl.enable(gl.RASTERIZER_DISCARD);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tf);gl.beginTransformFeedback(gl.POINTS);gl.drawArrays(gl.POINTS,0,NG);gl.endTransformFeedback();gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.disable(gl.RASTERIZER_DISCARD);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,L[0].f);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ un(pS);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);gl.bindVertexArray(vS);gl.drawArrays(gl.TRIANGLES,0,nS);gl.disable(gl.POLYGON_OFFSET_FILL);
+ gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(pG.p);gl.uniformMatrix4fv(pG.u.M,false,M);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);gl.uniform1i(pG.u.A,0);gl.bindVertexArray(vG);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,NG);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
+ gl.bindVertexArray(v0);gl.useProgram(pB.p);gl.uniform1i(pB.u.A,0);const bo=(a,b,x,y)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.viewport(0,0,b.w,b.h);gl.bindTexture(gl.TEXTURE_2D,a.t);gl.uniform2f(pB.u.d,x/b.w,y/b.h);gl.drawArrays(gl.TRIANGLES,0,3)};
+ bo(L[0],L[2],1.4,0);bo(L[2],L[1],0,1.4);bo(L[1],L[4],1,0);bo(L[4],L[3],0,1);bo(L[3],L[4],2.1,0);bo(L[4],L[3],0,2.1);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(pC.p);[[L[0],'A'],[L[1],'B'],[L[3],'C']].forEach(([l,k],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,l.t);gl.uniform1i(pC.u[k],i)});gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
+}
+// ---- manos
+let sobre=false;const donde=e=>{const r=cv.getBoundingClientRect();dedo[0]=(e.clientX-r.left)/r.width*2-1;dedo[1]=1-(e.clientY-r.top)/r.height*2};
+cv.addEventListener('pointerdown',e=>{baja=1;dx0=e.clientX;dy0=e.clientY;ini=[e.clientX,e.clientY];vy=0;donde(e);if(e.pointerType=='mouse')cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{donde(e);if(baja){const d=(e.clientX-dx0)*.008;gy-=d;vy=-d*28;if(e.pointerType=='mouse')gx=Math.min(1.25,Math.max(-.15,gx+(e.clientY-dy0)*.005));dx0=e.clientX;dy0=e.clientY}else if(e.pointerType=='mouse'&&!quieto){sobre=true;if(meta<.32)meta=.32}});
+const suelta=e=>{if(baja&&ini&&Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<7&&!quieto){donde(e);meta=1.7;dedo[3]=.26;setTimeout(()=>dedo[3]=.17,900)}baja=0};
+cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',()=>{baja=0});cv.addEventListener('pointerleave',()=>{sobre=false;meta=0});
+$('otra').onclick=()=>{T=quieto?20:0;$('escena').scrollIntoView({block:'nearest'})};
+$('ajustes').onsubmit=e=>e.preventDefault();let es;$('texto').oninput=()=>{clearTimeout(es);es=setTimeout(()=>letras($('texto').value),120)};
+$('colores').onchange=e=>{const c=COL[e.target.value];C1=c.map(rgb);document.documentElement.style.setProperty('--flor',c[0])};
+// el enlace lleva la frase y el color: /rosa/?dice=Te+amo+Maria&color=roja
+{const q=new URLSearchParams(location.search),d=(q.get('dice')||'').trim().slice(0,60),c=q.get('color');if(d){$('texto').value=d;$('titulo').textContent='Esta rosa dice “'+d+'”'}if(COL[c]){$('c-'+c).checked=true;C1=COL[c].map(rgb);C0=C1.map(a=>[...a]);document.documentElement.style.setProperty('--flor',COL[c][0])}}
+$('enviar').onclick=async()=>{const u=new URL(location.pathname,location.origin),d=$('texto').value.trim();if(d)u.searchParams.set('dice',d);u.searchParams.set('color',document.querySelector('[name=color]:checked').value);const w=u.href;
+ try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Una rosa para ti',text:'Te hice una rosa. Ábrela:',url:w});return}}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(w);$('listo').textContent='Enlace copiado. Pégalo donde quieras enviarla.'}catch(e){$('listo').textContent=w}};
+letras($('texto').value);document.fonts?.load('700 88px "JetBrains Mono"').then(()=>letras($('texto').value)).catch(()=>{});
+// si el telefono va lento, baja la nitidez antes que el movimiento
+let lento=0,ve=0;function bucle(n){requestAnimationFrame(bucle);const d=(n-ta)/1000;ta=n;if(d>.5||!d)return cuadro(.016);lento+=(d-lento)*.05;if(++ve>70&&lento>.030&&cal>.55){cal*=.82;ve=0}cuadro(Math.min(d,.06))}
+if(new URLSearchParams(location.search).has('prueba'))window.prueba=(t,g,x)=>{T=t;uT=2+t;if(g!=null)gy=g;if(x!=null)gx=x;C0=C1.map(a=>[...a]);cuadro(0)};else requestAnimationFrame(bucle);
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());
+window.NG=NG}
+}
+</script>
+</body>
+</html>
