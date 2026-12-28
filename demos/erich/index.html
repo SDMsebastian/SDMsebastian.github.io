@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Patio de Erich · Muestra de mejora</title>
+<meta name="description" content="Muestra de cómo se vería la página de El Patio de Erich con precios a la vista y depósito en línea. Preparada por SDM Web Studio.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14241a;--soft:#4d5b51;--selva:#143823;--or:#f4651e;--or2:#c9470a;--am:#ffe21c;--bg:#fff;--claro:#f1f5ee;--ln:#dbe3d8;--pad:clamp(18px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3{font-stretch:116%;font-weight:850;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,54px)}
+.aviso{background:var(--ink);color:#e9efe8;font-size:14px;line-height:1.4;padding:10px var(--pad);text-align:center}.aviso a{color:var(--am);font-weight:600}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:28px;padding:8px var(--pad)}
+header img{height:54px;width:auto}
+nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{text-decoration:none;padding:12px 0}nav a:hover{color:var(--or2)}
+.idi{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.idi button{min-width:42px;min-height:42px;font-weight:700;font-size:14px}.idi [aria-pressed=true]{background:var(--selva);color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:10px;font-weight:750;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
+.b:active{transform:scale(.98)}.b.or{background:var(--or);color:#1d0d03}.b.or:hover{background:#ff7a36}.b.ln{border:2px solid currentColor}.b.wa{background:#1fae54;color:#04200e}.b.pp{background:#ffc439;color:#0b2a6b}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:min(700px,calc(100vh - 118px))}
+.hero .tx{padding:clamp(36px,6vw,88px) clamp(20px,4vw,60px) clamp(36px,5vw,72px) var(--pad);align-self:center}
+.hero h1{font-size:clamp(42px,6vw,82px);font-stretch:120%}
+.hero p{font-size:19px;color:var(--soft);margin:20px 0 28px;max-width:44ch}
+.hero .ft{position:relative;min-height:420px}.hero .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.chapa{position:absolute;left:0;bottom:36px;background:var(--am);color:#111;padding:14px 24px 14px 20px;font-weight:700;line-height:1.15}.chapa b{display:block;font-size:42px;font-stretch:118%;font-weight:900}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:clamp(56px,8vw,112px) var(--pad)}
+.quads{background:var(--claro);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.quads .im img{border-radius:14px;width:100%;aspect-ratio:1/.94;object-fit:cover}
+.pl{display:grid;border-top:2px solid var(--ink);margin:28px 0 24px}
+.pl button{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;text-align:left;padding:18px 4px;border-bottom:1px solid #c5d0c3;min-height:78px}
+.pl i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%}.pl [aria-pressed=true] i{border:8px solid var(--or2)}
+.pl span{font-weight:700;font-size:19px}.pl small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.pl b{font-size:32px;font-weight:850;font-stretch:112%}
+.inc{color:var(--soft);margin-top:18px;font-size:16px}
+.cab{max-width:760px;margin-bottom:36px}.cab p{font-size:18px;color:var(--soft);margin-top:14px;max-width:60ch}
+.tours{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.t{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column}
+.t img{width:100%;aspect-ratio:1.9;object-fit:cover}.t .c{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t h3{font-size:23px}.t p{color:var(--soft);font-size:16px;flex:1}.t .p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.t .p b{font-size:30px;font-stretch:112%;font-weight:850}
+.t.g{grid-row:span 2}.t.g img{aspect-ratio:auto;flex:1;min-height:320px;height:0}.t.g .c{flex:none}
+.t.m{background:var(--selva);color:#fff;border:0}.t.m p{color:#cfe0d2}.t.m .c{justify-content:flex-end;padding:26px 24px}.t.m h3{font-size:28px}
+.tenis{padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}.tenis img{border-radius:14px;width:100%}
+table{width:100%;border-collapse:collapse;margin-top:24px}th,td{padding:15px 6px;text-align:right;border-bottom:1px solid var(--ln)}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{font-size:15px;color:var(--soft);font-weight:600;border-color:var(--ink)}
+td button{font-weight:800;font-size:19px;min-height:44px;min-width:64px;border-radius:8px;padding:0 10px;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:3px;text-underline-offset:5px}td button:hover{background:#ffe9dc}
+.dep{background:var(--selva);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.dep ol{list-style:none;margin:32px 0 0;display:grid;gap:22px;counter-reset:n}.dep li{display:grid;grid-template-columns:44px 1fr;gap:16px;counter-increment:n}.dep li:before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--am);color:#111;display:grid;place-items:center;font-weight:850;font-size:20px}.dep li b{display:block;font-size:19px}.dep li span{color:#cfe0d2}
+.dep figure img{border-radius:14px;width:100%;aspect-ratio:1/.95;object-fit:cover;object-position:50% 60%}.dep figcaption{margin-top:16px;font-size:17px}.dep figcaption small{display:block;color:#cfe0d2;margin-top:4px;font-size:15px}
+footer{padding:44px var(--pad) 120px;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;font-size:16px}footer img{height:60px}footer a{font-weight:700}
+.barra{position:fixed;inset:auto 0 0;z-index:25;background:#fff;border-top:2px solid var(--ink);padding:10px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:14px}.barra b{font-size:22px;font-stretch:110%}.barra span{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+dialog{margin:0 0 0 auto;border:0;height:100dvh;max-height:none;width:min(480px,100%);max-width:none;padding:24px clamp(18px,4vw,32px) 32px;overflow:auto;color:var(--ink)}dialog::backdrop{background:rgba(10,25,15,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dh h2{font-size:30px}.x{width:46px;height:46px;font-size:28px;line-height:1;border-radius:50%}.x:hover{background:var(--claro)}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.it b{font-weight:650;line-height:1.25}.it small{color:var(--soft);display:block;font-weight:400}.q{display:flex;align-items:center;border:1px solid #b9c6b7;border-radius:8px}.q button{width:42px;height:42px;font-size:20px;font-weight:700}.q span{min-width:22px;text-align:center;font-weight:700}.it em{font-style:normal;font-weight:800;min-width:62px;text-align:right}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.cm label{font-size:15px;font-weight:600;display:grid;gap:6px}.cm label:first-child{grid-column:1/-1}.cm input{min-height:48px;border:1.5px solid #8fa08f;border-radius:8px;padding:0 12px;font-size:16px;width:100%;background:#fff}
+.pg{display:grid;gap:10px;margin-bottom:18px;border:0}.pg label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;border:1.5px solid #b9c6b7;border-radius:10px;padding:13px 14px;cursor:pointer;line-height:1.25}.pg label:has(:checked){border-color:var(--or2);background:#fff4ed}.pg input{width:20px;height:20px;accent-color:var(--or2)}.pg small{display:block;color:var(--soft)}.pg b{font-size:21px;font-weight:850}
+dialog .b{width:100%;margin-top:10px}.nota{font-size:15px;color:var(--soft);margin-top:14px}.er{color:#a11313;font-weight:600;font-size:15px;min-height:22px}
+.demo{background:#fff6cf;border-left:5px solid #e0b400;padding:14px 16px;margin-top:14px;font-size:16px}
+@media(max-width:980px){nav{display:none}.idi{margin-left:auto}.hero{grid-template-columns:1fr;min-height:0}.hero .ft{order:-1;min-height:min(46vh,400px)}.hero .ft img{object-position:50% 32%}.hero .tx{padding:30px var(--pad) 48px}.chapa{bottom:0}.quads,.tenis,.dep{grid-template-columns:1fr}.tours{grid-template-columns:1fr 1fr}.t.g{grid-column:1/-1}.t.g img{height:340px;flex:none}}
+@media(max-width:620px){body{font-size:16.5px}header img{height:46px}.tours{grid-template-columns:1fr}.chapa b{font-size:34px}.hero .b{width:100%}.barra .b{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="aviso"><span data-i="aviso"></span> <a href="https://wa.me/18299895998">SDM Web Studio, 829-989-5998</a></div>
+<header><a href="#inicio"><img src="img/logo.webp" width="456" height="196" alt="El Patio de Erich"></a>
+<nav><a href="#quads">Quads</a><a href="#tours">Tours</a><a href="#tenis" data-i="n3"></a><a href="#reservar" data-i="n4"></a></nav>
+<div class="idi" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button></div></header>
+<main>
+<div class="hero" id="inicio"><div class="tx"><h1 data-i="h1"></h1><p data-i="hp"></p><div class="fila"><a class="b or" href="#quads" data-i="hb1"></a><a class="b ln" href="#tours" data-i="hb2"></a></div></div>
+<div class="ft"><img src="img/portada.webp" width="998" height="990" alt="" data-a="a1" fetchpriority="high"><div class="chapa"><span data-i="ch1"></span><b>$50</b><span data-i="ch2"></span></div></div></div>
+<section class="quads" id="quads"><div class="im"><img src="img/quad.webp" width="784" height="734" alt="" data-a="a2" loading="lazy"></div><div><h2 data-i="q1"></h2><div class="pl" id="planes"></div><button class="b or" id="addq"></button><p class="inc" data-i="q2"></p></div></section>
+<section id="tours"><div class="cab"><h2 data-i="t1"></h2><p data-i="t2"></p></div><div class="tours" id="lt"></div></section>
+<section class="tenis" id="tenis"><div><h2 data-i="te1"></h2><table><thead><tr><th></th><th data-i="te2"></th><th data-i="te3"></th></tr></thead><tbody id="tt"></tbody></table></div><img src="img/tenis.webp" width="820" height="580" alt="" data-a="a3" loading="lazy"></section>
+<section class="dep" id="reservar"><div><h2 data-i="d1"></h2><ol><li><div><b data-i="d2"></b><span data-i="d3"></span></div></li><li><div><b data-i="d4"></b><span data-i="d5"></span></div></li><li><div><b data-i="d6"></b><span data-i="d7"></span></div></li></ol></div><figure><img src="img/clientes.webp" width="486" height="568" alt="" data-a="a4" loading="lazy"><figcaption><b data-i="r1"></b><small data-i="r2"></small></figcaption></figure></section>
+</main>
+<footer><img src="img/logo.webp" width="456" height="196" alt="" style="width:auto"><div>Las Terrenas, Samaná<br><span data-i="f1"></span></div><div><a href="tel:+18297562525">829-756-2525</a></div></footer>
+<div class="barra" id="barra" hidden><div><span id="bn"></span><b id="bt"></b></div><button class="b or" id="abrir" data-i="b1"></button></div>
+<dialog id="dg" aria-labelledby="dgt"><div class="dh"><h2 id="dgt" data-i="g1"></h2><button class="x" id="cx" data-a="cer">×</button></div><div id="its"></div>
+<div class="cm"><label><span data-i="g2"></span><input id="nm" autocomplete="name"></label><label><span data-i="g3"></span><input id="fe" type="date"></label><label><span data-i="g4"></span><input id="ho" type="time" value="09:00"></label></div>
+<fieldset class="pg"><label><input type="radio" name="p" value="d" checked><span><span data-i="g5"></span><small data-i="g6"></small></span><b id="pd"></b></label><label><input type="radio" name="p" value="t"><span><span data-i="g7"></span><small data-i="g8"></small></span><b id="pt"></b></label></fieldset>
+<p class="er" id="er" role="alert"></p><button class="b pp" id="pp"></button><div class="demo" id="dm" role="status" hidden data-i="g9"></div><button class="b wa" id="wa" data-i="g10"></button><p class="nota" data-i="g11"></p></dialog>
+<script>
+const T={
+es:{aviso:'Muestra de mejora, no es la página oficial. Aquí no se cobra nada. Preparada por',n3:'Tenis',n4:'Cómo reservar',
+h1:'Las Terrenas se recorre en quad',hp:'Playas, cascadas y caminos de tierra a tu ritmo. Mira el precio, escoge tu fecha y aparta con el 50%.',hb1:'Ver precios de quads',hb2:'Ver tours',ch1:'Quad desde',ch2:'por día',
+q1:'Mientras más días, menos pagas',q2:'Incluye casco para cada persona, charla de seguridad y rutas recomendadas. Necesitas licencia de conducir válida.',addq:'Reservar este quad',
+dia:'1 día',sem:'1 semana',mes:'1 mes',ds:'Para un día de playas',ss:'Sale a $45 por día',ms:'Sale a unos $36 por día',quad:'Quad',
+t1:'Tours con guías de aquí',t2:'Grupos pequeños y transporte coordinado desde Las Terrenas.',add:'Reservar',
+sl:['Salto El Limón','Camina entre la selva y báñate al pie de la cascada.'],pl:['Las 4 Playas','Cuatro playas de arena blanca en un solo recorrido.'],cy:['Cayo Levantado','Arena blanca y agua turquesa en una isla de la bahía de Samaná.'],cf:['Ruta del Café','Sube a la montaña y prueba el café donde se cosecha.'],cu:['Tour a tu medida','Dinos qué quieres ver y cuántos son. Te enviamos el precio.'],cub:'Pedir cotización',
+te1:'También hay cancha de tenis',te2:'1 persona',te3:'2 personas',h:'Por hora',m:'Por mes',y:'Por año',ten:'Tenis',
+d1:'Aparta en tres pasos',d2:'Escoge',d3:'Quad, tour o cancha, con el precio a la vista.',d4:'Paga el depósito',d5:'El 50% con PayPal o tarjeta. Si pagas todo, tienes 5% de descuento.',d6:'Te confirmamos',d7:'Recibes la confirmación por WhatsApp con la hora y el punto de encuentro.',
+r1:'4.4 en Google',r2:'59 reseñas de viajeros',f1:'Todos los días, 8:00 AM a 9:00 PM',b1:'Continuar',
+g1:'Tu reserva',g2:'Nombre',g3:'Fecha',g4:'Hora',g5:'Depósito del 50%',g6:'El resto, 24 horas antes',g7:'Pago completo',g8:'Con 5% de descuento',g9:'En tu página real, aquí se abriría PayPal y el dinero llegaría a tu cuenta. En esta muestra no se cobra nada.',g10:'Enviar por WhatsApp',g11:'El depósito no se devuelve, pero se puede pasar a otra fecha.',pp:'Pagar con PayPal: ',tot:'Total',e1:'Agrega al menos un quad, tour o cancha.',e2:'Escribe tu nombre y escoge la fecha.',
+w:'Hola, quiero reservar en El Patio de Erich:',wn:'Nombre',wf:'Fecha',wt:'Total',wd:'Depósito del 50%',wc:'Pago completo con 5% de descuento',wq:'Hola, quiero una cotización para un tour a mi medida en Las Terrenas.',wm:'(Prueba enviada desde la muestra de SDM Web Studio)',
+a1:'Tres quads por un camino de tierra en Las Terrenas',a2:'Quad negro de El Patio de Erich',a3:'Dos personas jugando en la cancha de tenis',a4:'Clientes sonriendo en un quad azul',cer:'Cerrar',menos:'Quitar uno',mas:'Agregar uno'},
+en:{aviso:'Design sample, not the official site. No payment is taken here. Prepared by',n3:'Tennis',n4:'How to book',
+h1:'See Las Terrenas by quad',hp:'Beaches, waterfalls and dirt roads at your own pace. Check the price, pick your date and hold it with 50%.',hb1:'See quad prices',hb2:'See tours',ch1:'Quads from',ch2:'per day',
+q1:'The longer you ride, the less you pay',q2:'Includes a helmet for every rider, a safety briefing and suggested routes. A valid driver’s license is required.',addq:'Book this quad',
+dia:'1 day',sem:'1 week',mes:'1 month',ds:'For a day at the beaches',ss:'Works out at $45 a day',ms:'Works out at about $36 a day',quad:'Quad',
+t1:'Tours with local guides',t2:'Small groups, with transport arranged from Las Terrenas.',add:'Book',
+sl:['El Limón Waterfall','Walk through the jungle and swim at the foot of the falls.'],pl:['The 4 Beaches','Four white-sand beaches in a single trip.'],cy:['Cayo Levantado','White sand and turquoise water on an island in Samaná Bay.'],cf:['Coffee Route','Head up the mountain and taste coffee where it is grown.'],cu:['A tour made for you','Tell us what you want to see and how many you are. We’ll send you the price.'],cub:'Request a quote',
+te1:'There’s a tennis court too',te2:'1 person',te3:'2 people',h:'Per hour',m:'Per month',y:'Per year',ten:'Tennis',
+d1:'Book in three steps',d2:'Choose',d3:'Quad, tour or court, with the price in plain sight.',d4:'Pay the deposit',d5:'50% with PayPal or card. Pay in full and get 5% off.',d6:'We confirm',d7:'You get a WhatsApp confirmation with the time and meeting point.',
+r1:'4.4 on Google',r2:'59 traveler reviews',f1:'Every day, 8:00 AM to 9:00 PM',b1:'Continue',
+g1:'Your booking',g2:'Name',g3:'Date',g4:'Time',g5:'50% deposit',g6:'The rest, 24 hours before',g7:'Full payment',g8:'With 5% off',g9:'On the real site, PayPal would open here and the money would go to your account. Nothing is charged in this sample.',g10:'Send by WhatsApp',g11:'Deposits are non-refundable but can be moved to another date.',pp:'Pay with PayPal: ',tot:'Total',e1:'Add at least one quad, tour or court.',e2:'Enter your name and pick a date.',
+w:'Hi, I’d like to book with El Patio de Erich:',wn:'Name',wf:'Date',wt:'Total',wd:'50% deposit',wc:'Full payment with 5% off',wq:'Hi, I’d like a quote for a custom tour in Las Terrenas.',wm:'(Test sent from the SDM Web Studio sample)',
+a1:'Three quads on a dirt road in Las Terrenas',a2:'Black quad from El Patio de Erich',a3:'Two people playing on the tennis court',a4:'Smiling guests on a blue quad',cer:'Close',menos:'Remove one',mas:'Add one'},
+fr:{aviso:'Exemple de refonte, ce n’est pas le site officiel. Aucun paiement ici. Préparé par',n3:'Tennis',n4:'Comment réserver',
+h1:'Las Terrenas se découvre en quad',hp:'Plages, cascades et chemins de terre à votre rythme. Voyez le prix, choisissez la date et réservez avec 50 %.',hb1:'Voir les prix des quads',hb2:'Voir les excursions',ch1:'Quad dès',ch2:'par jour',
+q1:'Plus vous roulez, moins vous payez',q2:'Casque pour chaque personne, consignes de sécurité et itinéraires conseillés inclus. Permis de conduire valide obligatoire.',addq:'Réserver ce quad',
+dia:'1 jour',sem:'1 semaine',mes:'1 mois',ds:'Pour une journée de plages',ss:'Soit 45 $ par jour',ms:'Soit environ 36 $ par jour',quad:'Quad',
+t1:'Des excursions avec des guides d’ici',t2:'Petits groupes, transport organisé depuis Las Terrenas.',add:'Réserver',
+sl:['Cascade El Limón','Marchez dans la jungle et baignez-vous au pied de la cascade.'],pl:['Les 4 Plages','Quatre plages de sable blanc en une seule sortie.'],cy:['Cayo Levantado','Sable blanc et eau turquoise sur une île de la baie de Samaná.'],cf:['Route du Café','Montez dans la montagne et goûtez le café là où il pousse.'],cu:['Une excursion sur mesure','Dites-nous ce que vous voulez voir et combien vous êtes. Nous vous envoyons le prix.'],cub:'Demander un devis',
+te1:'Il y a aussi un court de tennis',te2:'1 personne',te3:'2 personnes',h:'Par heure',m:'Par mois',y:'Par an',ten:'Tennis',
+d1:'Réservez en trois étapes',d2:'Choisissez',d3:'Quad, excursion ou court, avec le prix affiché.',d4:'Payez l’acompte',d5:'50 % par PayPal ou carte. Payez tout et profitez de 5 % de remise.',d6:'Nous confirmons',d7:'Vous recevez la confirmation sur WhatsApp avec l’heure et le lieu de rendez-vous.',
+r1:'4,4 sur Google',r2:'59 avis de voyageurs',f1:'Tous les jours, de 8 h à 21 h',b1:'Continuer',
+g1:'Votre réservation',g2:'Nom',g3:'Date',g4:'Heure',g5:'Acompte de 50 %',g6:'Le reste, 24 heures avant',g7:'Paiement complet',g8:'Avec 5 % de remise',g9:'Sur le vrai site, PayPal s’ouvrirait ici et l’argent irait sur votre compte. Rien n’est débité dans cet exemple.',g10:'Envoyer par WhatsApp',g11:'L’acompte n’est pas remboursable, mais il peut être reporté à une autre date.',pp:'Payer avec PayPal : ',tot:'Total',e1:'Ajoutez au moins un quad, une excursion ou un court.',e2:'Indiquez votre nom et choisissez une date.',
+w:'Bonjour, je voudrais réserver avec El Patio de Erich :',wn:'Nom',wf:'Date',wt:'Total',wd:'Acompte de 50 %',wc:'Paiement complet avec 5 % de remise',wq:'Bonjour, je voudrais un devis pour une excursion sur mesure à Las Terrenas.',wm:'(Test envoyé depuis l’exemple de SDM Web Studio)',
+a1:'Trois quads sur un chemin de terre à Las Terrenas',a2:'Quad noir de El Patio de Erich',a3:'Deux personnes sur le court de tennis',a4:'Clients souriants sur un quad bleu',cer:'Fermer',menos:'Retirer un',mas:'Ajouter un'}};
+const P={dia:50,sem:315,mes:1085,sl:95,pl:95,cy:95,cf:95,h1:20,h2:30,m1:60,m2:100,y1:275,y2:410},WA='18297562525',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='es',plan='dia',C={};try{const q=new URLSearchParams(location.search).get('l');if(T[q])L=q}catch(e){}
+const t=k=>T[L][k],n=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2)).toLocaleString('en-US'),nom=k=>P[k]===undefined?'':/^(dia|sem|mes)$/.test(k)?t('quad')+', '+t(k):/^[hmy]\d$/.test(k)?t('ten')+', '+t(k[0]).toLowerCase()+', '+t(k[1]=='1'?'te2':'te3'):t(k)[0];
+const total=()=>Object.entries(C).reduce((a,[k,c])=>a+P[k]*c,0);
+function add(k,abre=1){C[k]=(C[k]||0)+1;car();if(abre)dg.showModal()}
+function planes(){$('#planes').innerHTML=[['dia','ds'],['sem','ss'],['mes','ms']].map(([k,s])=>`<button type="button" data-p="${k}" aria-pressed="${k==plan}"><i></i><span>${t(k)}<small>${t(s)}</small></span><b>${n(P[k])}</b></button>`).join('');$('#addq').textContent=t('addq')+' · '+n(P[plan])}
+function pinta(){document.documentElement.lang=L;$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-a]').forEach(e=>e.setAttribute(e.tagName=='IMG'?'alt':'aria-label',t(e.dataset.a)));$$('.idi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));planes();
+const c=(k,im,g)=>`<article class="t ${g}"><img src="img/${im}.webp" alt="" loading="lazy"><div class="c"><h3>${t(k)[0]}</h3><p>${t(k)[1]}</p><div class="p"><b>${n(P[k])}</b><button class="b or" data-add="${k}" aria-label="${t('add')}: ${t(k)[0]}">${t('add')}</button></div></div></article>`;
+$('#lt').innerHTML=c('sl','cascada','g')+c('pl','playas','')+c('cy','cayo','')+c('cf','cafe','')+`<article class="t m"><div class="c"><h3>${t('cu')[0]}</h3><p style="flex:none">${t('cu')[1]}</p><div class="p"><a class="b ln" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t('wq')+'\n'+t('wm'))}">${t('cub')}</a></div></div></article>`;
+$('#tt').innerHTML=['h','m','y'].map(k=>`<tr><td>${t(k)}</td>${[1,2].map(j=>`<td><button data-add="${k+j}" aria-label="${t('add')}: ${nom(k+j)}, ${n(P[k+j])}">${n(P[k+j])}</button></td>`).join('')}</tr>`).join('');car()}
+const pago=()=>{const x=total();return $('[name=p]:checked').value=='d'?x/2:x*.95};
+function car(){const e=Object.entries(C),x=total(),q=e.reduce((a,[,c])=>a+c,0);$('#barra').hidden=!q;$('#bn').textContent=e.length==1&&q==1?nom(e[0][0]):e.map(([k,c])=>c+' × '+nom(k)).join(' + ').slice(0,60);$('#bt').textContent=t('tot')+' '+n(x);
+$('#its').innerHTML=e.map(([k,c])=>`<div class="it"><b>${nom(k)}<small>${n(P[k])}</small></b><div class="q"><button data-r="${k}" aria-label="${t('menos')}">−</button><span>${c}</span><button data-s="${k}" aria-label="${t('mas')}">+</button></div><em>${n(P[k]*c)}</em></div>`).join('');$('#pd').textContent=n(x/2);$('#pt').textContent=n(x*.95);$('#pp').textContent=t('pp')+n(pago())}
+function ok(){const e=!total()?t('e1'):!$('#nm').value.trim()||!$('#fe').value?t('e2'):'';$('#er').textContent=e;if(e)$('#dm').hidden=true;return !e}
+const dg=$('#dg');document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.l){L=d.l;pinta()}if(d.p){plan=d.p;planes();$(`[data-p=${plan}]`).focus()}if(d.add)add(d.add);if(d.s)add(d.s,0);if(d.r){if(!--C[d.r])delete C[d.r];car();if(!total())dg.close()}});
+$('#addq').onclick=()=>add(plan);$('#abrir').onclick=()=>dg.showModal();$('#cx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target==dg)dg.close()};$$('[name=p]').forEach(r=>r.onchange=car);
+$('#pp').onclick=()=>{if(ok())$('#dm').hidden=false};
+$('#wa').onclick=()=>{if(!ok())return;const d=$('#fe').value.split('-').reverse().join('/'),m=[t('w'),...Object.entries(C).map(([k,c])=>`- ${c} × ${nom(k)}: ${n(P[k]*c)}`),`${t('wn')}: ${$('#nm').value.trim()}`,`${t('wf')}: ${d}, ${$('#ho').value}`,`${t('wt')}: ${n(total())}`,`${t($('[name=p]:checked').value=='d'?'wd':'wc')}: ${n(pago())}`,'',t('wm')].join('\n');open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')};
+const h=new Date();$('#fe').min=new Date(h-h.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+pinta();
+</script>
+</body>
+</html>
