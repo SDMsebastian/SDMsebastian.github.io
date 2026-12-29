@@ -248,9 +248,9 @@ const LO = '../erich/img/', loc = id => id.endsWith('.webp');
 const U = (id, w, x = '') => id.startsWith('http') ? id : loc(id) ? LO + id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=76&w=${w}${x}${id === QUA ? '&flip=h' : ''}`;
 const bg = (id, w, x) => `url('${U(id, w, x)}')`;
 /* fotos grandes de Las Terrenas (Unsplash) */
-const VEL = '1707232277697-113b4056f697', PAL = '1677769873252-c211592e5662', BON = '1693761935617-419019f41aa3', COS = '1755024531657-3579c411beac', CLOUD = '1629610970699-00aa3a3da7cf', QUA = '1515007507252-fc11563a273e';
+const VEL = 'playas.webp', PAL = '1677769873252-c211592e5662', BON = 'h-bonita.webp', COS = 'coson.webp', CLOUD = '1629610970699-00aa3a3da7cf', QUA = 'h-fila.webp';
 /* Cayo Levantado: Jens Jäpel, CC BY-SA 2.5, Wikimedia Commons */
-const CAY = 'https://commons.wikimedia.org/wiki/Special:FilePath/DomRep_Bacardi_Insel.jpg?width=1200';
+const CAY = 'cayo.webp';
 const T = {
 es: { book: 'Reservar', ten: 'Tenis', como: 'Cómo reservar', plan: '¿Qué hacemos?', any: 'Todo', date: 'Fecha', hour: 'Hora', ppl: 'Personas', sD: 'Quads, tours o tenis', addD: 'Pon la fecha', addH: 'De 8 AM a 9 PM', addG: '¿Cuántos van?', search: 'Buscar', rec: 'Escoge tu aventura', goo: 'en Google, 59 reseñas',
  ad: 'Adultos', adS: '13 años o más', ch: 'Niños', chS: 'De 2 a 12 años', g1: 'persona', gn: 'personas', home: 'Inicio', back: 'Volver', about: 'Cómo es', name: 'Tu nombre', nph: 'Nombre y apellido', qty: 'Cantidad', total: 'Total', hoy: 'Pagas hoy', dep: 'Depósito del 50%', depS: 'El resto, 24 horas antes', full: 'Pago completo', fullS: 'Con 5% de descuento', pp: 'Pagar con PayPal: ', wa: 'Reservar por WhatsApp', inc: 'Lo que debes saber', sim: 'También te puede gustar',
@@ -285,7 +285,7 @@ const P = [[50, 'quad.webp', '46% 60%', 0], [95, 'cascada.webp', '50% 40%', 1], 
 const TEN = { h1: 20, h2: 30, m1: 60, m2: 100, y1: 275, y2: 410 };
 const GA = [[['portada.webp', '30% 60%'], ['clientes.webp', '50% 30%'], ['quad.webp', '60% 70%']], [['cafe.webp', '40% 60%'], [BON, '50% 60%'], ['cascada.webp', '50% 70%']], [['tenis.webp', '75% 75%', 210], ['tenis.webp', '30% 20%', 190], ['tenis.webp', '50% 90%', 150]]];
 const ANCHA = innerWidth / innerHeight > 1.15;
-const SL = [ANCHA ? [QUA, '50% 60%', 0] : ['portada.webp', '34% 50%', 0], [VEL, '50% 45%', 1], [COS, '50% 45%', 2]], TH = [['clientes.webp', '55% 22%'], ['playas.webp', '35% 50%'], ['cascada.webp', '50% 40%']], SLP = [0, 2, 1];
+const SL = [ANCHA ? [QUA, '50% 60%', 0] : ['portada.webp', '34% 50%', 0], [VEL, '50% 45%', 1], [COS, '50% 45%', 2]], TH = [['clientes.webp', '55% 22%'], ['playas.webp', '20% 50%'], ['cascada.webp', '50% 40%']], SLP = [0, 2, 1];
 const WA = '18297562525', money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 let lang = 'es'; { const q = new URLSearchParams(location.search).get('l'); if (T[q]) lang = q; }
 const t = k => T[lang][k], still = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
