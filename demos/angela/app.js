@@ -43,7 +43,7 @@ $$('.ln a').forEach(a => a.onclick = () => { $('#nav').classList.remove('ab'); $
     for (const [w, a] of [[15, .16], [7, .3], [2.6, 1]]) { c.lineWidth = w; c.globalAlpha = a; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }
     c.globalAlpha = 1; sx += (mx - sx) * .06;
     if (ver) { const h = H * .56, w = h * 960 / 1260; fg.style.transform = `translate(${W - w + 22}px,${(p - .5) * H * .5}px)`; const h2 = H * .46, f = h2 * 960 / 1269; fd.style.width = f + 'px'; fd.style.transform = `translate(${W - f * .97}px,${H * .975 - h2 + (p - .5) * H * .5}px)`; }
-    else { const h = H * .97, w = h * 960 / 1260; fg.style.transform = `translate(${p * W - w + 44 - sx * 16}px,0) scale(${1 + (1 - m) * .02})`; const h2 = H * .93, f = h2 * 960 / 1269, L = p * W + 30, R = W - Math.max(300, W * .24); fd.style.width = f + 'px'; fd.style.transform = `translate(${Math.max(L, (L + R - f) / 2) + sx * 16}px,${H * .955 - h2}px)`; }
+    else { const h = H * .97, w = h * 960 / 1260; fg.style.transform = `translate(${p * W - w + 44 - sx * 16}px,0) scale(${1 + (1 - m) * .02})`; const L = p * W + 30, R = W - Math.max(300, W * .24), h2 = Math.min(H * .93, Math.max(410, (W * .5 - 30 - Math.max(300, W * .24) + 95) * 1269 / 960)), f = h2 * 960 / 1269; fd.style.width = f + 'px'; fd.style.transform = `translate(${Math.max(L, (L + R - f) / 2) + sx * 16}px,${H * .955 - h2}px)`; }
     fd.style.setProperty('--l', (llama(ms) * (.6 + .4 * m)).toFixed(3));
   }
   med(); const v = visto(top);
@@ -164,15 +164,15 @@ $('#wg').href = wa('8496313554', 'Hola Angela, quiero un regalo hecho a mano de 
 /* color del tarro: cambia la pintura y deja las sombras de la foto */
 (() => {
   const CO = [['Blanco', 0], ['Dorado', ['#2e1a04', '#8a5a14', '#d3a03c', '#ffeeb8']], ['Rojo y dorado', ['#260402', '#8f1510', '#b8281a', '#f0c76a']], ['Terracota', ['#43180b', '#a94c2a', '#d9835a', '#f8c9a8']], ['Rosado', ['#5b2f30', '#c98882', '#ecbcb3', '#fdebe5']], ['Turquesa', ['#07302f', '#1f827b', '#62bfb3', '#def6ee']], ['Negro', ['#050505', '#232020', '#4a4543', '#a39c95']]];
-  const cv = $('#tr'), c = cv.getContext('2d', { willReadFrequently: true }), im = new Image(); let base, act, de, n = 1, raf = 0;
+  const cv = $('#tr'), c = cv.getContext('2d', { willReadFrequently: true }), im = new Image(); let base, act, de, cual = 1, raf = 0;
   const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   let p5 = 90, p98 = 235; const tono = i => { const d = base.data, o = new Uint8ClampedArray(d), r = CO[i][1]; if (!r) return o; const R = r.map(hx), T = []; for (let k = 0; k < 256; k++) { const x = Math.pow(Math.max(0, Math.min(1, (k - p5) / (p98 - p5))), 1.25) * 3, a = Math.min(2, Math.floor(x)), u = x - a; T.push([0, 1, 2].map(q => R[a][q] + (R[a + 1][q] - R[a][q]) * u)); } for (let k = 0; k < d.length; k += 4) { const t = T[Math.round(d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11)]; o[k] = t[0]; o[k + 1] = t[1]; o[k + 2] = t[2]; } return o; };
   $('#cl').innerHTML = CO.map((x, i) => `<button data-c="${i}"><i style="background:${x[1] ? `linear-gradient(135deg,${x[1][3]},${x[1][1]} 55%,${x[1][0]})` : 'linear-gradient(135deg,#fff,#cfc9c4)'}"></i>${x[0]}</button>`).join('');
   function pon(i) {
-    $$('#cl button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('#wt').href = wa('8496313554', `Hola Angela, me gusta el tarro de pliegues en color ${CO[i][0].toLowerCase()}. ¿Me lo puede hacer así?`); if (!base) return;
+    cual = i; $$('#cl button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('#wt').href = wa('8496313554', `Hola Angela, me gusta el tarro de pliegues en color ${CO[i][0].toLowerCase()}. ¿Me lo puede hacer así?`); if (!base) return;
     de = act || base.data; const a = tono(i), W = cv.width, H = cv.height, out = c.createImageData(W, H), t0 = performance.now(); act = a; cancelAnimationFrame(raf);
     (function f(ms) { const z = quieto ? 1 : Math.min(1, (ms - t0) / 800), b = H * (1.15 - z * 1.3); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4, g = b + Math.sin(x * .035) * 14 + Math.sin(x * .11) * 5, u = Math.max(0, Math.min(1, (y - g) / 40)); for (let q = 0; q < 3; q++) out.data[k + q] = de[k + q] + (a[k + q] - de[k + q]) * u; out.data[k + 3] = a[k + 3]; } c.putImageData(out, 0, 0); if (z < 1) raf = requestAnimationFrame(f); })(t0);
   }
   $('#cl').onclick = e => { const b = e.target.closest('button'); if (b) pon(+b.dataset.c); };
-  pon(1); im.onload = () => { c.drawImage(im, 0, 0, cv.width, cv.height); base = c.getImageData(0, 0, cv.width, cv.height); { const Q = [], d = base.data; for (let k = 0; k < d.length; k += 28) if (d[k + 3] > 240) Q.push(d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11); Q.sort((a, b) => a - b); p5 = Q[Math.floor(Q.length * .04)]; p98 = Q[Math.floor(Q.length * .985)]; } let ya = false; visto(cv, () => { if (!ya) { ya = true; pon(1); } }); }; im.src = 'img/tarro.webp';
+  pon(1); im.onload = () => { c.drawImage(im, 0, 0, cv.width, cv.height); base = c.getImageData(0, 0, cv.width, cv.height); { const Q = [], d = base.data; for (let k = 0; k < d.length; k += 28) if (d[k + 3] > 240) Q.push(d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11); Q.sort((a, b) => a - b); p5 = Q[Math.floor(Q.length * .04)]; p98 = Q[Math.floor(Q.length * .985)]; } let ya = false; visto(cv, () => { if (!ya) { ya = true; pon(cual); } }); }; im.src = 'img/tarro.webp';
 })();
