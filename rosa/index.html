@@ -14,6 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040406">
+<script>/* un enlace enviado trae nombre, mensaje o color: quien lo abre ve solo el ramo, a pantalla completa */
+{const q=new URLSearchParams(location.search);if(q.get('para')||q.get('dice')||q.get('color'))document.documentElement.classList.add('regalo')}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#040406;--ink:#f3eef2;--dim:#a39aa6;--line:#25212a;--flor:#ff5aa0;--hoja:#3ddc97}
@@ -32,6 +35,7 @@ header{position:absolute;z-index:3;inset:0 0 auto 0;display:flex;justify-content
 header>*{pointer-events:auto}
 .marca{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
 .marca::after{content:"_";color:var(--flor)}
+#tuyo{display:none;color:#d8c9d2;font-weight:700;font-size:15px;text-underline-offset:4px;padding:11px 0}
 #escena{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 canvas:active{cursor:grabbing}
@@ -41,7 +45,7 @@ canvas:active{cursor:grabbing}
 #cora{color:var(--flor);margin-left:.35em}
 #ayuda{display:block;margin-top:6px;font:500 14px/1.4 Manrope,system-ui,sans-serif;color:var(--dim);opacity:0;transition:opacity .6s}
 </style>
-<header><a class="marca" href="../">SDM Web Studio</a></header>
+<header><a class="marca" href="../">SDM Web Studio</a><a id="tuyo" href="./">Haz tu ramo</a></header>
 <main>
 <section id="escena" aria-label="Ramo hecho de letras">
 <canvas id="flor" role="img" aria-label="Un ramo de siete rosas en tres dimensiones formado por miles de letras, con papel, lazo y una tarjeta"></canvas>
@@ -76,6 +80,14 @@ main{display:block}#escena{position:relative;height:66vh;height:66svh}
 aside{border-left:0;border-top:1px solid var(--line);min-height:0;padding-top:28px;gap:28px}
 #aviso{bottom:14px}}
 @media(min-width:861px) and (max-width:1080px){main{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+.regalo,.regalo body{overflow:hidden;overscroll-behavior:none}
+.regalo aside{display:none}
+.regalo #tuyo{display:block}
+.regalo main{display:block}
+.regalo #escena{position:fixed;inset:0;height:auto}
+.regalo canvas{touch-action:none}
+.regalo #aviso{bottom:max(22px,env(safe-area-inset-bottom))}
+@media(max-height:480px) and (min-width:600px){.regalo #aviso{right:auto;width:34%;bottom:34px}.regalo #lema{right:auto;width:34%}}
 </style>
 <aside>
 <div>
@@ -90,7 +102,7 @@ aside{border-left:0;border-top:1px solid var(--line);min-height:0;padding-top:28
 <input id="texto" class="campo" name="frase" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Te quiero siempre"></label>
 <fieldset><legend>Color de las rosas</legend><div class="colores" id="colores"></div></fieldset>
 <div class="fila"><button type="button" class="lleno" id="enviar">Enviar este ramo</button><button type="button" id="otra">Volver a florecer</button></div>
-<p id="listo" role="status"></p>
+<p id="listo" role="status">Quien abra el enlace verá solo el ramo, en pantalla completa.</p>
 </form>
 <section id="copia" aria-labelledby="t-copia">
 <h2 id="t-copia">Llévate el código</h2>
@@ -250,7 +262,7 @@ const RED=[],RG=[];{const cu=(q,g,k,ns,nv,v0=0,v1=1)=>{for(let j=0;j<nv;j++)for(
 for(let g=0;g<7;g++)for(let k=0;k<N;k++)cu(0,g,k,ch?6:9,ch?6:9);cu(1,0,0,90,6,0,.38);for(let k=0;k<23;k++)cu(2,0,k,6,8);for(let k=0;k<44;k++)cu(3,0,k,ch?6:8,4);for(const k of[-1,1]){cu(5,0,k,2,36);cu(7,0,k,2,24)}cu(6,0,0,10,6);for(let k=0;k<30;k++)cu(9,0,k,5,5)}
 // ---- WebGL
 const cv=$('flor'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
-if(!gl){$('error').style.display='block';$('aviso').hidden=true}else{
+if(!gl){$('error').style.display='block';if(document.documentElement.classList.contains('regalo'))$('aviso').textContent=$('error').textContent;else $('aviso').hidden=true}else{
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
 const prog=(v,f,tf)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));if(tf)gl.transformFeedbackVaryings(p,tf,gl.INTERLEAVED_ATTRIBS);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}};
 const FN=`#version 300 es
@@ -316,7 +328,7 @@ const avisa=()=>{const m=$('texto').value.trim()||'Para siempre',t=quieto?99:T-1
 $('ajustes').onsubmit=e=>e.preventDefault();let es;let ep;$('para').oninput=()=>{clearTimeout(ep);ep=setTimeout(()=>tarjeta($('para').value),80)};$('texto').oninput=()=>{clearTimeout(es);es=setTimeout(()=>letras($('texto').value),120)};
 $('colores').onchange=e=>{const c=COL[e.target.value];C1=c.map(rgb);document.documentElement.style.setProperty('--flor',c[0])};
 // el enlace lleva el nombre, el mensaje y el color: /rosa/?para=Maria&dice=Te+amo&color=roja
-{const q=new URLSearchParams(location.search),d=(q.get('dice')||'').trim().slice(0,60),n=(q.get('para')||'').trim().slice(0,18),c=q.get('color');if(d)$('texto').value=d;if(n){$('para').value=n;$('titulo').textContent='Este ramo es para '+n}if(Object.hasOwn(COL,c||'')){$('c-'+c).checked=true;C1=COL[c].map(rgb);C0=C1.map(a=>[...a]);document.documentElement.style.setProperty('--flor',COL[c][0])}}
+{const q=new URLSearchParams(location.search),d=(q.get('dice')||'').trim().slice(0,60),n=(q.get('para')||'').trim().slice(0,18),c=q.get('color');if(d)$('texto').value=d;if(n){$('para').value=n;$('titulo').textContent='Este ramo es para '+n;document.title='Un ramo para '+n}if(Object.hasOwn(COL,c||'')){$('c-'+c).checked=true;C1=COL[c].map(rgb);C0=C1.map(a=>[...a]);document.documentElement.style.setProperty('--flor',COL[c][0])}}
 $('enviar').onclick=async()=>{const u=new URL(location.pathname,location.origin),d=$('texto').value.trim();const n=$('para').value.trim();if(n)u.searchParams.set('para',n);if(d)u.searchParams.set('dice',d);u.searchParams.set('color',document.querySelector('[name=color]:checked').value);const w=u.href;
  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Un ramo para ti',text:'Te hice un ramo. Ábrelo:',url:w});return}}catch(e){if(e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(w);$('listo').textContent='Enlace copiado. Pégalo donde quieras enviarlo.'}catch(e){$('listo').textContent=w}};
