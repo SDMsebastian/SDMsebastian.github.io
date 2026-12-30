@@ -4,11 +4,13 @@ const wa = (n, t) => 'https://wa.me/1' + n + '?text=' + encodeURIComponent(t);
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const visto = (el, f) => { let v = false; new IntersectionObserver(e => { v = e[0].isIntersecting; if (v) f && f(); }, { threshold: .05 }).observe(el); return () => v; };
 
+const llama = ms => quieto ? .7 : .72 + .1 * Math.sin(ms / 130) + .08 * Math.sin(ms / 53 + 1) + .07 * Math.sin(ms / 311) + .05 * Math.sin(ms / 23);
+
 /* menu */
 $('#men').onclick = () => $('#men').setAttribute('aria-expanded', $('#nav').classList.toggle('ab'));
 $$('.ln a').forEach(a => a.onclick = () => { $('#nav').classList.remove('ab'); $('#men').setAttribute('aria-expanded', false); });
 
-/* portada: una sola linea, trazo suave en belleza y onda de voz en media */
+/* portada: una sola linea, trazo suave en belleza y borde modelado a mano en la artesania */
 (() => {
   const top = $('#top'), hm = $('#hm'), fg = $('#fg'), fd = $('#fd'), cv = $('#on'), c = cv.getContext('2d');
   let W, H, D, ver, p = .5, tp = .5, m = .5, tm = .5, mx = 0, sx = 0, act = false;
@@ -23,10 +25,10 @@ $$('.ln a').forEach(a => a.onclick = () => { $('#nav').classList.remove('ab'); $
   function linea(t) {
     const P = [], L = ver ? W : H, B = p * (ver ? H : W), k = ver ? .62 : 1;
     for (let i = 0; i <= N; i++) {
-      const s = i / N, q = Math.max(0, Math.min(1, (s - .3) / .45)), g = q * q * (3 - 2 * q);
-      const cal = (30 * Math.sin(s * 3.3 + t * .55) + 12 * Math.sin(s * 6.1 - t * .4)) * (1 - .55 * g);
-      const voz = (.45 + .55 * Math.abs(Math.sin(t * 1.9 + s * 7))) * (Math.sin(s * 116 + t * 8) * .55 + Math.sin(s * 71 - t * 6) * .3 + Math.sin(s * 173 + t * 12) * .2);
-      const o = B + (cal + voz * g * (13 + 34 * m)) * k;
+      const s = i / N, q = Math.max(0, Math.min(1, (s - .3) / .4)), g = q * q * (3 - 2 * q);
+      const cal = (30 * Math.sin(s * 3.3 + t * .55) + 12 * Math.sin(s * 6.1 - t * .4)) * (1 - .35 * g);
+      const bar = Math.sin(s * 19 + t * .5) * .5 + Math.sin(s * 37 - t * .35) * .3 + Math.sin(s * 83 + 1.3) * .14 + Math.sin(s * 151 + 4) * .1 + Math.abs(Math.sin(s * 27 + .6 + t * .2)) * .35;
+      const o = B + (cal + bar * g * (15 + 14 * m)) * k;
       P.push(ver ? [s * L, o] : [o, s * L]);
     }
     return P;
@@ -36,15 +38,16 @@ $$('.ln a').forEach(a => a.onclick = () => { $('#nav').classList.remove('ab'); $
     let d = 'M' + P.map(a => a[0].toFixed(1) + ' ' + a[1].toFixed(1)).join('L') + (ver ? `L${W} ${H}L0 ${H}Z` : `L${W} ${H}L${W} 0Z`);
     hm.style.clipPath = `path("${d}")`;
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H);
-    const G = ver ? c.createLinearGradient(0, 0, W, 0) : c.createLinearGradient(0, 0, 0, H); G.addColorStop(0, '#fff0c2'); G.addColorStop(.38, '#e2bd62'); G.addColorStop(.66, '#ff4a2e'); G.addColorStop(1, '#ff1820');
+    const G = ver ? c.createLinearGradient(0, 0, W, 0) : c.createLinearGradient(0, 0, 0, H); G.addColorStop(0, '#fff0c2'); G.addColorStop(.38, '#e2bd62'); G.addColorStop(.66, '#ffa24a'); G.addColorStop(1, '#e8692c');
     c.lineJoin = 'round'; c.strokeStyle = G;
     for (const [w, a] of [[15, .16], [7, .3], [2.6, 1]]) { c.lineWidth = w; c.globalAlpha = a; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }
     c.globalAlpha = 1; sx += (mx - sx) * .06;
-    if (ver) { const h = H * .56, w = h * 960 / 1260; fg.style.transform = `translate(${W - w + 22}px,${(p - .5) * H * .5}px)`; const f = H * .54 * 1378 / 709; fd.style.transform = `translate(${W * .53 - f * .495}px,${(p - .5) * H * .25}px)`; }
-    else { const h = H * .97, w = h * 960 / 1260; fg.style.transform = `translate(${p * W - w + 44 - sx * 16}px,0) scale(${1 + (1 - m) * .02})`; const f = H * 1378 / 709, x = (p + 1) / 2 * W - W * .055 - f * .495; fd.style.transform = `translate(${Math.min(p * W - 70, Math.max(W - f, x)) + sx * 18}px,0)`; }
+    if (ver) { const h = H * .56, w = h * 960 / 1260; fg.style.transform = `translate(${W - w + 22}px,${(p - .5) * H * .5}px)`; const h2 = H * .46, f = h2 * 960 / 1269; fd.style.width = f + 'px'; fd.style.transform = `translate(${W - f * .97}px,${H * .975 - h2 + (p - .5) * H * .5}px)`; }
+    else { const h = H * .97, w = h * 960 / 1260; fg.style.transform = `translate(${p * W - w + 44 - sx * 16}px,0) scale(${1 + (1 - m) * .02})`; const h2 = H * .93, f = h2 * 960 / 1269, L = p * W + 30, R = W - Math.max(300, W * .24); fd.style.width = f + 'px'; fd.style.transform = `translate(${Math.max(L, (L + R - f) / 2) + sx * 16}px,${H * .955 - h2}px)`; }
+    fd.style.setProperty('--l', (llama(ms) * (.6 + .4 * m)).toFixed(3));
   }
   med(); const v = visto(top);
-  if (quieto) { pinta(0); fg.onload = fd.onload = () => pinta(0); return; }
+  if (quieto) { pinta(0); fg.onload = () => pinta(0); return; }
   (function lp(ms) { requestAnimationFrame(lp); if (!v() || document.hidden) return; const a = act ? 0 : .018 * Math.sin(ms / 1900); p += (tp + a - p) * .07; m += (tm - m) * .07; pinta(ms); })(0);
 })();
 
@@ -118,39 +121,58 @@ $('#ho').onchange = cita; $('#nm').oninput = cita; cita();
 })();
 
 /* productos */
-const PD = [['Jabón para manchas', 'Cúrcuma, polvo de manzanilla, polvo cojiko y aceite de rosa mosqueta.', 'jabon', 300], ['Crema de carbón activado', 'Con carbón activado, coco y vitamina E.', 'carbon'], ['Exfoliante de lavanda', 'Relajante y calmante, retira las impurezas.', 'lavanda'], ['Crema facial', 'Con aceite de caléndula, aloe vera y miel.', 'facial'], ['Crema para manchas', 'Con vitamina E, aceite de coco y cúrcuma.', 'manchas'], ['Crema blanqueadora', 'Con colágeno, cítricos, polvo de arroz y alfa arbutina.', 'aclara'], ['Aceite corporal para masajes', 'Para masajes o después de la ducha.', 'aceite'], ['Jabón blanqueador', 'Para el rostro y el cuerpo.', 'petalos'], ['Shampoo y acondicionador', 'Shampoo hidratante y acondicionador de sellado final.', 'cabello']], ca = PD.map(() => 0);
-function prod() {
-  $('#es').innerHTML = PD.map((p, i) => `<article class="pd"><img src="img/p-${p[2]}.webp" width="512" height="742" loading="lazy" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p><div class="pz" data-z="${i}"></div></article>`).join(''); PD.forEach((_, i) => pz(i)); ped();
+const PD = [['Jabón para manchas', 'Cúrcuma, polvo de manzanilla, polvo cojiko y aceite de rosa mosqueta.', 'jabon', 300], ['Crema de carbón activado', 'Con carbón activado, coco y vitamina E.', 'carbon'], ['Exfoliante de lavanda', 'Relajante y calmante, retira las impurezas.', 'lavanda'], ['Crema facial', 'Con aceite de caléndula, aloe vera y miel.', 'facial'], ['Crema para manchas', 'Con vitamina E, aceite de coco y cúrcuma.', 'manchas'], ['Crema blanqueadora', 'Con colágeno, cítricos, polvo de arroz y alfa arbutina.', 'aclara'], ['Aceite corporal para masajes', 'Para masajes o después de la ducha.', 'aceite'], ['Jabón blanqueador', 'Para el rostro y el cuerpo.', 'petalos'], ['Shampoo y acondicionador', 'Shampoo hidratante y acondicionador de sellado final.', 'cabello']];
+function tienda(o) {
+  const L = o.lista, ca = L.map(() => 0), E = $(o.en); let ver = 'Todo';
+  const pz = i => { const z = E.querySelector(`[data-z="${i}"]`); if (z) z.innerHTML = `<span>${L[i][3] ? rd(L[i][3]) : 'Consultar'}</span>` + (ca[i] ? `<div class="cn"><button data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><b>${ca[i]}</b><button data-q="1" data-i="${i}" aria-label="Agregar uno">+</button></div>` : `<button class="mas" data-q="1" data-i="${i}" aria-label="Agregar ${L[i][0]}">Agregar</button>`); };
+  const ped = () => { const n = ca.reduce((a, b) => a + b, 0); $(o.nota).textContent = n ? `${n} ${n === 1 ? o.uno : o.uno + 's'} en tu pedido` : o.vacio; $(o.boton).href = wa(o.num, n ? o.pide + '\n' + L.map((p, i) => ca[i] ? `${ca[i]} x ${p[0]}` : '').filter(Boolean).join('\n') + '\n¿Me confirma precio y entrega?' : o.info); };
+  const lista = () => { E.innerHTML = L.map((p, i) => ver === 'Todo' || p[4] === ver ? `<article class="pd"><img src="img/${o.pre}${p[2]}.webp" width="512" height="742" loading="lazy" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p><div class="pz" data-z="${i}"></div></article>` : '').join(''); L.forEach((_, i) => pz(i)); E.scrollLeft = 0; };
+  E.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; ca[i] = Math.max(0, ca[i] + +b.dataset.q); pz(i); ped(); (E.querySelector(`[data-z="${i}"] [data-q="${b.dataset.q}"]`) || E.querySelector(`[data-z="${i}"] button`)).focus({ preventScroll: true }); });
+  if (o.filtro) { const C = ['Todo', ...new Set(L.map(p => p[4]))], f = $(o.filtro), pf = () => f.innerHTML = C.map(c => `<button data-c="${c}" aria-pressed="${c === ver}">${c}</button>`).join(''); pf(); f.onclick = e => { const b = e.target.closest('button'); if (!b) return; ver = b.dataset.c; pf(); lista(); f.querySelector(`[data-c="${ver}"]`).focus({ preventScroll: true }); }; }
+  lista(); ped();
 }
-function pz(i) { $(`[data-z="${i}"]`).innerHTML = `<span>${PD[i][3] ? rd(PD[i][3]) : 'Consultar'}</span>` + (ca[i] ? `<div class="cn"><button data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><b>${ca[i]}</b><button data-q="1" data-i="${i}" aria-label="Agregar uno">+</button></div>` : `<button class="mas" data-q="1" data-i="${i}" aria-label="Agregar ${PD[i][0]}">Agregar</button>`); }
-function ped() { const n = ca.reduce((a, b) => a + b, 0); $('#pn').textContent = n ? `${n} ${n === 1 ? 'producto' : 'productos'} en tu pedido` : 'Agrega productos y mándalos en un solo mensaje.'; $('#wp').href = wa('8096035964', n ? 'Hola Angela, quiero pedir estos productos AA:\n' + PD.map((p, i) => ca[i] ? `${ca[i]} x ${p[0]}` : '').filter(Boolean).join('\n') + '\n¿Me confirma precio y entrega?' : 'Hola Angela, quiero información de sus productos AA.'); }
-$('#es').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; ca[i] = Math.max(0, ca[i] + +b.dataset.q); pz(i); ped(); ($(`[data-z="${i}"] [data-q="${b.dataset.q}"]`) || $(`[data-z="${i}"] button`)).focus({ preventScroll: true }); }); prod();
+tienda({ en: '#es', lista: PD, pre: 'p-', nota: '#pn', boton: '#wp', num: '8096035964', uno: 'producto', vacio: 'Agrega productos y mándalos en un solo mensaje.', pide: 'Hola Angela, quiero pedir estos productos AA:', info: 'Hola Angela, quiero información de sus productos AA.' });
 
 /* linea de fondo */
 (() => {
   const cv = $('#ln'), c = cv.getContext('2d'), v = visto(cv); let W, H; const med = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W; cv.height = H; }; med(); addEventListener('resize', med);
-  function f(ms) { const t = ms / 1000; c.clearRect(0, 0, W, H); const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#e2bd62'); g.addColorStop(.55, '#ff6a3a'); g.addColorStop(1, '#ff1820'); c.strokeStyle = g; for (let j = 0; j < 4; j++) { c.globalAlpha = .5 - j * .11; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= W; x += 3) { const s = x / W, q = Math.max(0, (s - .4) / .6), y = H * .3 + j * 10 + Math.sin(s * 4 + t * .6 + j * .3) * H * .12 * (1 - q * .7) + q * H * .13 * Math.sin(s * 88 + t * 7 + j) * Math.abs(Math.sin(s * 9 - t * 1.6)); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }
+  function f(ms) { const t = ms / 1000; c.clearRect(0, 0, W, H); const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#e2bd62'); g.addColorStop(.55, '#ffa24a'); g.addColorStop(1, '#e8692c'); c.strokeStyle = g; for (let j = 0; j < 4; j++) { c.globalAlpha = .5 - j * .11; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= W; x += 3) { const s = x / W, q = Math.max(0, (s - .4) / .6), y = H * .3 + j * 10 + Math.sin(s * 4 + t * .6 + j * .3) * H * .12 * (1 - q * .7) + q * H * .1 * (Math.sin(s * 26 + t * .7 + j * .5) * .6 + Math.sin(s * 61 - t * .5) * .3); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }
   if (quieto) return f(0); (function lp(ms) { requestAnimationFrame(lp); if (v() && !document.hidden) f(ms); })(0);
 })();
 
-/* programas */
-const PG = [
-  ['Entre Líneas', 'entre', '#02293a', 736, '91H1KAhYTU0?list=PLPOBVDDy_SQgr2TOBAf7NcDdsZrcS8HCU', 'Las noticias y los temas del país, con Angela Almonte y llamadas en vivo.'],
-  ['FaránduShow', 'farandu', '#fff', 161, 'Th0HkS06qiQ?list=PLPOBVDDy_SQiYHXEXM33cx5LJb0qtjZP4', 'Farándula, artistas y espectáculos.'],
-  ['Ley y Desorden', 'ley', '#02293a', 82, 'mSlneAh3izk?list=PLPOBVDDy_SQgnbjEh8T90up_RoAY2hg74', 'La ley explicada con casos de actualidad, con Melivet Carrasco.'],
-  ['Cocinando con Angela', 'cocina', '#fff', 18, '9tfABSsxUlo?list=PLSAAwlwmXEp4', 'Recetas para hacer en casa.'],
-  ['Belleza y Salud', 'salud', '#000', 9, 'yloEqdyCw00?list=PLSXRX2klCBE0', 'Estética, bienestar y salud.']
-]; let pg = 0;
-$('#pg').innerHTML = PG.map((p, i) => `<button data-g="${i}"><img src="img/g-${p[1]}.webp" width="318" height="318" loading="lazy" alt=""><b>${p[0]}</b><small>${p[3]} episodios</small></button>`).join('');
-const cinta = t => $$('#tk span').forEach(s => s.textContent = t);
-function pone(i) { pg = i; const p = PG[i]; $('#pa').style.background = p[2]; $('#pa').innerHTML = `<img src="img/g-${p[1]}.webp" alt=""><div class="ep" style="color:${p[2] === '#fff' ? '#1c0708' : '#fff'}">${p[3]}<small>episodios</small></div>`; $$('#pg button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('#pd').textContent = p[5]; $('#vt').textContent = p[0]; cinta(`${p[0].toUpperCase()}: ${p[5].toUpperCase()} LLAMA EN VIVO POR WHATSAPP 849-494-4095.`); }
-$('#pg').onclick = e => { const b = e.target.closest('button'); if (b) pone(+b.dataset.g); };
-$('#vp').onclick = () => { const p = PG[pg]; $('#dt').textContent = p[0]; $('#dv').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p[4]}&autoplay=1&rel=0" title="${p[0]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; $('#dg').showModal(); };
-$('#dg').addEventListener('close', () => { if (!$('#dg').open) $('#dv').innerHTML = ''; }); $('#dx').onclick = () => $('#dg').close(); $('#dg').onclick = e => { if (e.target === $('#dg')) $('#dg').close(); };
-function anuncio() {
-  const n = $('#ng').value.trim(); $('#wa').href = wa('8096035964', `Hola Angela, ${n ? 'soy de ' + n + ' y ' : ''}quiero información para anunciar mi negocio en sus programas.`);
-  if (!n) { pone(pg); $('#ay').textContent = ''; return; }
-  $('#pa').style.background = 'radial-gradient(circle at 50% 30%,#ff2a30,#6d0207)'; $('#pa').innerHTML = `<div class="an"><small>Este programa llega gracias a</small>${esc(n)}</div>`; $('#vt').textContent = 'Tu anuncio'; cinta(`ESTE PROGRAMA LLEGA GRACIAS A ${n.toUpperCase()}.`); $('#ay').innerHTML = 'Ya está en la pantalla. <a href="#et">Míralo en el estudio</a>';
-}
-$('#ng').oninput = anuncio; $('#ng').onchange = () => { if ($('#ng').value.trim()) $('#et').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' }); };
-pone(0); anuncio();
+/* artesania */
+tienda({ en: '#e2', filtro: '#fl', pre: 'a-', nota: '#n2', boton: '#w2', num: '8496313554', uno: 'pieza', vacio: 'Agrega las piezas que te gusten y pídelas en un solo mensaje.', pide: 'Hola Angela, quiero pedir estas piezas de Artesanía Colonial RD:', info: 'Hola Angela, quiero información de las piezas de Artesanía Colonial RD.', lista: [
+  ['Portavelón dorado', 'Borde irregular y acabado dorado, para velón grueso.', 'dorado', 0, 'Portavelones'],
+  ['Tarro rojo y dorado', 'Pliegues altos pintados en rojo con dorado.', 'rojo', 0, 'Tarros'],
+  ['Cuadro de mariposa', 'Redondo, en tonos turquesa, con la mariposa en relieve.', 'mariposa', 0, 'Minicuadros'],
+  ['Tarro con textura', 'Blanco, listo para tu planta.', 'piedras', 0, 'Tarros'],
+  ['Minicuadro con florero', 'Pintado a mano, con florero dorado y flores.', 'violeta', 0, 'Minicuadros'],
+  ['Tarro grande blanco', 'Para una planta grande en la entrada o el balcón.', 'planta', 0, 'Tarros'],
+  ['Tarro de pliegues', 'Conserva la textura de la tela.', 'pliegues', 0, 'Tarros'],
+  ['Tarro para flores', 'Abierto como un pañuelo, con bordes suaves.', 'flores', 0, 'Tarros'],
+  ['Tarro rosado', 'Pequeño, para suculentas.', 'rosado', 0, 'Tarros']
+] });
+$('#wg').href = wa('8496313554', 'Hola Angela, quiero un regalo hecho a mano de Artesanía Colonial RD. ¿Me ayuda a escoger?');
+
+/* vela que se enciende */
+(() => {
+  const v = $('#vl'), b = $('#vb'), en = visto(v); let on = false, f = 0;
+  b.onclick = () => { on = !on; v.classList.toggle('si', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Apagar la vela' : 'Encender la vela'; if (quieto) v.style.setProperty('--f', on ? .7 : 0); };
+  if (!quieto) (function lp(ms) { requestAnimationFrame(lp); if (!en() && f < .01) return; f += ((on ? 1 : 0) - f) * .05; v.style.setProperty('--f', (f * llama(ms)).toFixed(3)); })(0);
+})();
+
+/* color del tarro: cambia la pintura y deja las sombras de la foto */
+(() => {
+  const CO = [['Blanco', 0], ['Dorado', ['#2e1a04', '#8a5a14', '#d3a03c', '#ffeeb8']], ['Rojo y dorado', ['#260402', '#8f1510', '#b8281a', '#f0c76a']], ['Terracota', ['#43180b', '#a94c2a', '#d9835a', '#f8c9a8']], ['Rosado', ['#5b2f30', '#c98882', '#ecbcb3', '#fdebe5']], ['Turquesa', ['#07302f', '#1f827b', '#62bfb3', '#def6ee']], ['Negro', ['#050505', '#232020', '#4a4543', '#a39c95']]];
+  const cv = $('#tr'), c = cv.getContext('2d', { willReadFrequently: true }), im = new Image(); let base, act, de, n = 1, raf = 0;
+  const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  let p5 = 90, p98 = 235; const tono = i => { const d = base.data, o = new Uint8ClampedArray(d), r = CO[i][1]; if (!r) return o; const R = r.map(hx), T = []; for (let k = 0; k < 256; k++) { const x = Math.pow(Math.max(0, Math.min(1, (k - p5) / (p98 - p5))), 1.25) * 3, a = Math.min(2, Math.floor(x)), u = x - a; T.push([0, 1, 2].map(q => R[a][q] + (R[a + 1][q] - R[a][q]) * u)); } for (let k = 0; k < d.length; k += 4) { const t = T[Math.round(d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11)]; o[k] = t[0]; o[k + 1] = t[1]; o[k + 2] = t[2]; } return o; };
+  $('#cl').innerHTML = CO.map((x, i) => `<button data-c="${i}"><i style="background:${x[1] ? `linear-gradient(135deg,${x[1][3]},${x[1][1]} 55%,${x[1][0]})` : 'linear-gradient(135deg,#fff,#cfc9c4)'}"></i>${x[0]}</button>`).join('');
+  function pon(i) {
+    $$('#cl button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('#wt').href = wa('8496313554', `Hola Angela, me gusta el tarro de pliegues en color ${CO[i][0].toLowerCase()}. ¿Me lo puede hacer así?`); if (!base) return;
+    de = act || base.data; const a = tono(i), W = cv.width, H = cv.height, out = c.createImageData(W, H), t0 = performance.now(); act = a; cancelAnimationFrame(raf);
+    (function f(ms) { const z = quieto ? 1 : Math.min(1, (ms - t0) / 800), b = H * (1.15 - z * 1.3); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4, g = b + Math.sin(x * .035) * 14 + Math.sin(x * .11) * 5, u = Math.max(0, Math.min(1, (y - g) / 40)); for (let q = 0; q < 3; q++) out.data[k + q] = de[k + q] + (a[k + q] - de[k + q]) * u; out.data[k + 3] = a[k + 3]; } c.putImageData(out, 0, 0); if (z < 1) raf = requestAnimationFrame(f); })(t0);
+  }
+  $('#cl').onclick = e => { const b = e.target.closest('button'); if (b) pon(+b.dataset.c); };
+  pon(1); im.onload = () => { c.drawImage(im, 0, 0, cv.width, cv.height); base = c.getImageData(0, 0, cv.width, cv.height); { const Q = [], d = base.data; for (let k = 0; k < d.length; k += 28) if (d[k + 3] > 240) Q.push(d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11); Q.sort((a, b) => a - b); p5 = Q[Math.floor(Q.length * .04)]; p98 = Q[Math.floor(Q.length * .985)]; } let ya = false; visto(cv, () => { if (!ya) { ya = true; pon(1); } }); }; im.src = 'img/tarro.webp';
+})();
