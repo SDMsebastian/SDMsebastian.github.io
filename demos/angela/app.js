@@ -56,12 +56,12 @@ const SV = [
   ['Cejas', 'Micropigmentación, incluye retoque.', 5000, 'ceja'],
   ['Labios', 'Micropigmentación de labios.', 3000, 'resultado'],
   ['Línea de ojos', 'Arriba y abajo.', 2000, 'visagismo'],
-  ['Limpieza facial', 'Extracción, alta frecuencia y mascarilla de colágeno.', 1000, 'mascarilla'],
+  ['Limpieza facial', 'Extracción, alta frecuencia y mascarilla de colágeno.', 0, 'mascarilla'],
   ['Microdermoabrasión o Dermapen', 'Para renovar la textura de la piel.', 1500, 'facial'],
   ['Tintado de cejas y pestañas', 'Angela te da el precio.', 0, 'resultado']
-], el = new Set([3]), rd = n => 'RD$' + n.toLocaleString('en-US');
+], el = new Set([0]), rd = n => 'RD$' + n.toLocaleString('en-US');
 const fotos = [...new Set(SV.map(s => s[3]))]; $('#fo').innerHTML = fotos.map(f => `<img data-f="${f}" src="img/${f}.webp" width="640" height="742" loading="lazy" alt="">`).join('');
-const foto = f => $$('#fo img').forEach(i => i.classList.toggle('on', i.dataset.f === f)); foto('mascarilla');
+const foto = f => $$('#fo img').forEach(i => i.classList.toggle('on', i.dataset.f === f)); foto('ceja');
 $('#sv').innerHTML = SV.map((s, i) => `<li><button data-i="${i}" aria-pressed="false"><i><svg viewBox="0 0 16 16"><path d="M3 8.500 6.500 12 13 4.500"/></svg></i><b>${s[0]}</b><em>${s[2] ? rd(s[2]) : 'Consultar'}</em><small>${s[1]}</small></button></li>`).join('');
 const dias = []; { const d = new Date(); if (d.getHours() >= 18) d.setDate(d.getDate() + 1); while (dias.length < 6) { if (d.getDay() && !['0-1','11-25'].includes(d.getMonth() + '-' + d.getDate())) dias.push(new Date(d)); d.setDate(d.getDate() + 1); } }
 let dia = 0; const fd = (d, o) => d.toLocaleDateString('es-DO', o);
@@ -70,7 +70,7 @@ function cita() {
   $$('#sv button').forEach((b, i) => b.setAttribute('aria-pressed', el.has(i)));
   const L = [...el].sort().map(i => SV[i]), T = L.reduce((a, s) => a + s[2], 0), c = L.some(s => !s[2]);
   $('#el').innerHTML = L.length ? L.map(s => `<li><span>${s[0]}</span><span>${s[2] ? rd(s[2]) : 'Consultar'}</span></li>`).join('') : '<li>Marca al menos un servicio de la lista.</li>';
-  $('#tt').textContent = rd(T) + (c && T ? ' +' : '');
+  $('#tt').textContent = c && !T ? 'Consultar' : rd(T) + (c ? ' +' : '');
   $('#di').innerHTML = dias.map((d, i) => `<button data-d="${i}" aria-pressed="${i === dia}" aria-label="${fd(d, { weekday: 'long', day: 'numeric', month: 'long' })}">${fd(d, { weekday: 'short' }).replace('.', '')}<b>${d.getDate()}</b></button>`).join('');
   const n = $('#nm').value.trim();
   $('#wc').href = wa('8496313554', `Hola Angela${n ? ', soy ' + n : ''}. Quiero una cita en Belleza Infinita.\n${L.map(s => s[0] + (s[2] ? ': ' + rd(s[2]) : ': consultar precio')).join('\n') || 'Quiero que me orienten con los servicios.'}\n${fd(dias[dia], { weekday: 'long', day: 'numeric', month: 'long' })}, ${$('#ho').value}`);
@@ -123,12 +123,13 @@ $('#ho').onchange = cita; $('#nm').oninput = cita; cita();
 /* productos */
 const PD = [['Jabón para manchas', 'Cúrcuma, polvo de manzanilla, polvo cojiko y aceite de rosa mosqueta.', 'jabon', 300], ['Crema de carbón activado', 'Con carbón activado, coco y vitamina E.', 'carbon'], ['Exfoliante de lavanda', 'Relajante y calmante, retira las impurezas.', 'lavanda'], ['Crema facial', 'Con aceite de caléndula, aloe vera y miel.', 'facial'], ['Crema para manchas', 'Con vitamina E, aceite de coco y cúrcuma.', 'manchas'], ['Crema blanqueadora', 'Con colágeno, cítricos, polvo de arroz y alfa arbutina.', 'aclara'], ['Aceite corporal para masajes', 'Para masajes o después de la ducha.', 'aceite'], ['Jabón blanqueador', 'Para el rostro y el cuerpo.', 'petalos'], ['Shampoo y acondicionador', 'Shampoo hidratante y acondicionador de sellado final.', 'cabello']];
 function tienda(o) {
-  const L = o.lista, ca = L.map(() => 0), E = $(o.en); let ver = 'Todo';
+  const L = o.lista, ca = L.map(() => 0), E = $(o.en); let ver = 'Todo', mayor = false;
   const pz = i => { const z = E.querySelector(`[data-z="${i}"]`); if (z) z.innerHTML = `<span>${L[i][3] ? rd(L[i][3]) : 'Consultar'}</span>` + (ca[i] ? `<div class="cn"><button data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><b>${ca[i]}</b><button data-q="1" data-i="${i}" aria-label="Agregar uno">+</button></div>` : `<button class="mas" data-q="1" data-i="${i}" aria-label="Agregar ${L[i][0]}">Agregar</button>`); };
-  const ped = () => { const n = ca.reduce((a, b) => a + b, 0); $(o.nota).textContent = n ? `${n} ${n === 1 ? o.uno : o.uno + 's'} en tu pedido` : o.vacio; $(o.boton).href = wa(o.num, n ? o.pide + '\n' + L.map((p, i) => ca[i] ? `${ca[i]} x ${p[0]}` : '').filter(Boolean).join('\n') + '\n¿Me confirma precio y entrega?' : o.info); };
+  const ped = () => { const n = ca.reduce((a, b) => a + b, 0); $(o.nota).textContent = n ? `${n} ${n === 1 ? o.uno : o.uno + 's'} en tu pedido` : o.vacio; $(o.boton).href = wa(o.num, n ? (mayor ? o.pideM : o.pide) + '\n' + L.map((p, i) => ca[i] ? `${ca[i]} x ${p[0]}` : '').filter(Boolean).join('\n') + (mayor ? '\n¿Me confirma precio al por mayor y cantidad mínima?' : '\n¿Me confirma precio y entrega?') : mayor ? o.infoM : o.info); };
   const lista = () => { E.innerHTML = L.map((p, i) => ver === 'Todo' || p[4] === ver ? `<article class="pd"><img src="img/${o.pre}${p[2]}.webp" width="512" height="742" loading="lazy" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p><div class="pz" data-z="${i}"></div></article>` : '').join(''); L.forEach((_, i) => pz(i)); E.scrollLeft = 0; };
   E.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; ca[i] = Math.max(0, ca[i] + +b.dataset.q); pz(i); ped(); (E.querySelector(`[data-z="${i}"] [data-q="${b.dataset.q}"]`) || E.querySelector(`[data-z="${i}"] button`)).focus({ preventScroll: true }); });
   if (o.filtro) { const C = ['Todo', ...new Set(L.map(p => p[4]))], f = $(o.filtro), pf = () => f.innerHTML = C.map(c => `<button data-c="${c}" aria-pressed="${c === ver}">${c}</button>`).join(''); pf(); f.onclick = e => { const b = e.target.closest('button'); if (!b) return; ver = b.dataset.c; pf(); lista(); f.querySelector(`[data-c="${ver}"]`).focus({ preventScroll: true }); }; }
+  if (o.venta) $(o.venta).onclick = e => { const b = e.target.closest('button'); if (!b) return; mayor = b.dataset.v === '1'; $$(o.venta + ' button').forEach(x => x.setAttribute('aria-pressed', x === b)); ped(); };
   lista(); ped();
 }
 tienda({ en: '#es', lista: PD, pre: 'p-', nota: '#pn', boton: '#wp', num: '8096035964', uno: 'producto', vacio: 'Agrega productos y mándalos en un solo mensaje.', pide: 'Hola Angela, quiero pedir estos productos AA:', info: 'Hola Angela, quiero información de sus productos AA.' });
@@ -141,7 +142,7 @@ tienda({ en: '#es', lista: PD, pre: 'p-', nota: '#pn', boton: '#wp', num: '80960
 })();
 
 /* artesania */
-tienda({ en: '#e2', filtro: '#fl', pre: 'a-', nota: '#n2', boton: '#w2', num: '8496313554', uno: 'pieza', vacio: 'Agrega las piezas que te gusten y pídelas en un solo mensaje.', pide: 'Hola Angela, quiero pedir estas piezas de Artesanía Colonial RD:', info: 'Hola Angela, quiero información de las piezas de Artesanía Colonial RD.', lista: [
+tienda({ en: '#e2', filtro: '#fl', pre: 'a-', nota: '#n2', boton: '#w2', num: '8496313554', uno: 'pieza', vacio: 'Agrega las piezas que te gusten y pídelas en un solo mensaje.', pide: 'Hola Angela, quiero pedir estas piezas de Artesanía Colonial RD:', info: 'Hola Angela, quiero información de las piezas de Artesanía Colonial RD.', venta: '#vt', pideM: 'Hola Angela, quiero comprar al por mayor estas piezas de Artesanía Colonial RD:', infoM: 'Hola Angela, quiero información para comprar al por mayor en Artesanía Colonial RD.', lista: [
   ['Portavelón dorado', 'Borde irregular y acabado dorado, para velón grueso.', 'dorado', 0, 'Portavelones'],
   ['Tarro rojo y dorado', 'Pliegues altos pintados en rojo con dorado.', 'rojo', 0, 'Tarros'],
   ['Cuadro de mariposa', 'Redondo, en tonos turquesa, con la mariposa en relieve.', 'mariposa', 0, 'Minicuadros'],
@@ -176,3 +177,13 @@ $('#wg').href = wa('8496313554', 'Hola Angela, quiero un regalo hecho a mano de 
   $('#cl').onclick = e => { const b = e.target.closest('button'); if (b) pon(+b.dataset.c); };
   pon(1); im.onload = () => { c.drawImage(im, 0, 0, cv.width, cv.height); base = c.getImageData(0, 0, cv.width, cv.height); { const Q = [], d = base.data; for (let k = 0; k < d.length; k += 28) if (d[k + 3] > 240) Q.push(d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11); Q.sort((a, b) => a - b); p5 = Q[Math.floor(Q.length * .04)]; p98 = Q[Math.floor(Q.length * .985)]; } let ya = false; visto(cv, () => { if (!ya) { ya = true; pon(cual); } }); }; im.src = 'img/tarro.webp';
 })();
+
+/* canal digital */
+$('#pg').innerHTML = [
+  ['Entre Líneas', 'entre', 'PLPOBVDDy_SQgr2TOBAf7NcDdsZrcS8HCU'],
+  ['FaránduShow', 'farandu', 'PLPOBVDDy_SQiYHXEXM33cx5LJb0qtjZP4'],
+  ['Ley y Desorden', 'ley', 'PLPOBVDDy_SQgnbjEh8T90up_RoAY2hg74'],
+  ['Cocinando con Angela', 'cocina', 'PLSAAwlwmXEp4'],
+  ['Belleza y Salud', 'salud', 'PLSXRX2klCBE0']
+].map(p => `<a href="https://www.youtube.com/playlist?list=${p[2]}" target="_blank" rel="noopener"><img src="img/g-${p[1]}.webp" width="318" height="318" loading="lazy" alt=""><b>${p[0]}</b></a>`).join('');
+$('#wa').href = wa('8096035964', 'Hola Angela, quiero información para anunciar mi negocio en su canal digital.');

@@ -80,21 +80,28 @@ nav .b{min-height:42px;padding:0 20px;font-size:15.5px}#men{display:none;width:4
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(40px,4.6vw,68px) var(--pad) 18px}.fl button{min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid rgba(255,255,255,.45);font-weight:600}.fl button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#251a00}
 .mg .es{scrollbar-color:var(--or) #38220f}.mg .pd p{color:#e6d6c0}.mg .mas{background:var(--or);color:#251a00}.mg .cn{background:#fff;color:#1d1108}.mg .pe{background:var(--ro)}
 .rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(36px,4vw,60px);border-radius:16px;overflow:hidden;background:var(--or);color:#251a00}.rg img{width:100%;height:100%;min-height:300px;max-height:430px;object-fit:cover}.rg div{padding:clamp(26px,4vw,60px);align-self:center}.rg p{font-size:19px;margin:12px 0 22px;max-width:36ch}.rg .b{background:#251a00;color:#fff}
+/* canal */
+.ca{background:#120506;color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}.ca .im{align-self:stretch;min-height:460px;background:url(img/voz.webp) 48% 50%/cover}.ca .ct{padding:clamp(44px,5vw,80px) var(--pad) clamp(44px,5vw,80px) clamp(24px,3.6vw,60px)}.ca p{font-size:18px;margin:14px 0 22px;color:#f0d9d6;max-width:44ch}
+#pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}#pg a{text-decoration:none;font-size:15px;line-height:1.25}#pg img{width:100%;border-radius:12px;margin-bottom:8px;background:#000;transition:transform .25s}#pg a:hover img{transform:translateY(-4px)}#pg b{font-weight:600}
+.ca .bs{display:flex;flex-wrap:wrap;gap:12px}.ca .br{background:#c4161c}.ca .br:hover{background:#e0262c}
+.vt{display:inline-flex;gap:4px;background:var(--rm);border-radius:27px;padding:4px;margin:0 var(--pad) 18px}.vt button{min-height:46px;padding:0 22px;border-radius:23px;font-weight:600}.vt button[aria-pressed=true]{background:#fff;color:#1d1108}
 /* contacto */
 .co{display:grid;grid-template-columns:1.1fr 1fr 1fr}.co>*{padding:clamp(40px,5vw,76px) clamp(20px,3.6vw,60px)}.co .cf{padding:0;min-height:420px;background:url(img/cabina.webp) center 60%/cover}.co h3{font:400 30px/1.1 Mar,serif;margin-bottom:16px}.co .c1{background:var(--es);color:#fff}.co .c2{background:var(--rm);color:#fff}.co p{margin-bottom:14px;font-size:17.5px}.co .l a{display:block;padding:7px 0;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--or)}.co .c2 .l a{text-decoration-color:var(--ro)}
 footer{background:var(--ep);color:#cfe2db;text-align:center;padding:26px 20px 30px;font-size:15px}
-@media(max-width:1100px){nav .ln{position:fixed;inset:66px 0 auto;background:var(--ep);flex-direction:column;gap:0;padding:8px var(--pad) 22px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.4)}nav.ab .ln{display:flex}nav .ln a{padding:14px 0;font-size:19px;border-bottom:1px solid rgba(255,255,255,.16)}#men{display:block}.ci{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}.fo{display:none}.du{grid-template-columns:minmax(0,1fr)}.co{grid-template-columns:1fr 1fr}.co .cf{grid-column:1/-1;min-height:300px}}
+@media(max-width:1100px){nav .ln{position:fixed;inset:66px 0 auto;background:var(--ep);flex-direction:column;gap:0;padding:8px var(--pad) 22px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.4)}nav.ab .ln{display:flex}nav .ln a{padding:14px 0;font-size:19px;border-bottom:1px solid rgba(255,255,255,.16)}#men{display:block}.ci{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}.fo{display:none}.du,.ca{grid-template-columns:minmax(0,1fr)}.ca .im{min-height:0;aspect-ratio:1378/709}.ca .ct{padding-left:var(--pad)}.co{grid-template-columns:1fr 1fr}.co .cf{grid-column:1/-1;min-height:300px}}
 @media(max-width:760px){body{font-size:16.5px}nav{gap:12px}nav .mk{font-size:21px}nav .b{padding:0 16px;font-size:15px}
 .top{height:calc(100svh - 123px);min-height:560px;max-height:820px}.hb img.fg{height:56%;bottom:auto;top:0}.hb::after{background:linear-gradient(90deg,rgba(6,34,31,.8),rgba(6,34,31,.25) 60%,transparent)}
 .tb{top:22px;bottom:auto;width:48vw}.tb img{width:45vw;margin-bottom:12px}.tx p{font-size:16.5px;margin-bottom:14px}.tm{width:auto;left:var(--pad);right:var(--pad);bottom:24px;text-align:left}.tm img{width:142px;margin:0 0 8px}.tm p{max-width:40vw;font-size:15.5px}.tx .b{min-height:46px;padding:0 20px;font-size:16px}
 .cb,.ci,.ce{grid-template-columns:minmax(0,1fr)}.cb{gap:12px;margin-bottom:26px}.re{position:static}.rs{grid-template-columns:repeat(3,72vw);overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 10px;scroll-snap-type:x mandatory;scroll-padding:var(--pad)}.rs figure{scroll-snap-align:start}.li{aspect-ratio:4/3.4}.vl{min-height:560px}.tr{grid-template-columns:minmax(0,1fr)}.ar{width:min(280px,76%);margin:0 auto}.rg{grid-template-columns:minmax(0,1fr)}.rg img{height:300px}.co{grid-template-columns:minmax(0,1fr)}.sv b{font-size:21px}}
+@media(max-width:760px){#pg{grid-template-columns:repeat(5,128px);overflow-x:auto;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:4px var(--pad) 8px}.ca .im{aspect-ratio:4/3}}
+@media(min-width:1101px) and (max-width:1380px){#pg a{font-size:13px;overflow-wrap:anywhere}#pg{gap:10px}}
 @media(max-width:360px){nav .mk{font-size:18px}nav .b{padding:0 13px;font-size:14.5px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="av">Muestra de página, no es la oficial. Preparada por <a href="https://sdmwebstudio.com/">SDM Web Studio</a></div>
-<nav id="nav"><a class="mk" href="#top">Angela Almonte</a><div class="ln"><a href="#belleza">Belleza</a><a href="#cejas">Cejas</a><a href="#productos">Productos</a><a class="r" href="#artesania">Artesanía</a><a class="r" href="#piezas">Piezas</a><a href="#contacto">Contacto</a></div><a class="b bo" href="#cita">Agendar cita</a><button id="men" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button></nav>
+<nav id="nav"><a class="mk" href="#top">Angela Almonte</a><div class="ln"><a href="#belleza">Belleza</a><a href="#cejas">Cejas</a><a href="#productos">Productos</a><a class="r" href="#artesania">Artesanía</a><a class="r" href="#piezas">Piezas</a><a class="r" href="#canal">Canal</a><a href="#contacto">Contacto</a></div><a class="b bo" href="#cita">Agendar cita</a><button id="men" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button></nav>
 
 <header class="top" id="top">
   <h1 class="vh">Angela Almonte: Belleza Infinita, estética y spa, y Artesanía Colonial RD, piezas hechas a mano</h1>
@@ -132,23 +139,28 @@ footer{background:var(--ep);color:#cfe2db;text-align:center;padding:26px 20px 30
 </div></section>
 
 <section class="mg" id="artesania">
-  <div class="cb"><h2>Piezas hechas a mano, una por una</h2><p>Legado de historia, forjado a mano con orgullo dominicano. Muchas piezas nacen de toallas recicladas.</p></div>
+  <div class="cb"><h2>Piezas hechas a mano, una por una</h2><p>Legado de historia, forjado a mano con orgullo dominicano. Muchas piezas nacen de toallas recicladas. Venta al por mayor y al detalle.</p></div>
   <div class="du">
     <div class="vl" id="vl"><span class="bw" id="bw"><img src="img/vela.webp" width="960" height="1269" loading="lazy" alt="Portavelón blanco con textura, hecho a mano"><i></i></span><div><h3>Así se ve de noche</h3><p>La luz sale por los bordes y resalta la textura.</p><button class="b bo" id="vb" aria-pressed="false">Encender la vela</button></div></div>
     <div class="tr"><div class="ar"><canvas id="tr" width="430" height="630" role="img" aria-label="Tarro hecho a mano en el color elegido"></canvas></div><div><h3>Ponle tu color</h3><p>Toca un color y mira cómo cambia la pieza.</p><div class="co2" id="cl"></div><a class="b bo" id="wt" target="_blank" rel="noopener">Pedirla en este color</a></div></div>
   </div>
-  <div id="piezas" style="scroll-margin-top:40px"><div class="fl" id="fl"></div><div class="es" id="e2" tabindex="0" role="group" aria-label="Piezas de artesanía"></div>
+  <div id="piezas" style="scroll-margin-top:40px"><div class="fl" id="fl"></div><div class="vt" id="vt" role="group" aria-label="Tipo de compra"><button data-v="0" aria-pressed="true">Al detalle</button><button data-v="1" aria-pressed="false">Al por mayor</button></div><div class="es" id="e2" tabindex="0" role="group" aria-label="Piezas de artesanía"></div>
   <div class="pe"><span id="n2" aria-live="polite"></span><a class="b bo" id="w2" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>
   <div class="rg"><img src="img/a-caja.webp" width="640" height="742" loading="lazy" alt="Caja con piezas doradas y blancas listas para entregar"><div><h2>¿No sabes qué regalar?</h2><p>Un detalle hecho a mano siempre se recuerda. Cuéntale a Angela para quién es y te ayuda a escoger.</p><a class="b" id="wg" target="_blank" rel="noopener">Pedir un regalo</a></div></div>
+</section>
+
+<section class="ca" id="canal">
+  <div class="im" role="img" aria-label="Angela Almonte al micrófono en el estudio de su canal"></div>
+  <div class="ct"><h2>Angela también está al aire</h2><p>Noticias, farándula y entrevistas en su canal digital, Angela Almonte Media Group, desde la misma dirección.</p><div id="pg"></div><div class="bs"><a class="b br" href="https://www.youtube.com/@AngelaAlmonteMG" target="_blank" rel="noopener">Ver el canal en YouTube</a><a class="b bl" id="wa" target="_blank" rel="noopener">Anunciarme en el canal</a></div></div>
 </section>
 
 <section class="co" id="contacto">
   <div class="cf" role="img" aria-label="Cabina de Belleza Infinita"></div>
   <div class="c1"><h3>Belleza Infinita</h3><p>Calle José Gabriel García #9, Zona Colonial, Santo Domingo.</p><p>Lunes a sábado, de 9 AM a 8 PM.</p><div class="l"><a href="https://wa.me/18496313554" target="_blank" rel="noopener">849-631-3554, citas</a><a href="https://www.google.com/maps/search/?api=1&query=Calle+Jos%C3%A9+Gabriel+Garc%C3%ADa+9+Zona+Colonial+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a><a href="https://www.instagram.com/bellezainfinitabyaa/" target="_blank" rel="noopener">Instagram @bellezainfinitabyaa</a></div></div>
-  <div class="c2"><h3>Artesanía Colonial RD</h3><p>Portavelones, tarros, minicuadros y regalos hechos a mano.</p><p>Calle José Gabriel García #9, Zona Colonial, Santo Domingo.</p><div class="l"><a href="https://wa.me/18496313554" target="_blank" rel="noopener">849-631-3554, pedidos</a><a href="https://www.instagram.com/maro.121227/" target="_blank" rel="noopener">Instagram @maro.121227</a></div></div>
+  <div class="c2"><h3>Artesanía Colonial RD</h3><p>Portavelones, tarros, minicuadros y regalos hechos a mano, al por mayor y al detalle.</p><p>Calle José Gabriel García #9, Zona Colonial, Santo Domingo.</p><div class="l"><a href="https://wa.me/18496313554" target="_blank" rel="noopener">849-631-3554, pedidos</a><a href="https://www.instagram.com/maro.121227/" target="_blank" rel="noopener">Instagram @maro.121227</a></div></div>
 </section>
 </main>
 <footer>Angela Almonte, Santo Domingo<a class="sdm-firma" href="https://sdmwebstudio.com/" target="_blank" rel="noopener" style="display:block;margin:10px 0 0;padding:8px 0;font-size:13px;line-height:1.4;text-decoration:none;color:inherit"><span>Página creada por</span> <b style="font-weight:700;text-decoration:underline;text-underline-offset:3px">SDM Web Studio</b></a></footer>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
