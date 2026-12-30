@@ -146,7 +146,7 @@ const cinta = t => $$('#tk span').forEach(s => s.textContent = t);
 function pone(i) { pg = i; const p = PG[i]; $('#pa').style.background = p[2]; $('#pa').innerHTML = `<img src="img/g-${p[1]}.webp" alt=""><div class="ep" style="color:${p[2] === '#fff' ? '#1c0708' : '#fff'}">${p[3]}<small>episodios</small></div>`; $$('#pg button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('#pd').textContent = p[5]; $('#vt').textContent = p[0]; cinta(`${p[0].toUpperCase()}: ${p[5].toUpperCase()} LLAMA EN VIVO POR WHATSAPP 849-494-4095.`); }
 $('#pg').onclick = e => { const b = e.target.closest('button'); if (b) pone(+b.dataset.g); };
 $('#vp').onclick = () => { const p = PG[pg]; $('#dt').textContent = p[0]; $('#dv').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${p[4]}&autoplay=1&rel=0" title="${p[0]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; $('#dg').showModal(); };
-$('#dg').addEventListener('close', () => $('#dv').innerHTML = ''); $('#dx').onclick = () => $('#dg').close(); $('#dg').onclick = e => { if (e.target === $('#dg')) $('#dg').close(); };
+$('#dg').addEventListener('close', () => { if (!$('#dg').open) $('#dv').innerHTML = ''; }); $('#dx').onclick = () => $('#dg').close(); $('#dg').onclick = e => { if (e.target === $('#dg')) $('#dg').close(); };
 function anuncio() {
   const n = $('#ng').value.trim(); $('#wa').href = wa('8096035964', `Hola Angela, ${n ? 'soy de ' + n + ' y ' : ''}quiero información para anunciar mi negocio en sus programas.`);
   if (!n) { pone(pg); $('#ay').textContent = ''; return; }
