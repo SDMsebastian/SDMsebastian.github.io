@@ -86,27 +86,27 @@ $$('.lu').forEach((l, i) => { const v = visto(l); let x = .5, y = .45, tx = x, t
   fr.innerHTML = FR.map((f, i) => `<img src="img/${f[0]}.webp" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('');
   let W, H, s, ox, oy, D, bx, by_, bh, bw, an, N = [], t0 = 0, mob;
   function med() {
-    W = h.clientWidth; H = h.clientHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; mob = W <= 760;
+    W = h.clientWidth; H = h.clientHeight; mob = W <= 760; D = Math.min(mob ? 2 : 1.25, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; 
     if (mob) { s = W * .00112; ox = W * .37 - 385 * s; oy = H * .69 - 1200 * s; bh = Math.min(H * .33, 250); bx = W * .17; by_ = H * .62; an = -.1; }
     else { s = Math.max(W * .62, H * 1.2) / 1440; ox = W - 1440 * s; oy = H * .56 - 1170 * s; bh = Math.min(H * .66, W * .34); const e = $('.tx'); bx = Math.max(ox + 205 * s, e.offsetLeft + e.offsetWidth + bh * .23); ox = Math.max(ox, bx - 205 * s); by_ = H * .5; an = -.2; }
     J.forEach(j => j.style.transform = `translate(${ox}px,${oy}px) scale(${s})`); bw = bh * .5; fr.style.width = bw + 'px'; fr.style.height = bh + 'px'; fr.style.transform = `translate(${bx - bw / 2}px,${by_ - bh / 2}px) rotate(${an}rad)`;
   }
   const boca = () => { const r = FR[fi][1] > .55 ? .4 : .46; return [bx + Math.sin(-an) * -bh * r, by_ - Math.cos(an) * bh * r]; };
   function rocia() {
-    const M = mob ? 800 : 1500, P = PT.slice().sort(() => Math.random() - .5).slice(0, M); t0 = performance.now(); luz.style.transition = 'none'; luz.style.opacity = 0;
+    const M = mob ? 800 : 1500, P = PT.slice().sort(() => Math.random() - .5).slice(0, M); t0 = performance.now(); luz.style.opacity = lv = 0;
     N = P.map((p, i) => { const e = Math.random(), a = -.55 + (Math.random() - .5) * 1.1, d = (.25 + Math.random() * .75) * (mob ? W * .5 : W * .26); return { x: p[0], y: p[1], d: e * 1500, l: 1500 + Math.random() * 1500, cx: Math.cos(a) * d, cy: Math.sin(a) * d, k: Math.random() * 6.3, z: .7 + Math.random() * 1.5 }; });
   }
-  const suave = u => u * u * (3 - 2 * u); let nb = [];
+  const suave = u => u * u * (3 - 2 * u); let nb = [], lv = -1; const SP = FR.map(f => { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), t = f[2].map(q => Math.round(q * .55 + 110)); g.addColorStop(0, `rgba(${t},1)`); g.addColorStop(1, `rgba(${t},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return k; });
   function f(ms) {
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); const T = ms - t0, [nx, ny] = boca(), tn = FR[fi][2].map(k => Math.round(k * .55 + 110)); c.globalCompositeOperation = 'lighter';
     if (T < 1700 && nb.length < 60) nb.push({ a: -.35 + (Math.random() - .5) * 1.5, v: .06 + Math.random() * .2, t: ms, r: 16 + Math.random() * 34 });
-    nb = nb.filter(b => ms - b.t < 3400); for (const b of nb) { const u = (ms - b.t) / 3400, d = b.v * 3400 * (1 - Math.pow(1 - u, 2.4)) * (mob ? .4 : .75), x = nx + Math.cos(b.a) * d, y = ny + Math.sin(b.a) * d + u * u * 60, r = b.r * (.4 + u * 3.2), g = c.createRadialGradient(x, y, 0, x, y, r), o = .03 * Math.sin(Math.min(1, u * 1.15) * Math.PI); g.addColorStop(0, `rgba(${tn},${Math.max(0, o)})`); g.addColorStop(1, `rgba(${tn},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+    nb = nb.filter(b => ms - b.t < 3400); for (const b of nb) { const u = (ms - b.t) / 3400, d = b.v * 3400 * (1 - Math.pow(1 - u, 2.4)) * (mob ? .4 : .75), x = nx + Math.cos(b.a) * d, y = ny + Math.sin(b.a) * d + u * u * 60, r = b.r * (.4 + u * 3.2), o = .03 * Math.sin(Math.min(1, u * 1.15) * Math.PI); if (o > .002) { c.globalAlpha = o; c.drawImage(SP[fi], x - r, y - r, r * 2, r * 2); } } c.globalAlpha = 1;
     let ll = 0; for (const p of N) {
       const u = (T - p.d) / p.l; if (u <= 0) continue; const X = ox + p.x * s, Y = oy + p.y * s;
       if (u >= 1) { ll++; const b = Math.pow(Math.max(0, Math.sin(ms / 420 + p.k * 7)), 24), o = Math.max(0, 1 - (T - p.d - p.l) / 1100) * .75 + b * .9; if (o > .02) { const z = p.z * (1 + b); c.fillStyle = `rgba(255,232,178,${o})`; c.fillRect(X - z / 2, Y - z / 2, z, z); if (b > .75 && p.z > 1.7) { c.fillStyle = `rgba(255,244,214,${b * .8})`; c.fillRect(X - 7, Y - .5, 14, 1); c.fillRect(X - .5, Y - 7, 1, 14); } } continue; }
       const e = suave(u), q = 1 - e, w = Math.sin(u * Math.PI), x = nx * q * q + 2 * q * e * (nx + p.cx * 1.5) + e * e * X + Math.sin(ms / 500 + p.k) * 16 * w, y = ny * q * q + 2 * q * e * (ny + p.cy * 1.5 - 20) + e * e * Y + Math.cos(ms / 430 + p.k * 2) * 16 * w; c.fillStyle = `rgba(${tn.map((k, i) => Math.round(k + ([255, 214, 130][i] - k) * e))},${.3 + .6 * e})`; c.fillRect(x, y, p.z, p.z);
     }
-    luz.style.opacity = N.length ? suave(Math.min(1, Math.max(0, ll / N.length - .15) / .8)) : 0;
+    const no = N.length ? Math.round(suave(Math.min(1, Math.max(0, ll / N.length - .15) / .8)) * 100) / 100 : 0; if (no !== lv) luz.style.opacity = lv = no;
   }
   const otro = () => { fi = (fi + 1) % FR.length; [...fr.children].forEach((x, i) => x.classList.toggle('on', i === fi)); if (!quieto) rocia(); };
   $('#ro1').onclick = otro; fr.onclick = otro; med(); addEventListener('resize', med); if (quieto) { luz.style.opacity = 1; return; }
