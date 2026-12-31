@@ -102,10 +102,10 @@ $$('.lu').forEach((l, i) => { const v = visto(l); let x = .5, y = .45, tx = x, t
   }
   const boca = () => { const r = Math.min(1, .5 / FR[fi][1]) - .53; return [bx + Math.sin(-an) * -bh * r, by_ - Math.cos(an) * bh * r]; };
   function rocia() {
-    const M = mob ? 800 : 1500, P = PT.slice().sort(() => Math.random() - .5).slice(0, M); t0 = performance.now(); luz.style.opacity = lv = 0;
+    const M = mob ? 800 : 1500, P = PT.slice().sort(() => Math.random() - .5).slice(0, M); t0 = performance.now();
     N = P.map((p, i) => { const e = Math.random(), a = -.55 + (Math.random() - .5) * 1.1, d = (.25 + Math.random() * .75) * (mob ? W * .5 : W * .26); return { x: p[0], y: p[1], d: e * 1500, l: 1500 + Math.random() * 1500, cx: Math.cos(a) * d, cy: Math.sin(a) * d, k: Math.random() * 6.3, z: .7 + Math.random() * 1.5 }; });
   }
-  const suave = u => u * u * (3 - 2 * u); let nb = [], lv = -1; const SP = FR.map(f => { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), t = f[2].map(q => Math.round(q * .55 + 110)); g.addColorStop(0, `rgba(${t},1)`); g.addColorStop(1, `rgba(${t},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return k; });
+  const suave = u => u * u * (3 - 2 * u); let nb = [], par = 0; const SP = FR.map(f => { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), t = f[2].map(q => Math.round(q * .55 + 110)); g.addColorStop(0, `rgba(${t},1)`); g.addColorStop(1, `rgba(${t},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return k; });
   function f(ms) {
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); const T = ms - t0, [nx, ny] = boca(), tn = FR[fi][2].map(k => Math.round(k * .55 + 110)); c.globalCompositeOperation = 'lighter';
     if (T < 1700 && nb.length < 60) nb.push({ a: -.35 + (Math.random() - .5) * 1.5, v: .06 + Math.random() * .2, t: ms, r: 16 + Math.random() * 34 });
@@ -115,9 +115,9 @@ $$('.lu').forEach((l, i) => { const v = visto(l); let x = .5, y = .45, tx = x, t
       if (u >= 1) { ll++; const b = Math.pow(Math.max(0, Math.sin(ms / 420 + p.k * 7)), 24), o = Math.max(0, 1 - (T - p.d - p.l) / 1100) * .75 + b * .9; if (o > .02) { const z = p.z * (1 + b); c.fillStyle = `rgba(255,232,178,${o})`; c.fillRect(X - z / 2, Y - z / 2, z, z); if (b > .75 && p.z > 1.7) { c.fillStyle = `rgba(255,244,214,${b * .8})`; c.fillRect(X - 7, Y - .5, 14, 1); c.fillRect(X - .5, Y - 7, 1, 14); } } continue; }
       const e = suave(u), q = 1 - e, w = Math.sin(u * Math.PI), x = nx * q * q + 2 * q * e * (nx + p.cx * 1.5) + e * e * X + Math.sin(ms / 500 + p.k) * 16 * w, y = ny * q * q + 2 * q * e * (ny + p.cy * 1.5 - 20) + e * e * Y + Math.cos(ms / 430 + p.k * 2) * 16 * w; c.fillStyle = `rgba(${tn.map((k, i) => Math.round(k + ([255, 214, 130][i] - k) * e))},${.3 + .6 * e})`; c.fillRect(x, y, p.z, p.z);
     }
-    const no = N.length ? Math.round(suave(Math.min(1, Math.max(0, ll / N.length - .15) / .8)) * 100) / 100 : 0; if (no !== lv) luz.style.opacity = lv = no;
+    const no = N.length ? Math.round(suave(Math.min(1, Math.max(0, ll / N.length - .15) / .8)) * 100) / 100 : 0; par ^= 1; luz.style.opacity = .02 + .96 * no + par * .006;
   }
-  const otro = () => { fi = (fi + 1) % FR.length; [...fr.children].forEach((x, i) => x.classList.toggle('on', i === fi)); if (R) gi = performance.now(); if (!quieto) setTimeout(rocia, R ? 520 : 0); luz.style.opacity = lv = 0; N = []; };
+  const otro = () => { fi = (fi + 1) % FR.length; [...fr.children].forEach((x, i) => x.classList.toggle('on', i === fi)); if (R) gi = performance.now(); if (!quieto) setTimeout(rocia, R ? 520 : 0); N = []; };
   $('#ro1').onclick = otro; fr.onclick = otro; med(); addEventListener('resize', med); if (quieto) { luz.style.opacity = 1; return; }
   let ya = false; const go = () => { if (!ya) { ya = true; rocia(); } }; fr.firstChild.complete && J[0].complete ? setTimeout(go, 350) : J[0].addEventListener('load', () => setTimeout(go, 350)); setTimeout(go, 2500);
   (function lp(ms) { requestAnimationFrame(lp); if (v()) { f(ms); tresD(ms); } })(0);
