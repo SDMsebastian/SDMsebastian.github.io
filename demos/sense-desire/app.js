@@ -91,7 +91,7 @@ $$('.lu').forEach((l, i) => { const v = visto(l); let x = .5, y = .45, tx = x, t
     else { s = Math.max(W * .62, H * 1.2) / 1440; ox = W - 1440 * s; oy = H * .56 - 1170 * s; bh = Math.min(H * .66, W * .34); const e = $('.tx'); bx = Math.max(ox + 205 * s, e.offsetLeft + e.offsetWidth + bh * .23); ox = Math.max(ox, bx - 205 * s); by_ = H * .5; an = -.2; }
     J.forEach(j => j.style.transform = `translate(${ox}px,${oy}px) scale(${s})`); bw = bh * .5; fr.style.width = bw + 'px'; fr.style.height = bh + 'px'; fr.style.transform = `translate(${bx - bw / 2}px,${by_ - bh / 2}px) rotate(${an}rad)`;
   }
-  const boca = () => { const r = FR[fi][1] > .55 ? .4 : .46; return [bx + Math.sin(-an) * -bh * r, by_ - Math.cos(an) * bh * r]; };
+  const boca = () => { const r = Math.min(1, .5 / FR[fi][1]) - .53; return [bx + Math.sin(-an) * -bh * r, by_ - Math.cos(an) * bh * r]; };
   function rocia() {
     const M = mob ? 800 : 1500, P = PT.slice().sort(() => Math.random() - .5).slice(0, M); t0 = performance.now(); luz.style.opacity = lv = 0;
     N = P.map((p, i) => { const e = Math.random(), a = -.55 + (Math.random() - .5) * 1.1, d = (.25 + Math.random() * .75) * (mob ? W * .5 : W * .26); return { x: p[0], y: p[1], d: e * 1500, l: 1500 + Math.random() * 1500, cx: Math.cos(a) * d, cy: Math.sin(a) * d, k: Math.random() * 6.3, z: .7 + Math.random() * 1.5 }; });
