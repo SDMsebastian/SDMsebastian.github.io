@@ -9,9 +9,9 @@ window.relieve = cv => {
     for(int i=0;i<N;i++){float l=1.-float(i)/float(N-1);q=u-o*(l-F);float d=D(q);h=l;if(d>=l){float w=d-l,k=i==0?0.:w/(w+max(a-pd,1e-4)+1e-5);q=mix(q,an,clamp(k,0.,1.));break;}a=l;pd=d;an=q;}
     vec4 c=texture2D(ph,clamp(q,.002,.998));
     vec2 e=vec2(.006,.006*as);vec3 n=normalize(vec3((D(q-vec2(e.x,0.))-D(q+vec2(e.x,0.)))*1.5,(D(q-vec2(0.,e.y))-D(q+vec2(0.,e.y)))*1.5,1.));
-    vec3 L=normalize(vec3(lz*1.1+vec2(-.35,-.55),.85));float df=dot(n,L),sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),26.);
+    vec3 L=normalize(vec3(lz*1.1+vec2(-.35,-.55),.85));float df=dot(n,L),sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),26.)*smoothstep(.06,.42,length(n.xy));
     float bd=u.x+u.y*.32-.58-lz.x*.55,sh=exp(-bd*bd/.0042)*.20+exp(-(bd-.11)*(bd-.11)/.0007)*.13;
-    vec3 col=c.rgb*(.52+.62*df)+c.a*(sp*vec3(1.,.93,.82)*.38+sh*br*vec3(1.,.95,.88));
+    vec3 ad=sp*vec3(1.,.93,.82)*.34+sh*br*vec3(1.,.95,.88),col=c.rgb*min(.54+.56*df,1.06);col+=ad*max(c.a-col,0.);
     float s=texture2D(dp,clamp(u-vec2(.075,.09*as)+lz*vec2(.045,.052*as),0.,1.)).g*.62;
     gl_FragColor=vec4(col,1.)*vec4(1.,1.,1.,c.a)+vec4(0.,0.,0.,s*(1.-c.a));}`;
   const sh = (t, x) => { const s = g.createShader(t); g.shaderSource(s, x); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(s)); return s; }, p = g.createProgram();
