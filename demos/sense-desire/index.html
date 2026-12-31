@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://sdmwebstudio.com/demos/sense-desire/img/joya-m.webp">
 <meta name="theme-color" content="#14110d">
 <link rel="preload" href="bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/3d-kayali.webp" as="image">
 <style>
 @font-face{font-family:Bod;src:url(bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Han;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -30,7 +31,7 @@ nav .b{min-height:42px;padding:0 18px;font-size:15.5px;gap:9px}nav .b i{font-sty
 .top{position:relative;height:calc(100svh - 102px);min-height:570px;max-height:960px;overflow:hidden;background:var(--ne);color:var(--ma);isolation:isolate}
 .jo{position:absolute;left:0;top:0;transform-origin:0 0;width:1440px;height:1920px;max-width:none}#ln{opacity:0;will-change:opacity}
 .top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ne) 26%,rgba(20,17,13,.82) 42%,transparent 62%),linear-gradient(0deg,rgba(20,17,13,.8),transparent 20%)}
-#fr{position:absolute;z-index:2;left:0;top:0;will-change:transform;cursor:pointer}#fr img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;filter:drop-shadow(20px 24px 16px rgba(0,0,0,.6));will-change:opacity;transition:opacity .5s}#fr img.on{opacity:1}
+#fr{position:absolute;z-index:2;left:0;top:0;will-change:transform;cursor:pointer}#fr img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;filter:drop-shadow(20px 24px 16px rgba(0,0,0,.6));will-change:opacity;transition:opacity .5s}#fr img.on{opacity:1}#fr canvas{position:absolute;left:-18%;top:-9%;width:136%;height:118%;opacity:0}#fr.gl canvas{opacity:1}#fr.gl img{visibility:hidden}
 #ni{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .tx{position:absolute;z-index:4;left:var(--pad);bottom:clamp(34px,9vh,96px);width:min(560px,35vw)}.tx h1{font:500 clamp(42px,4.55vw,80px)/1 Bod,serif;font-variation-settings:'opsz' 26;letter-spacing:-.025em;text-wrap:balance}.tx p{font-size:clamp(17px,1.3vw,20px);line-height:1.45;margin:20px 0 26px;max-width:34ch;color:#e9dcc6}.tx div{display:flex;flex-wrap:wrap;gap:12px}
 /* familias */
@@ -124,6 +125,7 @@ dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:
 
 <div id="ba"><span id="bt" aria-live="polite"></span><button class="b bo" id="bv">Ver pedido</button></div>
 <dialog id="dg" aria-labelledby="dt"><div class="dh"><h3 id="dt">Tu pedido</h3><button id="dx" aria-label="Cerrar">×</button></div><div class="dc"><ul id="dl"></ul><span class="lb" id="le">Entrega</span><div class="sg" id="e2" role="group" aria-labelledby="le"></div><label class="lb" for="nm">Tu nombre</label><input id="nm" autocomplete="name" maxlength="50"></div><div class="df"><a class="b bn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><p>La tienda te confirma precio, disponibilidad y entrega.</p></div></dialog>
-<script src="app.js?v=5"></script>
+<script src="relieve.js?v=1"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
