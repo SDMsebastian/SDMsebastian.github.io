@@ -6,21 +6,6 @@ const visto = e => { let v = false; new IntersectionObserver(x => v = x[0].isInt
 $('#men').onclick = () => { const a = $('#nav').classList.toggle('ab'); $('#men').setAttribute('aria-expanded', a); };
 $('#nav .ln').onclick = () => { $('#nav').classList.remove('ab'); $('#men').setAttribute('aria-expanded', false); };
 
-/* catalogo: id, nombre, marca, familia, para quien, tipo, precio */
-const FA = {
-  oud: ['Oud y especiados', ['Poder', 'Dominio', 'Control'], '#3a2413', [205, 130, 60], ['#8a5628', '#2c190c']],
-  vai: ['Vainilla y almizcle', ['Calidez', 'Confort', 'Sensualidad'], '#6b4a2a', [240, 200, 140], ['#c99a63', '#5a3c20']],
-  flo: ['Florales', ['Suavidad', 'Feminidad', 'Cercanía'], '#6d2536', [250, 160, 170], ['#c0697a', '#4e1624']],
-  cit: ['Cítricos y acuáticos', ['Frescura', 'Energía', 'Libertad'], '#103f49', [140, 215, 225], ['#4d9aa3', '#0d333c']]
-};
-const PR = [
-  ['yara', 'Yara', 'Lattafa', 'vai', 'Ella', 'Árabe', 2895], ['cdn', 'Club de Nuit Intense Man', 'Armaf', 'cit', 'Él', 'Árabe'], ['kayali', 'Eden Juicy Apple 01', 'Kayali', 'flo', 'Ella', 'Nicho'], ['khamrah', 'Khamrah', 'Lattafa', 'vai', 'Unisex', 'Árabe'],
-  ['eros', 'Eros', 'Versace', 'cit', 'Él', 'Diseñador'], ['delina', 'Delina', 'Parfums de Marly', 'flo', 'Ella', 'Nicho'], ['asad', 'Asad', 'Lattafa', 'oud', 'Él', 'Árabe'], ['jadore', "J'adore", 'Dior', 'flo', 'Ella', 'Diseñador'],
-  ['glory', 'Oud for Glory', 'Lattafa', 'oud', 'Unisex', 'Árabe'], ['eclaire', 'Eclaire', 'Lattafa', 'vai', 'Ella', 'Árabe'], ['hawasice', 'Hawas Ice', 'Rasasi', 'cit', 'Él', 'Árabe'], ['goodgirl', 'Good Girl Blush', 'Carolina Herrera', 'flo', 'Ella', 'Diseñador'],
-  ['lionheart', 'Lionheart Man', 'Armaf', 'oud', 'Él', 'Árabe'], ['missdior', 'Miss Dior Blooming Bouquet', 'Dior', 'flo', 'Ella', 'Diseñador'], ['nebras', 'Nebras', 'Lattafa', 'vai', 'Unisex', 'Árabe'], ['hawas', 'Hawas for Him', 'Rasasi', 'cit', 'Él', 'Árabe'],
-  ['9pm', '9PM Elixir', 'Afnan', 'oud', 'Él', 'Árabe'], ['gucci', 'Gucci Flora', 'Gucci', 'flo', 'Ella', 'Diseñador'], ['orientica', 'Oud Saffron', 'Orientica', 'oud', 'Unisex', 'Árabe'], ['hawastropical', 'Hawas Tropical', 'Rasasi', 'cit', 'Él', 'Árabe'],
-  ['sillage', 'Club de Nuit Sillage', 'Armaf', 'cit', 'Unisex', 'Árabe'], ['ameer', 'Ameer Al Oudh', 'Lattafa', 'oud', 'Unisex', 'Árabe'], ['bharara', 'Bharara Bleu', 'Bharara', 'cit', 'Él', 'Árabe']
-].map(p => ({ id: p[0], n: p[1], m: p[2], f: p[3], q: p[4], t: p[5], r: p[6] || 0 }));
 const DE4 = { oud: ['glory', 'asad', 'ameer', 'orientica'], vai: ['yara', 'eclaire', 'nebras', 'khamrah'], flo: ['delina', 'gucci', 'missdior', 'goodgirl'], cit: ['hawasice', 'hawastropical', 'hawas', 'bharara'] };
 const JO = { collar: 'Collar de eslabón', aretes: 'Aretes de eslabón' }, by = id => PR.find(p => p.id === id);
 
@@ -64,7 +49,7 @@ const sin = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 $('#fi').insertAdjacentHTML('beforeend', FI.map((x, i) => `<button data-i="${i}" aria-pressed="${!i}">${x[0]}</button>`).join(''));
 function lista() {
   const q = sin($('#bu').value.trim()), L = PR.filter(p => FI[fl][1](p) && (!q || sin(`${p.n} ${p.m} ${p.t} ${FA[p.f][0]}`).includes(q))), M = todo || q ? L : L.slice(0, 8);
-  $('#gr').innerHTML = M.map(p => { const [a, z] = FA[p.f][4]; return `<article class="pd"><div class="im" style="--a:${a};--z:${z}"><img src="img/${p.id}.webp" loading="lazy" alt="${p.n} de ${p.m}"></div><h3>${p.n}</h3><small>${p.m}, ${para[p.q]}</small><div class="pz"><span>${p.r ? rd(p.r) : 'Consultar'}</span><span data-p="${p.id}"></span></div></article>`; }).join('') || `<p class="no">No lo tenemos en la lista. <a href="${wa('Hola, Sense Desire. ¿Tienen ' + $('#bu').value.trim() + '?')}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a> si lo conseguimos.</p>`;
+  $('#gr').innerHTML = M.map(p => { const [a, z] = FA[p.f][4]; return `<article class="pd"><div class="im" style="--a:${a};--z:${z}"><img data-d3="${p.id}" src="img/${p.id}.webp" loading="lazy" alt="${p.n} de ${p.m}"></div><h3>${p.n}</h3><small>${p.m}, ${para[p.q]}</small><div class="pz"><span>${p.r ? rd(p.r) : 'Consultar'}</span><span data-p="${p.id}"></span></div></article>`; }).join('') || `<p class="no">No lo tenemos en la lista. <a href="${wa('Hola, Sense Desire. ¿Tienen ' + $('#bu').value.trim() + '?')}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a> si lo conseguimos.</p>`;
   $('#vm').hidden = M.length === L.length; $('#vm').style.display = $('#vm').hidden ? 'none' : ''; $('#vm').textContent = `Ver los ${L.length} perfumes`; pinta();
 }
 $('#fi').onclick = e => { const b = e.target.closest('button'); if (!b) return; fl = +b.dataset.i; todo = false; $$('#fi button').forEach((x, i) => x.setAttribute('aria-pressed', i === fl)); lista(); }; $('#bu').oninput = lista; $('#vm').onclick = () => { todo = true; lista(); };
@@ -122,4 +107,4 @@ $$('.lu').forEach((l, i) => { const v = visto(l); let x = .5, y = .45, tx = x, t
   let ya = false; const go = () => { if (!ya) { ya = true; rocia(); } }; fr.firstChild.complete && J[0].complete ? setTimeout(go, 350) : J[0].addEventListener('load', () => setTimeout(go, 350)); setTimeout(go, 2500);
   (function lp(ms) { requestAnimationFrame(lp); if (v()) { f(ms); tresD(ms); } })(0);
 })();
-familia('oud'); entrega(0); lista(); decant();
+familia('oud'); entrega(0); lista(); decant(); if (window.vivo) vivo($('#gr'));

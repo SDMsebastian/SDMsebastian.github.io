@@ -47,7 +47,7 @@ nav .b{min-height:42px;padding:0 18px;font-size:15.5px;gap:9px}nav .b i{font-sty
 /* catalogo */
 .ct{background:var(--ma);padding:clamp(60px,6.6vw,104px) var(--pad)}.ct .ca{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px 60px;align-items:end;margin-bottom:28px}.ct .ca p{font-size:18px;max-width:44ch}
 .fi{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.fi input{flex:1 1 260px;max-width:360px;height:48px;border:1.5px solid #8d755b;border-radius:4px;background:#fffaf2;padding:0 16px;font-size:16px}.fi button{min-height:48px;padding:0 18px;border-radius:4px;border:1.5px solid #8d755b;font-weight:600}.fi button[aria-pressed=true]{background:var(--ti);border-color:var(--ti);color:#fff}
-.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.4vw,38px) clamp(12px,1.5vw,24px)}.pd{display:flex;flex-direction:column}.pd .im{aspect-ratio:1/1.16;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px;background:radial-gradient(70% 62% at 50% 40%,var(--a),var(--z))}.pd img{height:72%;width:auto;max-width:78%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pd:hover img{transform:translateY(-6px) scale(1.04)}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.4vw,38px) clamp(12px,1.5vw,24px)}.pd{display:flex;flex-direction:column}.pd .im{position:relative;aspect-ratio:1/1.16;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px;background:radial-gradient(70% 62% at 50% 40%,var(--a),var(--z))}.pd img{height:72%;width:auto;max-width:78%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .pd h3{font-size:clamp(19px,1.6vw,23px);margin-top:14px}.pd small{font-size:15.5px;color:#5d4936;flex:1}.pz{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;min-height:46px;font-weight:700}.pz .mas{background:var(--ti);color:#fff}.pz .mas:hover{background:#43301f}.pz .cn{background:#fffaf2;box-shadow:inset 0 0 0 1.5px var(--ti)}
 .vm{display:block;margin:38px auto 0}.no{grid-column:1/-1;font-size:18px;padding:30px 0}
 /* decant */
@@ -125,7 +125,8 @@ dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:
 
 <div id="ba"><span id="bt" aria-live="polite"></span><button class="b bo" id="bv">Ver pedido</button></div>
 <dialog id="dg" aria-labelledby="dt"><div class="dh"><h3 id="dt">Tu pedido</h3><button id="dx" aria-label="Cerrar">×</button></div><div class="dc"><ul id="dl"></ul><span class="lb" id="le">Entrega</span><div class="sg" id="e2" role="group" aria-labelledby="le"></div><label class="lb" for="nm">Tu nombre</label><input id="nm" autocomplete="name" maxlength="50"></div><div class="df"><a class="b bn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><p>La tienda te confirma precio, disponibilidad y entrega.</p></div></dialog>
-<script src="relieve.js?v=1"></script>
-<script src="app.js?v=7"></script>
+<script src="datos.js?v=1"></script>
+<script src="relieve.js?v=3"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
