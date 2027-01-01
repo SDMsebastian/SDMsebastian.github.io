@@ -2,10 +2,10 @@
 const BASE = document.currentScript.src.replace(/datos\.js.*/, '');
 /* id, nombre, marca, familia, para quien, tipo, precio */
 const FA = {
-  oud: ['Oud y especiados', ['Poder', 'Dominio', 'Control'], '#3a2413', [205, 130, 60], ['#8a5628', '#2c190c']],
-  vai: ['Vainilla y almizcle', ['Calidez', 'Confort', 'Sensualidad'], '#6b4a2a', [240, 200, 140], ['#c99a63', '#5a3c20']],
-  flo: ['Florales', ['Suavidad', 'Feminidad', 'Cercanía'], '#6d2536', [250, 160, 170], ['#c0697a', '#4e1624']],
-  cit: ['Cítricos y acuáticos', ['Frescura', 'Energía', 'Libertad'], '#103f49', [140, 215, 225], ['#4d9aa3', '#0d333c']]
+  oud: ['Oud y especiados', ['Poder', 'Dominio', 'Control'], '#D8C3A0', [205, 130, 60], ['#FFFFFF', '#D8C3A0']],
+  vai: ['Vainilla y almizcle', ['Calidez', 'Confort', 'Sensualidad'], '#E5D5B8', [226, 178, 104], ['#FFFFFF', '#E5D5B8']],
+  flo: ['Florales', ['Suavidad', 'Feminidad', 'Cercanía'], '#F3EBDD', [240, 150, 160], ['#FFFFFF', '#F0E2C8']],
+  cit: ['Cítricos y acuáticos', ['Frescura', 'Energía', 'Libertad'], '#EAE5DC', [130, 196, 206], ['#FFFFFF', '#DED6C6']]
 };
 const PR = [
   ['yara', 'Yara', 'Lattafa', 'vai', 'Ella', 'Árabe', 2895], ['cdn', 'Club de Nuit Intense Man', 'Armaf', 'cit', 'Él', 'Árabe'], ['kayali', 'Eden Juicy Apple 01', 'Kayali', 'flo', 'Ella', 'Nicho'], ['khamrah', 'Khamrah', 'Lattafa', 'vai', 'Unisex', 'Árabe'],
