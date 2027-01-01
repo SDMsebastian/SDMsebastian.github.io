@@ -10,20 +10,34 @@ const DE4 = { oud: ['glory', 'asad', 'ameer', 'orientica'], vai: ['yara', 'eclai
 const JO = { collar: 'Collar de eslabón', aretes: 'Aretes de eslabón' }, by = id => PR.find(p => p.id === id);
 
 /* pedido: una sola lista para perfumes, decants y joyas */
-const pe = new Map(); let ent = 0, nom = '';
+const pe = new Map(); let ent = 0, pag = 0, via = 0, geo = null; const val = id => $(id).value.trim();
+const PAGO = [['Al recibir', 'Transferencia'], ['Transferencia', 'Depósito'], ['En la tienda', 'Transferencia']], VIA = ['Vimenpaq', 'Caribe Tours', 'Parada de guaguas'], CAT = 'https://sdmwebstudio.com/demos/sense-desire/catalogo/#';
 const EN = [['Santo Domingo', 'Delivery en Santo Domingo, y pagas contra entrega. La tienda te confirma el costo según tu sector.'], ['Interior del país', 'Te lo enviamos por Vimenpaq, Caribe Tours o la parada de guaguas que te quede mejor.'], ['Lo busco en la tienda', 'Pasa por la tienda, prueba los aromas y llévatelo el mismo día. Te lo separamos si avisas antes.']];
 const dat = k => { if (JO[k]) return { n: JO[k], s: 'Joyería', i: k }; const [id, ml] = k.split('@'), p = by(id); return ml ? { n: `Decant de ${ml} ml, ${p.n}`, s: p.m, i: id } : { n: p.n, s: p.m, i: id, r: p.r }; };
 const bot = k => pe.get(k) ? `<span class="cn"><button data-k="${k}" data-q="-1" aria-label="Quitar uno">−</button><b>${pe.get(k)}</b><button data-k="${k}" data-q="1" aria-label="Agregar uno">+</button></span>` : `<button class="mas" data-k="${k}" data-q="1" aria-label="Agregar ${dat(k).n}">Agregar</button>`;
+const datos = () => [['Nombre', val('#nm')], ['Teléfono', val('#tf')], ['Entrega', EN[ent][0]], ['Dirección', ent === 0 && val('#di')], ['Ubicación', ent === 0 && geo && `https://maps.google.com/?q=${geo}`], ['Ciudad', ent === 1 && val('#ci')], ['Enviar por', ent === 1 && VIA[via]], ['Pago', PAGO[ent][pag]]].filter(x => x[1]).map(x => x.join(': ')).join('\n');
 function pinta() {
   $$('[data-j]').forEach(e => e.innerHTML = bot(e.dataset.j)); $$('[data-p]').forEach(e => e.innerHTML = bot(e.dataset.p));
   const n = [...pe.values()].reduce((a, b) => a + b, 0); $('#nc').textContent = n; $('#ba').classList.toggle('on', n > 0); $('#bt').textContent = n === 1 ? '1 artículo' : n + ' artículos';
   $('#dl').innerHTML = n ? [...pe.keys()].map(k => { const d = dat(k); return `<li><img src="img/${d.i}.webp" alt=""><span><b>${d.n}</b><small>${d.r ? rd(d.r) : d.s}</small></span>${bot(k)}</li>`; }).join('') : '<li style="display:block">Todavía no has agregado nada. Elige un perfume y vuelve aquí.</li>';
-  $('#wa').href = wa(n ? 'Hola, Sense Desire. Quiero pedir:\n' + [...pe].map(([k, c]) => { const d = dat(k); return `${c} x ${d.n}${JO[k] ? '' : ` (${d.s})`}${d.r ? ', ' + rd(d.r) : ''}`; }).join('\n') + `\nEntrega: ${EN[ent][0]}` + (nom ? `\nNombre: ${nom}` : '') + '\n¿Me confirma el precio y la entrega?' : 'Hola, Sense Desire. Quiero información de sus perfumes.');
+  $('#wa').href = wa(n ? 'Hola, Sense Desire. Quiero pedir:\n' + [...pe].map(([k, c]) => { const d = dat(k); return `${c} x ${d.n}${JO[k] ? '' : ` (${d.s})`}${d.r ? ', ' + rd(d.r) : ''}\n   Foto: ${CAT}${JO[k] ? 'joyeria' : d.i}`; }).join('\n') + '\n\n' + datos() + `\n\n${ent === 2 ? '¿Me lo separa y me confirma el precio?' : '¿Me confirma el total con el envío?'}` : 'Hola, Sense Desire. Quiero información de sus perfumes.');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, q = (pe.get(k) || 0) + +b.dataset.q, z = b.closest('[data-p],[data-j]'); q > 0 ? pe.set(k, q) : pe.delete(k); pinta(); if (z) (z.querySelector(`[data-q="${b.dataset.q}"]`) || z.querySelector('button')).focus({ preventScroll: true }); });
 const ver = () => $('#dg').showModal(); $('#ab').onclick = $('#bv').onclick = ver; $('#dx').onclick = () => $('#dg').close(); $('#dg').onclick = e => { if (e.target === $('#dg')) $('#dg').close(); };
-$('#nm').oninput = e => { nom = e.target.value.trim(); pinta(); };
-function entrega(i) { ent = i; for (const s of ['#ev', '#e2']) $(s).innerHTML = EN.map((x, j) => `<button data-e="${j}" aria-pressed="${j === i}">${x[0]}</button>`).join(''); $('#ex').textContent = EN[i][1]; pinta(); }
+/* datos de la entrega: cada opción pide solo lo que necesita */
+const mal = (id, v) => { $(id).classList.toggle('mal', v); $(id).setAttribute('aria-invalid', v); $(id + '-e').hidden = !v; };
+for (const id of ['#nm', '#tf', '#di', '#ci']) $(id).oninput = () => { if (id !== '#tf') mal(id, false); pinta(); };
+const ops = (s, L, i) => $(s).innerHTML = L.map((x, j) => `<button type="button" data-o="${j}" aria-pressed="${j === i}">${x}</button>`).join('');
+const elige = (s, f) => $(s).onclick = e => { const b = e.target.closest('button'); if (b) { f(+b.dataset.o); pinta(); $(`${s} [data-o="${b.dataset.o}"]`).focus({ preventScroll: true }); } };
+elige('#fp', i => { pag = i; ops('#fp', PAGO[ent], i); }); elige('#vp', i => { via = i; ops('#vp', VIA, i); }); ops('#vp', VIA, 0);
+const sinGeo = t => { geo = null; $('#ue').textContent = t; $('#ub').hidden = false; pinta(); };
+$('#ub').onclick = () => {
+  if (!navigator.geolocation) return sinGeo('Este navegador no da la ubicación. Escribe la dirección.'); $('#ue').textContent = 'Buscando tu ubicación…';
+  navigator.geolocation.getCurrentPosition(p => { const c = p.coords; geo = c.latitude.toFixed(6) + ',' + c.longitude.toFixed(6); mal('#di', false); $('#ub').hidden = true; $('#ue').innerHTML = `${c.accuracy > 250 ? 'Ubicación aproximada. Revísala.' : 'Ubicación agregada.'}<a href="https://maps.google.com/?q=${geo}" target="_blank" rel="noopener">Ver en el mapa</a><button type="button" id="uq">Quitar</button>`; $('#uq').onclick = () => { sinGeo(''); $('#ub').focus(); }; pinta(); },
+    e => sinGeo(e.code === 1 ? 'No diste permiso para la ubicación. Escribe la dirección.' : 'No se pudo leer tu ubicación. Escribe la dirección.'), { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+};
+$('#wa').onclick = e => { if (!pe.size) return; const F = [['#nm', !val('#nm')], ['#di', ent === 0 && !val('#di') && !geo], ['#ci', ent === 1 && !val('#ci')]]; F.forEach(([i, v]) => mal(i, v)); const m = F.find(x => x[1]); if (m) { e.preventDefault(); $(m[0]).focus(); } };
+function entrega(i) { ent = i; pag = 0; ops('#fp', PAGO[i], 0); $$('[data-en]').forEach(d => d.hidden = +d.dataset.en !== i); for (const s of ['#ev', '#e2']) $(s).innerHTML = EN.map((x, j) => `<button data-e="${j}" aria-pressed="${j === i}">${x[0]}</button>`).join(''); $('#ex').textContent = EN[i][1]; pinta(); }
 for (const s of ['#ev', '#e2']) $(s).onclick = e => { const b = e.target.closest('button'); if (b) { entrega(+b.dataset.e); $(`${s} [data-e="${b.dataset.e}"]`).focus({ preventScroll: true }); } };
 $('#as').href = wa('Hola, Sense Desire. ¿Me ayudan a elegir un perfume?');
 
