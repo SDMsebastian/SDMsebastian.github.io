@@ -62,16 +62,17 @@ const costo = v => v[1] ? `${v[2] ? `<s>${rd(v[1])}</s> ` : ''}${rd(v[2] || v[1]
 const venta = p => p.v.length > 1 ? `<div class="vs">${p.v.map(v => `<div class="pz"><span>${v[0]} ml<br>${costo(v)}</span><span data-p="${p.id}@${v[0]}"></span></div>`).join('')}</div>` : `<div class="pz"><span>${costo(p.v[0])}</span><span data-p="${p.id}"></span></div>`;
 const det = p => `${p.v.length === 1 && p.v[0][0] ? p.v[0][0] + ' ml' : ''}${p.v[0][3] ? `. Por transferencia: ${rd(p.v[0][3])}` : ''}${p.nt ? '. ' + p.nt : ''}`.replace(/^\. /, '');
 /* los datos salen al pasar el cursor; en el celular, al tocar */
-const info = p => !p.sa ? `<span class="inf"><b>${p.n}</b><span>${[p.m, PQ[p.q], det(p)].filter(Boolean).join('. ')}.</span><span>Pregúntanos por sus notas.</span></span>` : `<span class="inf"><b>${[p.f || p.n, p.a || ''].filter(Boolean).join(', ')}</b>${[['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].map(x => `<span><strong>${x[0]}</strong>${cap(x[1])}</span>`).join('')}<span><strong>Para usar</strong>${{ D: 'De día', N: 'De noche', DN: 'De día y de noche' }[p.d]}</span></span>`;
+const uso = p => PQ[p.q] + (p.d ? ', ' + { D: 'de día', N: 'de noche', DN: 'de día y de noche' }[p.d] : '');
+const info = p => `<span class="inf"><b>${p.n}</b><em>${uso(p)}</em>${p.sa ? [['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].map(x => `<span><strong>${x[0]}</strong>${cap(x[1])}</span>`).join('') + (p.f || p.a ? `<small>${[p.f, p.a].filter(Boolean).join(', ')}</small>` : '') : '<span>Pregúntanos por sus notas.</span>'}</span>`;
 const vis3 = p => `<button class="im" data-v aria-label="Datos de ${esc(p.n)}">${par(p)}${info(p)}</button>`;
 const tarj = p => `<article class="pd">${vis3(p)}<h3>${p.n}</h3><small>${[p.m, PQ[p.q] + (p.d ? ', ' + MO[p.d].toLowerCase() : ''), det(p)].filter(Boolean).join('. ')}</small>${venta(p)}</article>`;
-document.addEventListener('click', e => { const b = e.target.closest('[data-v]'); $$('[data-v].on').forEach(x => x !== b && x.classList.remove('on')); if (b && !matchMedia('(hover:hover)').matches) b.classList.toggle('on'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-v]'), c = x => x.matches('.ci') ? 'toc' : 'on'; $$('[data-v]').forEach(x => x !== b && x.classList.remove(c(x))); if (b && !matchMedia('(hover:hover)').matches) b.classList.toggle(c(b)); });
 $('#fal2').textContent = `Falta: fotos de ${PR.filter(p => !p.im).length} perfumes y las cajas de ${PR.filter(p => p.im === 'solo').length}. En esos la caja es un dibujo de muestra. Las demás cajas son las reales, del catálogo de la tienda.`;
 $('#vg').innerHTML = VENDIDOS.map(i => tarj(by(i))).join('');
 $('#og').innerHTML = OFERTAS.map(i => { const p = by(i); return `<article>${vis3(p)}<h3>${p.n}</h3><small>${p.m}. ${det(p)}</small>${venta(p)}</article>`; }).join('');
 function ficha(id) {
   const p = by(id); $('#fc').innerHTML = `<div class="ff">${par(p, 1)}</div><div class="fi2"><h3 id="fn">${p.n}</h3><small>${[p.m, det(p)].filter(Boolean).join('. ')}</small><dl>${[['Categoría', p.t], ['Para', PQ[p.q].replace('Para ', '')], ['Momento', MO[p.d]], ['Familia', p.f], ['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${cap(x[1])}</dd></div>`).join('')}</dl><p>El precio varía según los ml del frasco.</p>${venta(p)}<button class="b bl" id="fk">Comparar este perfume</button></div>`; pinta();
-  $('#fk').onclick = () => { $('#fd').close(); $(p.t === 'Árabe' ? '#c2' : '#c1').value = id; compara(); ir('#comparar'); }; if (!$('#fd').open) $('#fd').showModal();
+  $('#fk').onclick = () => { $('#fd').close(); pon2(0, id); ir('#comparar'); }; if (!$('#fd').open) $('#fd').showModal();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) ficha(b.dataset.f); });
 
@@ -100,15 +101,19 @@ $('#men').onclick = () => { const a = $('#nav').classList.toggle('ab'); $('#men'
 document.addEventListener('click', e => { if (!e.target.closest('#nav')) cierra(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') cNav(); });
 $('#ln').addEventListener('click', e => { const b = e.target.closest('[data-t],[data-jc],a'); if (!b) return; cNav(); if (b.dataset.t) { sub = 0; filtra({ t: +b.dataset.t, q: +b.dataset.u, m: +b.dataset.m }); ir(+b.dataset.u ? '#res' : '#perfumes'); } else if (b.dataset.jc) { jq = b.dataset.jq; jc = JCAT[jq].indexOf(b.dataset.jc) + 1; joyas(); ir('#joyeria'); } });
 
-/* comparador: cada perfume entra por su lado */
-const opc = L => L.map(p => `<option value="${p.id}">${p.n}</option>`).join(''); $('#c1').innerHTML = opc(PR.filter(p => p.t !== 'Árabe')); $('#c2').innerHTML = opc(PR.filter(p => p.t === 'Árabe')); $('#c1').value = 'goodgirl'; $('#c2').value = 'nobleblush';
+/* comparador: usa todos los perfumes de la tienda; cada uno entra por su lado */
+const opc = L => L.map(p => `<option value="${p.id}">${p.n}</option>`).join(''), opG = T.slice(1).map((t, i) => `<optgroup label="${CATEGORIAS[i][1]}">${opc(ORDEN.filter(p => p.t === t))}</optgroup>`).join('');
+$('#c1').innerHTML = $('#c2').innerHTML = opG; const cp = ['royalbleu', '9pmafnan']; $('#c1').value = cp[0]; $('#c2').value = cp[1];
 let vis = false; const entra = s => { const e = $(s); e.classList.remove('on'); if (vis) { e.offsetWidth; requestAnimationFrame(() => e.classList.add('on')); } };
-function compara(s) {
-  const a = by($('#c1').value), b = by($('#c2').value), com = a.no.filter(x => b.no.includes(x)), f = (t, x, y) => `<div><dt>${t}</dt><dd>${x}</dd><dd>${y}</dd></div>`;
-  [[a, '#i1', '#b1'], [b, '#i2', '#b2']].forEach(([p, i, k]) => { if (!$(i).firstChild || $(i).dataset.id !== p.id) { $(i).innerHTML = `<span class="cw">${par(p, 1)}</span>`; $(i).dataset.id = p.id; entra(i); } $(k).innerHTML = `<span>${p.v[0][0] ? p.v[0][0] + ' ml, ' : ''}${costo(p.v[0])}</span><span data-p="${p.v.length > 1 ? p.id + '@' + p.v[0][0] : p.id}"></span>`; });
-  $('#cd').innerHTML = f('Marca', a.m, b.m) + f('Categoría', a.t, b.t) + f('Para', cap(PQ[a.q].replace('Para ', '')), cap(PQ[b.q].replace('Para ', ''))) + f('Momento', MO[a.d] || 'Por confirmar', MO[b.d] || 'Por confirmar') + f('Familia', a.f || 'Por confirmar', b.f || 'Por confirmar') + f('Salida', cap(a.sa) || 'Por confirmar', cap(b.sa) || 'Por confirmar') + f('Corazón', cap(a.co) || 'Por confirmar', cap(b.co) || 'Por confirmar') + f('Fondo', cap(a.fo) || 'Por confirmar', cap(b.fo) || 'Por confirmar') + `<div class="un"><dt>Notas en común</dt><dd>${com.length ? cap(com.join(', ')) : 'Ninguna'}</dd></div>`; pinta();
+function pon2(i, id) { if (cp[1 - i] === id) cp[1 - i] = cp[i]; cp[i] = id; $('#c1').value = cp[0]; $('#c2').value = cp[1]; compara(); }
+function compara() {
+  const a = by(cp[0]), b = by(cp[1]), PC = 'Por confirmar', com = a.no.filter(x => b.no.includes(x)), va = vale(a.v[0]), vb = vale(b.v[0]), mn = va && vb && va !== vb ? (va < vb ? a : b) : 0;
+  const nt = p => p.no.length ? [...com, ...p.no.filter(x => !com.includes(x))].slice(0, 7).map(x => com.includes(x) ? `<b>${x}</b>` : x).join(', ') : 'Por confirmar', f = (t, x, y) => `<div><dd>${x}</dd><dt>${t}</dt><dd>${y}</dd></div>`;
+  [[a, 1], [b, 2]].forEach(([p, n]) => { const e = $('#i' + n); if (e.dataset.id !== p.id) { e.innerHTML = `<span class="cw">${par(p, 1)}</span>${info(p)}`; e.dataset.id = p.id; entra('#i' + n); } $('#b' + n).innerHTML = `<small>${[p.m, p.t].filter(Boolean).join(', ')}</small><strong>${costo(p.v[0])}</strong>${mn === p ? `<i>${rd(Math.abs(va - vb))} menos</i>` : ''}<span data-p="${p.v.length > 1 ? p.id + '@' + p.v[0][0] : p.id}"></span>`; });
+  $('#cd').innerHTML = f('Tamaño', a.v[0][0] ? a.v[0][0] + ' ml' : PC, b.v[0][0] ? b.v[0][0] + ' ml' : PC) + f('Para', cap(PQ[a.q].replace('Para ', '')), cap(PQ[b.q].replace('Para ', ''))) + f('Momento', MO[a.d] || PC, MO[b.d] || PC) + f('Notas', nt(a), nt(b));
+  $('#cu').textContent = com.length ? `Comparten ${com.length === 1 ? 'una nota' : com.length + ' notas'}: ${com.join(', ')}.` : a.no.length && b.no.length ? 'No comparten notas.' : ''; pinta();
 }
-$('#c1').onchange = $('#c2').onchange = compara; new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { vis = true; entra('#i1'); entra('#i2'); o.disconnect(); } }, { threshold: .3 }).observe($('.cg'));
+$('#c1').onchange = e => pon2(0, e.target.value); $('#c2').onchange = e => pon2(1, e.target.value); new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { vis = true; entra('#i1'); entra('#i2'); o.disconnect(); } }, { threshold: .25 }).observe($('.cg'));
 
 /* joyeria */
 let jq = 'Ella', jc = 0;
@@ -140,7 +145,7 @@ $('#rd').innerHTML = [['https://www.instagram.com/senseydesire/', 'Instagram', '
 
 /* portada: los perfumes cambian solos y el fondo sigue la temporada */
 (() => {
-  const fr = $('#fr'); let i = 0, parado = quieto, enc = false; fr.innerHTML = PORTADA.map(p => `<div>${par(by(p), 1)}</div>`).join('');
+  const fr = $('#fr'); let i = 0, parado = quieto, enc = false; fr.innerHTML = PORTADA.map(p => `<div>${par(by(p), 1)}<div class="hi">${info(by(p))}</div></div>`).join('');
   const pon = j => { [...fr.children].forEach((e, k) => { e.classList.toggle('ido', k === i && k !== j); e.classList.toggle('on', k === j); e.setAttribute('aria-hidden', k !== j); }); i = j; $('#pn').textContent = 'Ver ' + by(PORTADA[j]).n; $('#pn').dataset.f = PORTADA[j]; $('#pu').innerHTML = PORTADA.map((p, k) => `<button data-o="${k}" aria-pressed="${k === j}" aria-label="${esc(by(p).n)}"></button>`).join(''); };
   pon(0); let t; const sig = () => { clearInterval(t); t = setInterval(() => { if (!parado && !enc && !document.hidden) pon((i + 1) % PORTADA.length); }, 4500); }; sig();
   $('#pu').onclick = e => { const b = e.target.closest('button'); if (b) { const k = +b.dataset.o; pon(k); sig(); $('#pu').children[k].focus(); } }; const bp = () => { $('#ps').textContent = parado ? 'Mover' : 'Pausar'; $('#ps').setAttribute('aria-pressed', parado); }; $('#ps').onclick = () => { parado = !parado; bp(); }; bp(); fr.onmouseenter = () => enc = true; fr.onmouseleave = () => enc = false;
@@ -152,28 +157,28 @@ $('#rd').innerHTML = [['https://www.instagram.com/senseydesire/', 'Instagram', '
     else if (ms - ult > (fx === 'chispa' ? 260 : 150) && P.length < 90) { ult = ms; P.push({ x: al(0, W), y: -12, vx: al(-.3, .3), vy: al(.5, 1.3), g: 0, f: 1, l: 1, d: .0015, r: fx === 'petalo' ? al(6, 11) : al(1.500, 3.600), c: fx === 'petalo' ? ['#d99a94', '#c9787a', '#ecc4bd'][k3++ % 3] : OR[k3++ % 4], t: fx, a: al(0, 6) }); }
     P = P.filter(p => p.l > 0 && p.y < H + 20); for (const p of P) { p.vx *= p.f; p.vy = p.vy * p.f + p.g; p.x += p.vx + (p.a !== undefined ? Math.sin(ms / 900 + p.a) * .5 : 0); p.y += p.vy; p.l -= p.d; c.globalAlpha = Math.min(1, p.l * 1.5); c.fillStyle = p.c; c.beginPath(); p.t === 'petalo' ? c.ellipse(p.x, p.y, p.r, p.r * .55, ms / 1400 + p.a, 0, 6.283) : c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); } c.globalAlpha = 1;
   }
-  seda(() => v && !parado);
+  hilos(() => v && !parado);
   let k3 = 0; if (!quieto && TEMPORADAS[tem].fx) (function lp(ms) { requestAnimationFrame(lp); if (v && !parado) paso(ms); })(0); 
 })();
 temporada(tem); entrega(0); joyas(); kit(); lista(); compara();
 
-/* portada: seda en movimiento con polvo dorado. Solo arriba; si el equipo no puede, queda la foto fija */
-function seda(activa) {
-  const cv = $('#mv'), g = !quieto && cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!g) return;
-  const sh = (t, c) => { const s = g.createShader(t); g.shaderSource(s, c); g.compileShader(s); return s; }, P = g.createProgram();
-  g.attachShader(P, sh(g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-  g.attachShader(P, sh(g.FRAGMENT_SHADER, `precision highp float;uniform vec2 r;uniform float t;
-  float h(vec2 p){float a=p.x*.80+p.y*.60,b=-p.x*.60+p.y*.80;b+=.16*sin(a*2.1+t*.22)+.07*sin(a*4.3-t*.31+b*2.)+.035*sin(a*7.7+t*.4);
-    float k=b*6.2+.8*sin(a*1.4-t*.17);float f=sin(k);f=f*.5+.5;f=f*f*(3.-2.*f);return .135*f+.045*sin(k*2.1+a*3.+t*.26)+.012*sin(k*4.6-a*6.-t*.3);}
-  float n(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
-  void main(){vec2 u=gl_FragCoord.xy/r.y;float e=.006;float c=h(u);vec3 N=normalize(vec3(c-h(u+vec2(e,0.)),c-h(u+vec2(0.,e)),e*1.5));vec3 L=normalize(vec3(-.42,.62,.72));
-    float d=dot(N,L),q=clamp((d-.60)*1.25,-1.,1.);vec3 o=mix(vec3(.937,.902,.835),vec3(.70,.57,.39),clamp(-q,0.,1.)*.85);o=mix(o,vec3(1.,.992,.965),clamp(q*2.,0.,1.)*.95);
-    float s=pow(max(dot(N,normalize(L+vec3(0.,0.,1.))),0.),42.);o+=vec3(.10,.075,.03)*s;
-    for(int i=0;i<3;i++){float z=9.+float(i)*6.;vec2 g=u*z+vec2(sin(t*.12+float(i))*.6,-t*(.16+.07*float(i)));vec2 c2=floor(g),f=fract(g)-.5;float a=n(c2+float(i)*17.);if(a>.72){vec2 w=vec2(n(c2+3.)-.5,n(c2+7.)-.5)*.6;float y=.5+.5*sin(t*1.7+a*60.);o=mix(o,mix(vec3(.72,.53,.24),vec3(1.,.95,.78),y),smoothstep(.075*a,.0,length(f-w))*(.25+.7*y));}}
-    gl_FragColor=vec4(o,1.);}`));
-  g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) return; g.useProgram(P); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(P, 'a'), 2, g.FLOAT, false, 0, 0);
-  const R = g.getUniformLocation(P, 'r'), T = g.getUniformLocation(P, 't'); let esc2 = innerWidth < 760 ? .8 : .62, ant = 0, tt = 0, len = 0;
-  const med = () => { cv.width = Math.round(cv.clientWidth * esc2); cv.height = Math.round(cv.clientHeight * esc2); g.viewport(0, 0, cv.width, cv.height); g.uniform2f(R, cv.width, cv.height); }; med(); addEventListener('resize', med); cv.classList.add('on');
-  cv.addEventListener('webglcontextlost', () => cv.classList.remove('on'));
-  (function lp(ms) { requestAnimationFrame(lp); const d = ms - ant; if (d < 30) return; ant = ms; if (!activa() || document.hidden) return; if (d > 55 && d < 400 && ++len > 25 && esc2 > .3) { esc2 *= .75; len = 0; med(); } tt += Math.min(d, 60) / 1000; g.uniform1f(T, tt * 1.5 + 20); g.drawArrays(g.TRIANGLES, 0, 3); })(0);
+/* portada: cintas de hilos dorados, dibujadas a la resolucion real de la pantalla para que salgan nitidas. Solo arriba */
+function hilos(activa) {
+  const cv = $('#mv'), c = cv.getContext('2d'); let W, H, D, G; const S = Math.sin;
+  /* cinta: y inicial, y final, ancho, giro, velocidad, hilos, opacidad */
+  const CI = [[.20, .46, .30, 1.5, .10, 50, .8], [.98, .60, .24, 1.9, -.075, 38, .68]];
+  const pinta2 = t => {
+    c.clearRect(0, 0, W, H); const n = W < 760 ? 30 : 64;
+    CI.forEach(([y0, y1, an, gi, ve, N, op], q) => {
+      const T0 = t * ve * 6.283, br = (t * .035 + q * .5) % 1.5 - .25, g = c.createLinearGradient(0, 0, W, 0); N = W < 760 ? Math.round(N * .62) : N;
+      const st = (x, k) => g.addColorStop(Math.max(0, Math.min(1, x)), k); st(0, 'rgba(150,116,66,.25)'); if (br > .16 && br < .84) { st(br - .15, 'rgba(160,120,60,.8)'); st(br, 'rgba(226,186,104,1)'); st(br + .15, 'rgba(160,120,60,.8)'); } else st(.5, 'rgba(160,120,60,.8)'); st(1, 'rgba(198,161,91,.55)');
+      c.strokeStyle = g; for (let i = 0; i < N; i++) {
+        const w = i / (N - 1) - .5; c.globalAlpha = op * (.35 + .65 * (1 - Math.abs(w) * 2)); c.lineWidth = i % 9 === 4 ? 1.35 : .75; c.beginPath();
+        for (let k = 0; k <= n; k++) { const x = k / n, e = y0 + (y1 - y0) * x + .085 * S(x * 4.2 + T0 + q * 2) + .03 * S(x * 8.5 - T0 * 1.4), tw = S(x * 3.14159 * gi + T0 * .8 + q) * .5 + .18 * S(x * 7 + T0), y = (e + w * an * tw + .018 * S(x * 11 + w * 5 + T0)) * H; k ? c.lineTo(x * W, y) : c.moveTo(0, y); }
+        c.stroke();
+      }
+    }); c.globalAlpha = 1;
+  };
+  let tt = 8, ant = 0; const med = () => { D = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); c.setTransform(D, 0, 0, D, 0, 0); pinta2(tt); }; med(); addEventListener('resize', med); cv.classList.add('on');
+  if (!quieto) (function lp(ms) { requestAnimationFrame(lp); const d = ms - ant; if (d < 15) return; ant = ms; if (!activa() || document.hidden) return; tt += Math.min(d, 60) / 1000; pinta2(tt); })(0);
 }
