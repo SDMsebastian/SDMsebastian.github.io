@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const rd = n => 'RD$' + n.toLocaleString('en-US'), wa = t => 'https://wa.me/18092181294?text=' + encodeURIComponent(t), val = id => $(id).value.trim();
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), sin = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const by = id => PR.find(p => p.id === id), jy = id => JOYAS.find(j => j.id === id), PQ = { Ella: 'Para ella', 'Él': 'Para él', Unisex: 'Unisex' }, MO = { D: 'Día', N: 'Noche', DN: 'Día y noche' };
-const cap = s => s[0].toUpperCase() + s.slice(1), ir = id => $(id).scrollIntoView();
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '', ir = id => $(id).scrollIntoView();
 /* grupo de botones donde se elige uno */
 const grupo = (s, L, i, f) => { const e = $(s), p = k => e.innerHTML = L.map((x, j) => `<button type="button" data-o="${j}" aria-pressed="${j === k}">${x}</button>`).join(''); p(i); e.onclick = v => { const b = v.target.closest('button'); if (b) { const j = +b.dataset.o; p(j); f(j); e.children[j]?.focus({ preventScroll: true }); } }; return p; };
 
@@ -17,7 +17,8 @@ function temporada(k) { tem = k; const t = TEMPORADAS[k], g = String(t.g(hoy)); 
 const pe = new Map(), mls = {}, kits = {}; let ent = 0, pag = 0, via = 0, emp = 0, geo = null;
 const EN = [['Distrito Nacional', `Envío: ${rd(ENVIO[0])}. Gratis si tu pedido pasa de ${rd(GRATIS)}.`], ['Fuera del Distrito', `Envío: ${rd(ENVIO[1])}. Gratis si tu pedido pasa de ${rd(GRATIS)}.`], ['Lo busco en la tienda', 'Plaza Metropolitana, local 215. Lunes a sábado, de 9 AM a 6 PM.']];
 const PAGO = [['Al recibir', 'Transferencia', 'Depósito'], ['Transferencia', 'Depósito'], ['En la tienda', 'Transferencia', 'Depósito']], VIA = ['Delivery', 'Vimenpaq', 'Caribe Tours', 'Parada de guaguas'];
-const dat = k => { if (kits[k]) { const z = kits[k]; return { n: `Kit: ${by(z.p).n} + ${jy(z.j).n}`, s: z.d ? `"${z.d}"` : 'Sin dedicatoria', i: z.p, r: by(z.p).r && jy(z.j).r ? by(z.p).r + jy(z.j).r : 0, ml: 1 }; } const j = jy(k); if (j) return { n: j.n, s: 'Joyería', i: k, r: j.r }; const p = by(k); return { n: p.n, s: p.m, i: k, r: p.r, ml: 1 }; };
+const tam = (p, ml) => p.v.find(v => v[0] === +ml) || p.v[0], vale = v => v[3] && /Transf/.test(PAGO[ent][pag]) ? v[3] : v[2] || v[1];
+const dat = k => { if (kits[k]) { const z = kits[k]; return { n: `Kit: ${by(z.p).n} + ${jy(z.j).n}`, s: z.d ? `"${z.d}"` : 'Sin dedicatoria', i: z.p, r: vale(by(z.p).v[0]) && jy(z.j).r ? vale(by(z.p).v[0]) + jy(z.j).r : 0, ml: !by(z.p).v[0][0] }; } const j = jy(k); if (j) return { n: j.n, s: 'Joyería', i: k, r: j.r }; const [id, ml] = k.split('@'), p = by(id), v = tam(p, ml); return { n: p.n + (v[0] ? `, ${v[0]} ml` : ''), s: p.m, i: id, r: vale(v), ml: !v[0] }; };
 const bot = k => pe.get(k) ? `<span class="cn"><button type="button" data-k="${k}" data-q="-1" aria-label="Quitar uno">−</button><b>${pe.get(k)}</b><button type="button" data-k="${k}" data-q="1" aria-label="Agregar uno">+</button></span>` : `<button type="button" class="mas" data-k="${k}" data-q="1" aria-label="Agregar ${esc(dat(k).n)}">Agregar</button>`;
 const pre = r => r ? rd(r) : 'Consultar', envio = s => ent < 2 && s > GRATIS ? 0 : ENVIO[ent];
 function cuenta() { let s = 0, falta = false; for (const [k, c] of pe) { const r = dat(k).r; r ? s += r * c : falta = true; } const e = envio(s), g = emp ? REGALO : 0; return { s, falta, e, g, t: s + e + g }; }
@@ -34,7 +35,7 @@ function suma() {
 }
 function pinta() {
   $$('[data-p]').forEach(e => e.innerHTML = bot(e.dataset.p)); const n = [...pe.values()].reduce((a, b) => a + b, 0); $('#nc').textContent = n; $('#ba').classList.toggle('on', n > 0); $('#wf').classList.toggle('sube', n > 0); $('#bt').textContent = n === 1 ? '1 artículo' : n + ' artículos';
-  $('#dl').innerHTML = n ? [...pe.keys()].map(k => { const d = dat(k); return `<li><img src="img/${d.i}.webp" alt=""><span><b>${esc(d.n)}</b><small>${esc(d.s)}${d.r ? ', ' + rd(d.r) : ''}</small></span>${bot(k)}${d.ml ? `<label>Cantidad de ml <input inputmode="numeric" maxlength="4" data-ml="${k}" value="${mls[k] || ''}" placeholder="Ej. 100"></label>` : ''}</li>`; }).join('') : '<li style="display:block">Todavía no has agregado nada.</li>'; suma();
+  $('#dl').innerHTML = n ? [...pe.keys()].map(k => { const d = dat(k); return `<li>${mini(d.i)}<span><b>${esc(d.n)}</b><small>${esc(d.s)}${d.r ? ', ' + rd(d.r) : ''}</small></span>${bot(k)}${d.ml ? `<label>Cantidad de ml <input inputmode="numeric" maxlength="4" data-ml="${k}" value="${mls[k] || ''}" placeholder="Ej. 100"></label>` : ''}</li>`; }).join('') : '<li style="display:block">Todavía no has agregado nada.</li>'; suma();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, q = (pe.get(k) || 0) + +b.dataset.q, z = b.closest('[data-p]'); q > 0 ? pe.set(k, q) : pe.delete(k); pinta(); if (z && z.isConnected) (z.querySelector(`[data-q="${b.dataset.q}"]`) || z.querySelector('button')).focus({ preventScroll: true }); });
 $('#dl').oninput = e => { const k = e.target.dataset.ml; if (k) { e.target.value = e.target.value.replace(/\D/g, ''); mls[k] = e.target.value; suma(); } };
@@ -53,23 +54,29 @@ $('#ub').onclick = () => {
 
 /* frasco con su caja detras */
 const claro = h => { const n = parseInt(h.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 140; };
-const caja = p => CAJAS.includes(p.id) ? `<img class="cf" src="img/caja-${p.id}.webp" alt="">` : `<i class="cx${claro(p.k) ? ' cl2' : ''}" style="--k:${p.k}"><em>${p.n}</em><u>${p.m}</u></i>`;
-const par = (p, z) => `<span class="pr">${caja(p)}<img src="img/${p.id}.webp"${z ? '' : ' loading="lazy"'} alt="${esc(p.n)}"></span>`;
+const caja = p => `<i class="cx${claro(p.k) ? ' cl2' : ''}" style="--k:${p.k}"><em>${p.n}</em><u>${p.m}</u></i>`;
+const par = (p, z) => { const l = z ? '' : ' loading="lazy"'; return `<span class="pr${p.im ? '' : ' so'}">${p.im === 'par' ? `<img class="pj" src="img/par-${p.id}.webp"${l} alt="${esc(p.n)} con su caja">` : caja(p) + (p.im ? `<img src="img/${p.id}.webp"${l} alt="${esc(p.n)}">` : '')}</span>`; };
+const mini = id => { const p = by(id); return p ? `<span class="mn">${par(p, 1)}</span>` : `<img src="img/${id}.webp" alt="">`; };
+/* precio con su tamaño: normal, oferta o por confirmar */
+const costo = v => v[1] ? `${v[2] ? `<s>${rd(v[1])}</s> ` : ''}${rd(v[2] || v[1])}` : 'Por confirmar';
+const venta = p => p.v.length > 1 ? `<div class="vs">${p.v.map(v => `<div class="pz"><span>${v[0]} ml<br>${costo(v)}</span><span data-p="${p.id}@${v[0]}"></span></div>`).join('')}</div>` : `<div class="pz"><span>${costo(p.v[0])}</span><span data-p="${p.id}"></span></div>`;
+const det = p => `${p.v.length === 1 && p.v[0][0] ? p.v[0][0] + ' ml' : ''}${p.v[0][3] ? `. Por transferencia: ${rd(p.v[0][3])}` : ''}${p.nt ? '. ' + p.nt : ''}`.replace(/^\. /, '');
 /* los datos salen al pasar el cursor; en el celular, al tocar */
-const info = p => `<span class="inf"><b>${p.f}, ${p.a}</b>${[['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].map(x => `<span><strong>${x[0]}</strong>${cap(x[1])}</span>`).join('')}<span><strong>Para usar</strong>${{ D: 'De día', N: 'De noche', DN: 'De día y de noche' }[p.d]}</span></span>`;
+const info = p => !p.sa ? `<span class="inf"><b>${p.n}</b><span>${[p.m, PQ[p.q], det(p)].filter(Boolean).join('. ')}.</span><span>Pregúntanos por sus notas.</span></span>` : `<span class="inf"><b>${[p.f || p.n, p.a || ''].filter(Boolean).join(', ')}</b>${[['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].map(x => `<span><strong>${x[0]}</strong>${cap(x[1])}</span>`).join('')}<span><strong>Para usar</strong>${{ D: 'De día', N: 'De noche', DN: 'De día y de noche' }[p.d]}</span></span>`;
 const vis3 = p => `<button class="im" data-v aria-label="Datos de ${esc(p.n)}">${par(p)}${info(p)}</button>`;
-const tarj = p => `<article class="pd">${vis3(p)}<h3>${p.n}</h3><small>${p.m}. ${PQ[p.q]}, ${MO[p.d].toLowerCase()}</small><div class="pz"><span>${pre(p.r)}</span><span data-p="${p.id}"></span></div></article>`;
+const tarj = p => `<article class="pd">${vis3(p)}<h3>${p.n}</h3><small>${[p.m, PQ[p.q] + (p.d ? ', ' + MO[p.d].toLowerCase() : ''), det(p)].filter(Boolean).join('. ')}</small>${venta(p)}</article>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-v]'); $$('[data-v].on').forEach(x => x !== b && x.classList.remove('on')); if (b && !matchMedia('(hover:hover)').matches) b.classList.toggle('on'); });
+$('#fal2').textContent = `Falta: fotos de ${PR.filter(p => !p.im).length} perfumes y las cajas de ${PR.filter(p => p.im === 'solo').length}. En esos la caja es un dibujo de muestra. Las demás cajas son las reales, del catálogo de la tienda.`;
 $('#vg').innerHTML = VENDIDOS.map(i => tarj(by(i))).join('');
-$('#og').innerHTML = OFERTAS.map(i => { const p = by(i); return `<article>${vis3(p)}<h3>${p.n}</h3><small>${p.m}</small><div class="pz"><span>Precio de oferta</span><span data-p="${i}"></span></div></article>`; }).join('');
+$('#og').innerHTML = OFERTAS.map(i => { const p = by(i); return `<article>${vis3(p)}<h3>${p.n}</h3><small>${p.m}. ${det(p)}</small>${venta(p)}</article>`; }).join('');
 function ficha(id) {
-  const p = by(id); $('#fc').innerHTML = `<div class="ff">${par(p, 1)}</div><div class="fi2"><h3 id="fn">${p.n}</h3><small>${p.m}</small><dl>${[['Categoría', p.t], ['Para', PQ[p.q].replace('Para ', '')], ['Momento', MO[p.d]], ['Familia', p.f], ['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].map(x => `<div><dt>${x[0]}</dt><dd>${cap(x[1])}</dd></div>`).join('')}</dl><p>El precio varía según los ml del frasco.</p><div class="pz"><span>${pre(p.r)}</span><span data-p="${id}"></span></div><button class="b bl" id="fk">Comparar este perfume</button></div>`; pinta();
+  const p = by(id); $('#fc').innerHTML = `<div class="ff">${par(p, 1)}</div><div class="fi2"><h3 id="fn">${p.n}</h3><small>${[p.m, det(p)].filter(Boolean).join('. ')}</small><dl>${[['Categoría', p.t], ['Para', PQ[p.q].replace('Para ', '')], ['Momento', MO[p.d]], ['Familia', p.f], ['Salida', p.sa], ['Corazón', p.co], ['Fondo', p.fo]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${cap(x[1])}</dd></div>`).join('')}</dl><p>El precio varía según los ml del frasco.</p>${venta(p)}<button class="b bl" id="fk">Comparar este perfume</button></div>`; pinta();
   $('#fk').onclick = () => { $('#fd').close(); $(p.t === 'Árabe' ? '#c2' : '#c1').value = id; compara(); ir('#comparar'); }; if (!$('#fd').open) $('#fd').showModal();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) ficha(b.dataset.f); });
 
 /* catalogo: categoria > para quien > dia o noche */
-const T = ['', 'Árabe', 'Nicho', 'Diseñador'], Q = ['', 'Él', 'Ella', 'Unisex'], M = ['', 'D', 'N'], fl = { t: 0, q: 0, m: 0 }; let todo = false, abre = 0, sub = 0;
+const T = ['', 'Árabe', 'Nicho', 'Diseñador'], Q = ['', 'Él', 'Ella', 'Unisex'], M = ['', 'D', 'N'], fl = { t: 0, q: 0, m: 0 }, ORDEN = ['par', 'solo', ''].flatMap(k => PR.filter(p => p.im === k)); let todo = false, abre = 0, sub = 0;
 $('#k3c').innerHTML = CATEGORIAS.map(([t, n, id], i) => `<article class="kc" data-c="${i + 1}"><button class="kn" aria-expanded="false" aria-controls="km${i}">${n}</button><div class="ks"><button class="kf2" tabindex="-1" aria-hidden="true">${par(by(id))}</button><div class="km" id="km${i}">${[1, 2].map(q => `<div class="kq" data-q="${q}"><button aria-expanded="false">${PQ[Q[q]]}</button><div><button data-go="${q},1">Día</button><button data-go="${q},2">Noche</button></div></div>`).join('')}<div class="kq"><button data-go="3,0">Unisex</button></div></div></div></article>`).join('');
 const marca = () => $$('.kc').forEach(k => { const c = +k.dataset.c, a = c === abre; k.classList.toggle('ab', a); k.querySelector('.kn').setAttribute('aria-expanded', a); k.querySelectorAll('.kq[data-q]').forEach(x => { const o = a && +x.dataset.q === sub; x.classList.toggle('ab', o); x.firstChild.setAttribute('aria-expanded', o); }); k.querySelectorAll('[data-go]').forEach(b => { const [q, m] = b.dataset.go.split(',').map(Number); b.setAttribute('aria-pressed', c === fl.t && q === fl.q && m === fl.m); }); });
 $('#k3c').onclick = e => { const k = e.target.closest('.kc'), g = e.target.closest('[data-go]'), q = e.target.closest('.kq[data-q]>button'); if (!k) return; const c = +k.dataset.c;
@@ -77,7 +84,7 @@ $('#k3c').onclick = e => { const k = e.target.closest('.kc'), g = e.target.close
 const ver = () => { const y = $('#res').getBoundingClientRect().top; if (y > innerHeight * .6 || y < 90) $('#res').scrollIntoView(); };
 function filtra(o) { Object.assign(fl, o); abre = fl.t; if (fl.q === 1 || fl.q === 2) sub = fl.q; todo = false; $('#bu').value = ''; lista(); marca(); }
 function lista() {
-  const q = sin(val('#bu')), F = q ? {} : fl, L = PR.filter(p => (!F.t || p.t === T[F.t]) && (!F.q || p.q === Q[F.q]) && (!F.m || p.d.includes(M[F.m])) && (!q || sin(`${p.n} ${p.m} ${p.t} ${p.f} ${p.no}`).includes(q))), V = todo || q || F.t ? L : L.slice(0, 4);
+  const q = sin(val('#bu')), F = q ? {} : fl, L = ORDEN.filter(p => (!F.t || p.t === T[F.t]) && (!F.q || p.q === Q[F.q]) && (!F.m || p.d.includes(M[F.m])) && (!q || sin(`${p.n} ${p.m} ${p.t} ${p.f} ${p.no}`).includes(q))), V = todo ? L : L.slice(0, F.t || q ? 12 : 4);
   $('#rt').textContent = q ? 'Resultados' : F.t ? [CATEGORIAS[F.t - 1][1], F.q && PQ[Q[F.q]].toLowerCase(), F.m && ['', 'de día', 'de noche'][F.m]].filter(Boolean).join(', ') : 'Todos los perfumes';
   $('#ct').textContent = L.length === 1 ? '1 perfume' : L.length + ' perfumes'; $('#vm').hidden = V.length === L.length; $('#vm').textContent = `Ver los ${L.length} perfumes`;
   $('#gr').innerHTML = V.map(tarj).join('') || `<p class="no">Todavía no hay perfumes aquí. <a href="${wa(`Hola, Sense Desire. Busco un perfume: ${q ? val('#bu') : $('#rt').textContent}.`)}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a> si lo conseguimos.</p>`; pinta();
@@ -94,12 +101,12 @@ document.addEventListener('click', e => { if (!e.target.closest('#nav')) cierra(
 $('#ln').addEventListener('click', e => { const b = e.target.closest('[data-t],[data-jc],a'); if (!b) return; cNav(); if (b.dataset.t) { sub = 0; filtra({ t: +b.dataset.t, q: +b.dataset.u, m: +b.dataset.m }); ir(+b.dataset.u ? '#res' : '#perfumes'); } else if (b.dataset.jc) { jq = b.dataset.jq; jc = JCAT[jq].indexOf(b.dataset.jc) + 1; joyas(); ir('#joyeria'); } });
 
 /* comparador: cada perfume entra por su lado */
-const opc = L => L.map(p => `<option value="${p.id}">${p.n}</option>`).join(''); $('#c1').innerHTML = opc(PR.filter(p => p.t !== 'Árabe')); $('#c2').innerHTML = opc(PR.filter(p => p.t === 'Árabe')); $('#c1').value = 'goodgirl'; $('#c2').value = 'eclaire';
+const opc = L => L.map(p => `<option value="${p.id}">${p.n}</option>`).join(''); $('#c1').innerHTML = opc(PR.filter(p => p.t !== 'Árabe')); $('#c2').innerHTML = opc(PR.filter(p => p.t === 'Árabe')); $('#c1').value = 'goodgirl'; $('#c2').value = 'nobleblush';
 let vis = false; const entra = s => { const e = $(s); e.classList.remove('on'); if (vis) { e.offsetWidth; requestAnimationFrame(() => e.classList.add('on')); } };
 function compara(s) {
   const a = by($('#c1').value), b = by($('#c2').value), com = a.no.filter(x => b.no.includes(x)), f = (t, x, y) => `<div><dt>${t}</dt><dd>${x}</dd><dd>${y}</dd></div>`;
-  [[a, '#i1', '#b1'], [b, '#i2', '#b2']].forEach(([p, i, k]) => { if (!$(i).firstChild || $(i).dataset.id !== p.id) { $(i).innerHTML = `<img src="img/${p.id}.webp" alt="${esc(p.n)}">`; $(i).dataset.id = p.id; entra(i); } $(k).innerHTML = `<span>${pre(p.r)}</span><span data-p="${p.id}"></span>`; });
-  $('#cd').innerHTML = f('Marca', a.m, b.m) + f('Categoría', a.t, b.t) + f('Para', cap(PQ[a.q].replace('Para ', '')), cap(PQ[b.q].replace('Para ', ''))) + f('Momento', MO[a.d], MO[b.d]) + f('Familia', a.f, b.f) + f('Salida', cap(a.sa), cap(b.sa)) + f('Corazón', cap(a.co), cap(b.co)) + f('Fondo', cap(a.fo), cap(b.fo)) + `<div class="un"><dt>Notas en común</dt><dd>${com.length ? cap(com.join(', ')) : 'Ninguna'}</dd></div>`; pinta();
+  [[a, '#i1', '#b1'], [b, '#i2', '#b2']].forEach(([p, i, k]) => { if (!$(i).firstChild || $(i).dataset.id !== p.id) { $(i).innerHTML = `<span class="cw">${par(p, 1)}</span>`; $(i).dataset.id = p.id; entra(i); } $(k).innerHTML = `<span>${p.v[0][0] ? p.v[0][0] + ' ml, ' : ''}${costo(p.v[0])}</span><span data-p="${p.v.length > 1 ? p.id + '@' + p.v[0][0] : p.id}"></span>`; });
+  $('#cd').innerHTML = f('Marca', a.m, b.m) + f('Categoría', a.t, b.t) + f('Para', cap(PQ[a.q].replace('Para ', '')), cap(PQ[b.q].replace('Para ', ''))) + f('Momento', MO[a.d] || 'Por confirmar', MO[b.d] || 'Por confirmar') + f('Familia', a.f || 'Por confirmar', b.f || 'Por confirmar') + f('Salida', cap(a.sa) || 'Por confirmar', cap(b.sa) || 'Por confirmar') + f('Corazón', cap(a.co) || 'Por confirmar', cap(b.co) || 'Por confirmar') + f('Fondo', cap(a.fo) || 'Por confirmar', cap(b.fo) || 'Por confirmar') + `<div class="un"><dt>Notas en común</dt><dd>${com.length ? cap(com.join(', ')) : 'Ninguna'}</dd></div>`; pinta();
 }
 $('#c1').onchange = $('#c2').onchange = compara; new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { vis = true; entra('#i1'); entra('#i2'); o.disconnect(); } }, { threshold: .3 }).observe($('.cg'));
 
@@ -112,8 +119,8 @@ function piezas() { const c = jc && JCAT[jq][jc - 1], L = JOYAS.filter(j => j.q 
   $('#jg').innerHTML = L.map(j => `<article><img src="img/${j.id}.webp" loading="lazy" alt="${j.n}"><div class="pz"><h3>${j.n}</h3><span data-p="${j.id}"></span></div><small>${pre(j.r)}${j.mt ? ', ' + j.mt.toLowerCase() : ''}</small></article>`).join('') || `<div class="vac"><div><h3>${c || 'Joyería'} ${q}</h3><p>Pídenos fotos de las piezas disponibles, en baño de oro o acero níquel.</p></div><a class="b bn" target="_blank" rel="noopener" href="${wa(`Hola, Sense Desire. ¿Me envía fotos y precios de ${(c || 'joyería').toLowerCase()} ${q}?`)}">Pedir fotos por WhatsApp</a></div>`; pinta(); }
 
 /* kit de regalo */
-$('#k1').innerHTML = opc(PR); $('#k2').innerHTML = JOYAS.map(j => `<option value="${j.id}">${j.n}</option>`).join('');
-const kit = () => $('#kv').innerHTML = `<img class="pf" src="img/${$('#k1').value}.webp" alt=""><img class="jo" src="img/${$('#k2').value}.webp" alt=""><p>${esc(val('#k3')) || 'Tu dedicatoria'}</p>`; $('#k1').onchange = $('#k2').onchange = $('#k3').oninput = kit;
+$('#k1').innerHTML = opc(ORDEN); $('#k2').innerHTML = JOYAS.map(j => `<option value="${j.id}">${j.n}</option>`).join('');
+const kit = () => $('#kv').innerHTML = `<span class="pf">${par(by($('#k1').value), 1)}</span><img class="jo" src="img/${$('#k2').value}.webp" alt=""><p>${esc(val('#k3')) || 'Tu dedicatoria'}</p>`; $('#k1').onchange = $('#k2').onchange = $('#k3').oninput = kit;
 $('#ka').onclick = () => { const k = 'kit' + Date.now(); kits[k] = { p: $('#k1').value, j: $('#k2').value, d: val('#k3') }; pe.set(k, 1); emp = 1; pEmp(1); pinta(); $('#dg').showModal(); };
 
 /* opiniones, al por mayor y redes */
@@ -145,6 +152,28 @@ $('#rd').innerHTML = [['https://www.instagram.com/senseydesire/', 'Instagram', '
     else if (ms - ult > (fx === 'chispa' ? 260 : 150) && P.length < 90) { ult = ms; P.push({ x: al(0, W), y: -12, vx: al(-.3, .3), vy: al(.5, 1.3), g: 0, f: 1, l: 1, d: .0015, r: fx === 'petalo' ? al(6, 11) : al(1.500, 3.600), c: fx === 'petalo' ? ['#d99a94', '#c9787a', '#ecc4bd'][k3++ % 3] : OR[k3++ % 4], t: fx, a: al(0, 6) }); }
     P = P.filter(p => p.l > 0 && p.y < H + 20); for (const p of P) { p.vx *= p.f; p.vy = p.vy * p.f + p.g; p.x += p.vx + (p.a !== undefined ? Math.sin(ms / 900 + p.a) * .5 : 0); p.y += p.vy; p.l -= p.d; c.globalAlpha = Math.min(1, p.l * 1.5); c.fillStyle = p.c; c.beginPath(); p.t === 'petalo' ? c.ellipse(p.x, p.y, p.r, p.r * .55, ms / 1400 + p.a, 0, 6.283) : c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); } c.globalAlpha = 1;
   }
-  let k3 = 0; if (!quieto && TEMPORADAS[tem].fx) (function lp(ms) { requestAnimationFrame(lp); if (v && !parado) paso(ms); })(0);
+  seda(() => v && !parado);
+  let k3 = 0; if (!quieto && TEMPORADAS[tem].fx) (function lp(ms) { requestAnimationFrame(lp); if (v && !parado) paso(ms); })(0); 
 })();
 temporada(tem); entrega(0); joyas(); kit(); lista(); compara();
+
+/* portada: seda en movimiento con polvo dorado. Solo arriba; si el equipo no puede, queda la foto fija */
+function seda(activa) {
+  const cv = $('#mv'), g = !quieto && cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!g) return;
+  const sh = (t, c) => { const s = g.createShader(t); g.shaderSource(s, c); g.compileShader(s); return s; }, P = g.createProgram();
+  g.attachShader(P, sh(g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  g.attachShader(P, sh(g.FRAGMENT_SHADER, `precision highp float;uniform vec2 r;uniform float t;
+  float h(vec2 p){float a=p.x*.80+p.y*.60,b=-p.x*.60+p.y*.80;b+=.16*sin(a*2.1+t*.22)+.07*sin(a*4.3-t*.31+b*2.)+.035*sin(a*7.7+t*.4);
+    float k=b*6.2+.8*sin(a*1.4-t*.17);float f=sin(k);f=f*.5+.5;f=f*f*(3.-2.*f);return .135*f+.045*sin(k*2.1+a*3.+t*.26)+.012*sin(k*4.6-a*6.-t*.3);}
+  float n(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+  void main(){vec2 u=gl_FragCoord.xy/r.y;float e=.006;float c=h(u);vec3 N=normalize(vec3(c-h(u+vec2(e,0.)),c-h(u+vec2(0.,e)),e*1.5));vec3 L=normalize(vec3(-.42,.62,.72));
+    float d=dot(N,L),q=clamp((d-.60)*1.25,-1.,1.);vec3 o=mix(vec3(.937,.902,.835),vec3(.70,.57,.39),clamp(-q,0.,1.)*.85);o=mix(o,vec3(1.,.992,.965),clamp(q*2.,0.,1.)*.95);
+    float s=pow(max(dot(N,normalize(L+vec3(0.,0.,1.))),0.),42.);o+=vec3(.10,.075,.03)*s;
+    for(int i=0;i<3;i++){float z=9.+float(i)*6.;vec2 g=u*z+vec2(sin(t*.12+float(i))*.6,-t*(.16+.07*float(i)));vec2 c2=floor(g),f=fract(g)-.5;float a=n(c2+float(i)*17.);if(a>.72){vec2 w=vec2(n(c2+3.)-.5,n(c2+7.)-.5)*.6;float y=.5+.5*sin(t*1.7+a*60.);o=mix(o,mix(vec3(.72,.53,.24),vec3(1.,.95,.78),y),smoothstep(.075*a,.0,length(f-w))*(.25+.7*y));}}
+    gl_FragColor=vec4(o,1.);}`));
+  g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) return; g.useProgram(P); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(P, 'a'), 2, g.FLOAT, false, 0, 0);
+  const R = g.getUniformLocation(P, 'r'), T = g.getUniformLocation(P, 't'); let esc2 = innerWidth < 760 ? .8 : .62, ant = 0, tt = 0, len = 0;
+  const med = () => { cv.width = Math.round(cv.clientWidth * esc2); cv.height = Math.round(cv.clientHeight * esc2); g.viewport(0, 0, cv.width, cv.height); g.uniform2f(R, cv.width, cv.height); }; med(); addEventListener('resize', med); cv.classList.add('on');
+  cv.addEventListener('webglcontextlost', () => cv.classList.remove('on'));
+  (function lp(ms) { requestAnimationFrame(lp); const d = ms - ant; if (d < 30) return; ant = ms; if (!activa() || document.hidden) return; if (d > 55 && d < 400 && ++len > 25 && esc2 > .3) { esc2 *= .75; len = 0; med(); } tt += Math.min(d, 60) / 1000; g.uniform1f(T, tt * 1.5 + 20); g.drawArrays(g.TRIANGLES, 0, 3); })(0);
+}

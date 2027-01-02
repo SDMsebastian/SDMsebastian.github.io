@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sdmwebstudio.com/demos/sense-desire-nueva/img/seda-m.webp">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="bodoni.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 <div class="av"><span>Copia de revisión, preparada por <a href="https://sdmwebstudio.com/">SDM Web Studio</a></span></div>
@@ -19,20 +19,20 @@
 <div class="ln" id="ln"><div class="sm"><button aria-expanded="false" aria-controls="m1">Perfumes</button><div class="mg" id="m1"></div></div><div class="sm"><button aria-expanded="false" aria-controls="m2">Joyería</button><div class="mg" id="m2"></div></div><a href="#ofertas">Ofertas</a><a href="#kits">Regalos</a><a href="#mayor">Al por mayor</a><a href="#tienda">Tienda</a></div>
 <button class="b bo" id="ab">Mi pedido<i id="nc">0</i></button><button id="men" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button></nav>
 
-<header class="top" id="top" data-z="top"><img class="sd" src="img/seda.webp" width="1440" height="1920" alt="" fetchpriority="high"><b class="gr4" id="gn" aria-hidden="true"></b><canvas id="fx" aria-hidden="true"></canvas>
+<header class="top" id="top" data-z="top"><img class="sd" src="img/seda.webp" width="1440" height="1920" alt="" fetchpriority="high"><canvas id="mv" aria-hidden="true"></canvas><b class="gr4" id="gn" aria-hidden="true"></b><canvas id="fx" aria-hidden="true"></canvas>
   <div class="tx"><h1 id="h1"></h1><p id="hp"></p><div><a class="b bn" href="#perfumes">Ver perfumes</a><a class="b bl" href="#ofertas">Ver ofertas</a></div></div>
   <div class="fr" id="fr"></div>
   <div class="pie"><button id="pn"></button><div id="pu" role="group" aria-label="Cambiar perfume"></div><button id="ps" aria-pressed="false">Pausar</button></div>
 </header>
 
 <main>
-<section class="of" id="ofertas" data-z="ofertas"><div class="ca"><h2 id="oh"></h2><p>Por tiempo limitado y hasta agotar existencia.</p></div><p class="fal">Falta: los productos y precios de oferta que ella elija. Estos tres son un ejemplo.</p><div class="og" id="og"></div></section>
+<section class="of" id="ofertas" data-z="ofertas"><div class="ca"><h2 id="oh"></h2><p>Por tiempo limitado y hasta agotar existencia.</p></div><div class="og" id="og"></div></section>
 
 <section class="ve" id="vendidos" data-z="vendidos"><div class="ca"><h2>Lo más vendido</h2></div><p class="fal">Falta: confirmar cuáles son los cuatro más vendidos.</p><div class="gr" id="vg"></div></section>
 
 <section class="ct" id="perfumes" data-z="perfumes"><div class="ca"><h2>Encuentra tu perfume</h2><p>Abre una categoría y elige para quién es. El precio varía según los ml del frasco.</p></div>
   <div class="k3" id="k3c"></div>
-  <p class="fal">Falta: las fotos reales de las cajas. Las que ves detrás de cada frasco son dibujos de muestra.</p>
+  <p class="fal" id="fal2"></p>
   <div class="rh" id="res"><h3 id="rt"></h3><span id="ct" aria-live="polite"></span><input id="bu" type="search" placeholder="Nombre, marca o nota" aria-label="Buscar perfume"></div>
   <div class="gr" id="gr"></div><button class="b bn vm" id="vm"></button></section>
 
@@ -40,6 +40,7 @@
   <div class="cg"><div class="cl iz"><label for="c1">Gama alta</label><select id="c1"></select><div class="ci" id="i1"></div><div class="cb" id="b1"></div></div><dl id="cd"></dl><div class="cl de"><label for="c2">Más accesible</label><select id="c2"></select><div class="ci" id="i2"></div><div class="cb" id="b2"></div></div></div></section>
 
 <section class="jy" id="joyeria" data-z="joyeria"><div class="ca"><h2>Joyería para completar el look</h2><div class="sg" id="j1" role="group" aria-label="Para quién"></div></div>
+  <img class="jb" src="img/joyas-banner.webp" width="1500" height="1125" loading="lazy" alt="Brazaletes y pulsera de tréboles dorados sobre seda crema">
   <div class="tb" id="j2" role="group" aria-label="Categoría"></div><div class="jg" id="jg"></div></section>
 
 <section class="ki" id="kits" data-z="kits"><div class="kv" id="kv" aria-hidden="true"></div><div class="kf"><h2>Arma tu kit de regalo</h2><p>Un perfume, una joya y tu dedicatoria, en empaque de regalo.</p>
@@ -74,6 +75,6 @@
 <span class="lb" id="lm">Empaque</span><div class="sg" id="em" role="group" aria-labelledby="lm"></div>
 <span class="lb" id="lp">Forma de pago</span><div class="sg" id="fp" role="group" aria-labelledby="lp"></div><p class="nt" id="cm" hidden>Después de enviar el pedido, adjunta la foto del comprobante en ese mismo chat de WhatsApp.</p>
 <dl class="to" id="to"></dl></div><div class="df"><a class="b bn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><p>El envío depende de la ubicación. Se confirma por WhatsApp.</p></div></dialog>
-<script src="datos.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="datos.js?v=5"></script><script src="app.js?v=5"></script>
 </body>
 </html>
