@@ -41,6 +41,8 @@ const MATERIAL = ['Baño de oro', 'Acero níquel'];
 /* envio y empaque, en RD$ */
 const ENVIO = [250, 400, 0], GRATIS = 10000, REGALO = 300;
 
+const SLOGAN = 'Donde el aroma se convierte en joya'; /* fijo: no cambia con la temporada */
+
 /* temporadas: la pagina elige sola segun la fecha (mes-dia) */
 const TEMPORADAS = {
   anio: { n: 'Año Nuevo', de: '12-26', a: '01-12', g: f => f.getFullYear() + (f.getMonth() > 5 ? 1 : 0), h: 'Año nuevo, aroma nuevo', p: 'Perfumes árabes, de nicho y de diseñador, y joyería para empezar el año con algo que se note.', o: 'Ofertas de Año Nuevo', c: '#F3EBDD', fx: 'chispa' },
@@ -48,7 +50,7 @@ const TEMPORADAS = {
   madres: { n: 'Día de las Madres', de: '05-05', a: '05-31', g: () => 'Mamá', h: 'Para quien huele a casa', p: 'Perfumes y joyería para mamá, con empaque de regalo y entrega donde ella esté.', o: 'Ofertas para mamá', c: '#F5E6E0', fx: 'petalo' },
   padres: { n: 'Día de los Padres', de: '07-05', a: '07-31', g: () => 'Papá', h: 'El perfume que él no se compra', p: 'Perfumes, relojes y pulseras para papá, con empaque de regalo.', o: 'Ofertas para papá', c: '#E9E4D8', fx: 'chispa' },
   navidad: { n: 'Navidad', de: '11-20', a: '12-25', g: () => '25', h: 'El regalo que se recuerda', p: 'Perfumes y joyería con empaque de regalo, listos para el 24.', o: 'Ofertas de Navidad', c: '#EFE9DC', fx: 'nieve' },
-  base: { n: 'Todo el año', g: () => '', h: 'Donde el aroma se convierte en joya', p: 'Perfumes 100 % originales, árabes, de nicho y de diseñador. Y joyería para completar el regalo.', o: 'Ofertas de temporada', c: '#F3EBDD', fx: 'chispa' }
+  base: { n: 'Todo el año', g: () => '', h: '', p: 'Perfumes 100 % originales, árabes, de nicho y de diseñador. Y joyería para completar el regalo.', o: 'Ofertas de temporada', c: '#F3EBDD', fx: 'chispa' }
 };
 
 /* mensajes del WhatsApp flotante segun la parte de la pagina */
