@@ -11,11 +11,11 @@
 <meta property="og:image" content="https://sdmwebstudio.com/demos/sense-desire-nueva/img/seda-m.webp">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="bodoni.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
-<div class="av"><span>Copia de revisión, preparada por <a href="https://sdmwebstudio.com/">SDM Web Studio</a></span><label>Ver temporada <select id="ts"></select></label></div>
-<nav id="nav"><a class="mk" href="#top"><img src="img/logo-n.webp" width="760" height="346" alt="Sense Desire"></a>
+<div class="av"><span>Copia de revisión, preparada por <a href="https://sdmwebstudio.com/">SDM Web Studio</a></span></div>
+<nav id="nav"><a class="mk" href="#top"><img src="img/logo-nav.webp" width="838" height="283" alt="Sense Desire"></a>
 <div class="ln" id="ln"><div class="sm"><button aria-expanded="false" aria-controls="m1">Perfumes</button><div class="mg" id="m1"></div></div><div class="sm"><button aria-expanded="false" aria-controls="m2">Joyería</button><div class="mg" id="m2"></div></div><a href="#ofertas">Ofertas</a><a href="#kits">Regalos</a><a href="#mayor">Al por mayor</a><a href="#tienda">Tienda</a></div>
 <button class="b bo" id="ab">Mi pedido<i id="nc">0</i></button><button id="men" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button></nav>
 
@@ -30,9 +30,10 @@
 
 <section class="ve" id="vendidos" data-z="vendidos"><div class="ca"><h2>Lo más vendido</h2></div><p class="fal">Falta: confirmar cuáles son los cuatro más vendidos.</p><div class="gr" id="vg"></div></section>
 
-<section class="ct" id="perfumes" data-z="perfumes"><div class="ca"><h2>Encuentra tu perfume</h2><p>Toca un perfume para ver sus notas. El precio varía según los ml del frasco.</p></div>
-  <div class="fi"><div class="tb" id="f1" role="group" aria-label="Tipo de perfume"></div><input id="bu" type="search" placeholder="Nombre, marca o nota" aria-label="Buscar perfume"></div>
-  <div class="f2"><div class="sg" id="f2" role="group" aria-label="Para quién"></div><div class="sg" id="f3" role="group" aria-label="Momento"></div><span id="ct" aria-live="polite"></span></div>
+<section class="ct" id="perfumes" data-z="perfumes"><div class="ca"><h2>Encuentra tu perfume</h2><p>Abre una categoría y elige para quién es. El precio varía según los ml del frasco.</p></div>
+  <div class="k3" id="k3c"></div>
+  <p class="fal">Falta: las fotos reales de las cajas. Las que ves detrás de cada frasco son dibujos de muestra.</p>
+  <div class="rh" id="res"><h3 id="rt"></h3><span id="ct" aria-live="polite"></span><input id="bu" type="search" placeholder="Nombre, marca o nota" aria-label="Buscar perfume"></div>
   <div class="gr" id="gr"></div><button class="b bn vm" id="vm"></button></section>
 
 <section class="co" id="comparar" data-z="comparar"><div class="ca"><h2>Compara antes de elegir</h2><p>Pon un perfume de gama alta al lado de uno más accesible y mira en qué se parecen.</p></div>
@@ -55,7 +56,7 @@
 <section class="td" id="tienda" data-z="tienda"><div><h2>Ven a probar tu perfume en tienda</h2><p>Plaza Metropolitana, 2do nivel, local 215. Av. John F. Kennedy esq. Ortega y Gasset, Santo Domingo.</p><p><b>Lunes a sábado, de 9 AM a 6 PM</b></p><a class="b bn" href="https://maps.app.goo.gl/mMupezmDeDqSApDu7" target="_blank" rel="noopener">Cómo llegar</a>
   <div class="rd" id="rd"></div></div><iframe title="Mapa de la tienda en Plaza Metropolitana" src="https://www.google.com/maps?q=Plaza+Metropolitana,+Av.+John+F.+Kennedy,+Santo+Domingo&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></section>
 </main>
-<footer><img src="img/logo-crema.webp" width="940" height="430" alt="Sense Desire" loading="lazy"><a class="sdm-firma" href="https://sdmwebstudio.com/" target="_blank" rel="noopener"><span>Página creada por</span> <b>SDM Web Studio</b></a></footer>
+<footer><img src="img/logo-pie.webp" width="845" height="283" alt="Sense Desire" loading="lazy"><a class="sdm-firma" href="https://sdmwebstudio.com/" target="_blank" rel="noopener"><span>Página creada por</span> <b>SDM Web Studio</b></a></footer>
 
 <div class="wf" id="wf"><div class="nb" id="nb" hidden><a id="nt" target="_blank" rel="noopener"></a><button id="nx" aria-label="Cerrar mensaje">×</button></div><a class="wb" id="wb" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a></div>
 <div id="ba"><span id="bt" aria-live="polite"></span><button class="b bo" id="bv">Ver pedido</button></div>
@@ -73,6 +74,6 @@
 <span class="lb" id="lm">Empaque</span><div class="sg" id="em" role="group" aria-labelledby="lm"></div>
 <span class="lb" id="lp">Forma de pago</span><div class="sg" id="fp" role="group" aria-labelledby="lp"></div><p class="nt" id="cm" hidden>Después de enviar el pedido, adjunta la foto del comprobante en ese mismo chat de WhatsApp.</p>
 <dl class="to" id="to"></dl></div><div class="df"><a class="b bn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><p>El envío depende de la ubicación. Se confirma por WhatsApp.</p></div></dialog>
-<script src="datos.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="datos.js?v=3"></script><script src="app.js?v=3"></script>
 </body>
 </html>
